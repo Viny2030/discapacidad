@@ -1,6 +1,28 @@
 {
  "normas": [
   {
+   "id": "20261130-RESOL-2026-431-APN-MCH",
+   "organismo": "MINISTERIO DE CAPITAL HUMANO",
+   "norma": "Resolución 431/2026",
+   "codigo": "RESOL-2026-431-APN-MCH",
+   "fecha": "2026-11-30",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261130",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/9491b4a7e5e2f431fb6378e979eed8eac02871d179461d3a36c2e3171734f8fd/0/",
+   "resumen": "Autorízase la percepción de UN (1) complemento adicional extraordinario de la PRESTACIÓN ALIMENTAR, para el mes de diciembre de 2026, de acuerdo con el siguiente detalle: • Categoría 1: PESOS VEINTIÚN MIL TRESCIENTOS CINCUENTA ($21.350.-). • Categoría 2: PESOS TREINTA Y TRES MIL CUATROCIENTOS OCHENTA ($33.480.-). • Categoría 3: PESOS CUARENTA Y CUATRO MIL CIENTO CINCUENTA Y CINCO ($44.155.-).",
+   "categoria": "asignaciones"
+  },
+  {
+   "id": "20261130-DECTO-2026-1432-APN-PTE",
+   "organismo": "SEGURIDAD SOCIAL",
+   "norma": "Decreto 1432/2026",
+   "codigo": "DECTO-2026-1432-APN-PTE",
+   "fecha": "2026-11-30",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261130",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/9491b4a7e5e2f431fb6378e979eed8eac02871d179461d3a36c2e3171734f8fd/0/",
+   "resumen": "Otórgase un BONO EXTRAORDINARIO PREVISIONAL por un monto máximo de PESOS SETENTA MIL ($70.000) a los beneficiarios enunciados en el artículo 2° del presente decreto y cuyos haberes previsionales se encuentren comprendidos dentro de los parámetros establecidos en los artículos 3° y 4° de la presente medida, que se abonará en el mes de diciembre de 2026.",
+   "categoria": "pensiones"
+  },
+  {
    "id": "20261119-DNU-2026-1391-APN-PTE",
    "organismo": "PRESUPUESTO",
    "norma": "Decreto 1391/2026",
@@ -1157,6 +1179,7 @@
   }
  ],
  "dias_revisados": [
+  "2026-11-30",
   "2026-11-27",
   "2026-11-26",
   "2026-11-25",
@@ -1380,5 +1403,5 @@
  ],
  "fuente": "Boletín Oficial de la República Argentina — sección primera (PDF oficial)",
  "fuente_url": "https://otslist.boletinoficial.gob.ar/ots/",
- "actualizado": "2026-11-27"
+ "actualizado": "2026-11-30"
 }
