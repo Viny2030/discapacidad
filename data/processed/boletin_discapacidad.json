@@ -1,6 +1,17 @@
 {
  "normas": [
   {
+   "id": "20261201-RESOL-2026-328-ANSES-ANSES",
+   "organismo": "ADMINISTRACIÓN NACIONAL DE LA SEGURIDAD SOCIAL",
+   "norma": "Resolución 328/2026",
+   "codigo": "RESOL-2026-328-ANSES-ANSES",
+   "fecha": "2026-12-01",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261201",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/bad13c6117e647dd85f39e9c5e59dc678bf0a5dc531450e35963e3b4fa1d7cce/0/",
+   "resumen": "El incremento de los límites y rangos de ingresos del grupo familiar y de los montos de las asignaciones familiares previstas en la Ley N° 24.714, sus normas complementarias y modificatorias, con excepción de las establecidas en los incisos d) y e) del artículo 6° de la misma, será equivalente a DOS CON DIECISIETE CENTÉSIMOS POR CIENTO (2,17%), que se aplicará sobre los límites, rangos y montos establecidos en…",
+   "categoria": "asignaciones"
+  },
+  {
    "id": "20261130-RESOL-2026-431-APN-MCH",
    "organismo": "MINISTERIO DE CAPITAL HUMANO",
    "norma": "Resolución 431/2026",
@@ -1179,6 +1190,7 @@
   }
  ],
  "dias_revisados": [
+  "2026-12-01",
   "2026-11-30",
   "2026-11-27",
   "2026-11-26",
@@ -1403,5 +1415,5 @@
  ],
  "fuente": "Boletín Oficial de la República Argentina — sección primera (PDF oficial)",
  "fuente_url": "https://otslist.boletinoficial.gob.ar/ots/",
- "actualizado": "2026-11-30"
+ "actualizado": "2026-12-01"
 }
