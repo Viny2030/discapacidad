@@ -23,6 +23,7 @@ from scripts.api_contacto import router as router_contacto
 from scripts.api_encuesta import router as router_encuesta
 from scripts.api_fuentes import router as router_fuentes
 from scripts.api_boletin import router as router_boletin
+from scripts.api_i18n import router as router_i18n
 from scripts.scheduler import create_scheduler
 
 logging.basicConfig(level=logging.INFO, format="[OBSERVATORIO] %(message)s")
@@ -65,6 +66,7 @@ app.include_router(router_contacto)
 app.include_router(router_encuesta)
 app.include_router(router_fuentes)
 app.include_router(router_boletin)
+app.include_router(router_i18n)   # /i18n/{es,en,fr}.json: textos de la interfaz por idioma
 
 
 @app.get("/{filename}.html", response_class=HTMLResponse)

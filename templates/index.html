@@ -396,12 +396,51 @@
     .ls-lista li{margin-bottom:.45rem}
     .il-indice{font-size:.88rem;line-height:1.8}
     table.il-prov td:last-child{font-size:.78rem;color:#5c4a08}
+    /* Selector de idioma (encabezado) y portada */
+    header{position:relative}
+    .hd-barra{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem;margin-top:.9rem}
+    .hd-portada{font:inherit;font-weight:600;font-size:.85rem;cursor:pointer;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:.3rem .9rem}
+    .hd-portada:hover{background:rgba(255,255,255,.15)}
+    .hd-portada:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+    .lang-switch{display:inline-flex;gap:.25rem;padding:.2rem;border:1px solid rgba(255,255,255,.7);border-radius:999px}
+    .lang-switch button,.pt-idioma button{font:inherit;font-weight:700;cursor:pointer;border-radius:999px}
+    .lang-switch button{background:transparent;color:#fff;border:none;padding:.25rem .75rem;font-size:.85rem;letter-spacing:.04em}
+    .lang-switch button[aria-pressed="true"]{background:#fff;color:#1d5d8c}
+    .lang-switch button:focus-visible,.pt-idioma button:focus-visible,.pt-btn:focus-visible,.pt-tarjeta:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+    .pt-hero{background:linear-gradient(180deg,#eaf4fc 0%,#f4f9fd 100%);border-bottom:1px solid #cfe5f6}
+    .pt-hero .wrap{padding-top:2.4rem;padding-bottom:2.2rem}
+    .pt-eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1d5d8c;margin-bottom:.6rem}
+    .pt-hero h2{font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.2;color:#163d5c;max-width:30ch;margin-bottom:.9rem}
+    .pt-lead{font-size:1.05rem;max-width:62ch;color:#2b3a47;margin-bottom:1.3rem}
+    .pt-idioma{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.3rem}
+    .pt-idioma button{border:2px solid #1d5d8c;background:#fff;color:#1d5d8c;padding:.45rem 1.1rem;font-size:.95rem}
+    .pt-idioma button[aria-pressed="true"]{background:#1d5d8c;color:#fff}
+    .pt-acciones{display:flex;flex-wrap:wrap;gap:.6rem}
+    .pt-btn{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:.7rem 1.2rem;border:1px solid #2574b0;background:#fff;color:#1d5d8c}
+    .pt-btn:hover{background:#eaf4fc}
+    .pt-btn-principal{background:#2574b0;color:#fff}
+    .pt-btn-principal:hover{background:#1d5d8c}
+    .pt-bloque{margin:2rem 0}
+    .pt-bloque h3{color:#1d5d8c;font-size:1.2rem;margin-bottom:.9rem}
+    .pt-cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem}
+    .pt-cifra{background:#fff;border:1px solid #cfe5f6;border-radius:10px;padding:1.1rem}
+    .pt-num{display:block;font-size:1.8rem;font-weight:800;color:#1d5d8c;line-height:1.1;margin-bottom:.35rem;font-variant-numeric:tabular-nums}
+    .pt-rot{font-size:.88rem;color:#3d4a56}
+    .pt-nota{font-size:.85rem;color:#52606d;margin-top:.8rem}
+    .pt-grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem}
+    .pt-tarjeta{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid #cfe5f6;border-left:4px solid #2f80c0;border-radius:10px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.3rem;color:#212529}
+    .pt-tarjeta:hover{border-color:#2f80c0;box-shadow:0 2px 10px rgba(29,93,140,.12)}
+    .pt-tarjeta strong{color:#1d5d8c;font-size:.98rem}
+    .pt-tarjeta span{font-size:.87rem;color:#3d4a56}
+    .pt-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+    .pt-lista{padding-left:1.1rem;font-size:.92rem}
+    .pt-lista li{margin-bottom:.45rem}
   </style>
 </head>
 <body>
 
   <nav>
-    <button class="tab-btn active" data-panel="inicio">Inicio</button>
+    <button class="tab-btn" data-panel="inicio">Inicio</button>
     <button class="tab-btn" data-panel="cud">CUD</button>
     <button class="tab-btn" data-panel="medico">Medico</button>
     <button class="tab-btn" data-panel="estadistico">Estadistico</button>
@@ -413,7 +452,7 @@
     <button class="tab-btn" data-panel="comparador">Comparador</button>
     <button class="tab-btn" data-panel="epof">Enfermedades No<br>Tradicionales (EPOF)</button>
     <span class="nav-break" aria-hidden="true"></span>
-    <button class="tab-btn" data-panel="about">About (EN)</button>
+    <button class="tab-btn" data-panel="about">Acerca de</button>
     <button class="tab-btn" data-panel="gcba">GCBA</button>
     <button class="tab-btn" data-panel="mayores">Adultos Mayores</button>
     <button class="tab-btn" data-panel="senas">Lengua de Señas</button>
@@ -436,6 +475,12 @@
     <h1>Observatorio de Discapacidad</h1>
     <p>Asesor&iacute;a, derechos y datos oficiales para personas con discapacidad en Argentina</p>
     <p class="independiente"><strong>Proyecto independiente, sin v&iacute;nculo con organismos del Estado.</strong></p>
+    <div class="hd-barra"><button type="button" class="hd-portada" onclick="mostrarPanel('portada')">Portada</button>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language / Langue" data-i18n-skip>
+      <button type="button" data-set-idioma="es" lang="es" aria-label="Español" aria-pressed="true">ES</button>
+      <button type="button" data-set-idioma="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" data-set-idioma="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+    </div></div>
   </header>
 
   <!-- Aviso de actualización: se completa con /api/fuentes (ver renderAvisoActualizacion). El texto fijo es el respaldo. -->
@@ -488,8 +533,130 @@
     <p class="subnav-nota">* Secciones pendientes de revisión profesional. Fuentes oficiales consultadas en noviembre de 2026.</p>
   </div>
 
+  <!-- ====================== PORTADA (landing institucional, ES/EN/FR) ======================
+       Es la vista de entrada en "/". Los textos se escriben en español y se traducen con
+       data/i18n (ver docs/I18N_COORDINACION.md). Las cifras NO se escriben acá: se piden a
+       /api/resumen y /api/fuentes, la misma fuente única que usan Inicio y Estadístico. -->
+  <div class="panel visible" id="panel-portada" aria-labelledby="pt-titulo">
+    <section class="pt-hero">
+      <div class="wrap wrap-wide">
+        <p class="pt-eyebrow">Proyecto independiente &middot; Argentina</p>
+        <h2 id="pt-titulo">Derechos, tr&aacute;mites y datos sobre discapacidad, en un solo lugar</h2>
+        <p class="pt-lead">El Observatorio de Discapacidad re&uacute;ne informaci&oacute;n oficial y cient&iacute;fica para
+          que las personas con discapacidad, sus familias, las organizaciones y los profesionales encuentren
+          r&aacute;pido lo que necesitan: c&oacute;mo sacar el Certificado &Uacute;nico de Discapacidad (CUD), qu&eacute; beneficios
+          corresponden y qu&eacute; dicen los datos.</p>
+        <div class="pt-idioma" role="group" aria-label="Idioma / Language / Langue" data-i18n-skip>
+          <button type="button" data-set-idioma="es" lang="es" aria-pressed="true">Espa&ntilde;ol</button>
+          <button type="button" data-set-idioma="en" lang="en" aria-pressed="false">English</button>
+          <button type="button" data-set-idioma="fr" lang="fr" aria-pressed="false">Fran&ccedil;ais</button>
+        </div>
+        <div class="pt-acciones">
+          <button type="button" class="pt-btn pt-btn-principal" onclick="switchTab('inicio')">Entrar al observatorio</button>
+          <button type="button" class="pt-btn" onclick="switchTab('cud')">Sacar o renovar el CUD</button>
+          <button type="button" class="pt-btn" onclick="switchTab('calculadora')">Ver qu&eacute; me corresponde</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap wrap-wide">
+      <section class="pt-bloque" aria-labelledby="pt-cifras-t">
+        <h3 id="pt-cifras-t">Los datos, con su fuente</h3>
+        <div class="pt-cifras">
+          <div class="pt-cifra"><span class="pt-num" id="pt-num-cud" data-i18n-skip>&mdash;</span>
+            <span class="pt-rot">personas con CUD vigente seg&uacute;n el &uacute;ltimo informe oficial de ANDIS</span></div>
+          <div class="pt-cifra"><span class="pt-num" id="pt-num-reciente" data-i18n-skip>&mdash;</span>
+            <span class="pt-rot">personas con CUD vigente en el dato m&aacute;s reciente (fuente secundaria)</span></div>
+          <div class="pt-cifra"><span class="pt-num" id="pt-num-juntas" data-i18n-skip>&mdash;</span>
+            <span class="pt-rot">juntas evaluadoras con direcci&oacute;n y contacto, en todo el pa&iacute;s</span></div>
+          <div class="pt-cifra"><span class="pt-num" id="pt-num-prov" data-i18n-skip>&mdash;</span>
+            <span class="pt-rot">jurisdicciones con datos: las 23 provincias y la Ciudad de Buenos Aires</span></div>
+        </div>
+        <p class="pt-nota">Cada cifra sale de su fuente oficial y se actualiza sola. En
+          <a href="#fuentes" onclick="switchTab('inicio');setTimeout(()=>document.getElementById('fuentes').scrollIntoView({behavior:'smooth'}),300);return false">Fuentes y antig&uuml;edad de los datos</a>
+          se ve la fecha de cada una.</p>
+      </section>
+
+      <section class="pt-bloque" aria-labelledby="pt-que-t">
+        <h3 id="pt-que-t">Qu&eacute; pod&eacute;s hacer ac&aacute;</h3>
+        <div class="pt-grilla">
+          <button type="button" class="pt-tarjeta" onclick="switchTab('cud')"><strong>Certificado &Uacute;nico de Discapacidad</strong>
+            <span>Requisitos, formularios, pasos y la junta evaluadora de tu provincia.</span></button>
+          <button type="button" class="pt-tarjeta" onclick="switchTab('calculadora')"><strong>Beneficios</strong>
+            <span>Respond&eacute; unas preguntas y mir&aacute; qu&eacute; te puede corresponder.</span></button>
+          <button type="button" class="pt-tarjeta" onclick="switchTab('pensiones')"><strong>Pensiones</strong>
+            <span>La pensi&oacute;n no contributiva por discapacidad: requisitos y c&oacute;mo pedirla.</span></button>
+          <button type="button" class="pt-tarjeta" onclick="switchTab('derechos')"><strong>Derechos y tr&aacute;mites</strong>
+            <span>Transporte, educaci&oacute;n, obra social, ANSES, turismo, deporte y m&aacute;s.</span></button>
+          <button type="button" class="pt-tarjeta" onclick="switchTab('condiciones')"><strong>Condiciones</strong>
+            <span>Gu&iacute;as pr&aacute;cticas sobre catorce condiciones, con sus leyes.</span></button>
+          <button type="button" class="pt-tarjeta" onclick="switchTab('estadistico')"><strong>Estad&iacute;sticas</strong>
+            <span>CUD por provincia y por tipo, con mapas de Argentina y de la Ciudad.</span></button>
+          <button type="button" class="pt-tarjeta" onclick="switchTab('comuna_07')"><strong>Comuna 7</strong>
+            <span>Relevamiento vecinal y encuesta de la Comuna 7 de la Ciudad de Buenos Aires.</span></button>
+          <button type="button" class="pt-tarjeta" onclick="switchTab('manual')"><strong>Manual de uso</strong>
+            <span>C&oacute;mo moverte por el sitio y de d&oacute;nde salen los datos.</span></button>
+        </div>
+      </section>
+
+      <section class="pt-bloque pt-dos" aria-labelledby="pt-acc-t">
+        <div>
+          <h3 id="pt-acc-t">Pensado para que todos puedan usarlo</h3>
+          <ul class="pt-lista">
+            <li>El bot&oacute;n <strong>Escuchar esta p&aacute;gina</strong> lee en voz alta la secci&oacute;n abierta, con una voz del idioma que elijas.</li>
+            <li>Todo el sitio est&aacute; en espa&ntilde;ol, ingl&eacute;s y franc&eacute;s; el idioma se recuerda para la pr&oacute;xima visita.</li>
+            <li>Funciona en el celular: el men&uacute; se acomoda en filas y ninguna pesta&ntilde;a queda oculta.</li>
+            <li>Las fuentes de cada secci&oacute;n est&aacute;n a la vista, con su fecha.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>C&oacute;mo trabajamos</h3>
+          <ul class="pt-lista">
+            <li>Somos un <strong>proyecto independiente, sin v&iacute;nculo con organismos del Estado</strong>.</li>
+            <li>Usamos fuentes oficiales (ANDIS, INDEC, Bolet&iacute;n Oficial, leyes nacionales) y cient&iacute;ficas (PubMed, ClinicalTrials.gov).</li>
+            <li>Las estad&iacute;sticas y la evidencia m&eacute;dica se actualizan con procesos autom&aacute;ticos; las leyes y gu&iacute;as se cargan a mano, cada una con su fuente.</li>
+            <li>El sitio es de servicio y orientaci&oacute;n: no reemplaza la consulta con tu m&eacute;dico/a personal ni el tr&aacute;mite oficial.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <script>
+      /* Cifras de la portada: vienen de la API (fuente única), nunca escritas a mano.
+         Se formatean con el idioma activo y se vuelven a formatear al cambiarlo. */
+      const PT_LOCALE = { es: 'es-AR', en: 'en-US', fr: 'fr-FR' };
+      let ptDatos = null;
+      function ptPintar() {
+        if (!ptDatos) return;
+        const loc = PT_LOCALE[(typeof I18N !== 'undefined' && I18N.actual) || 'es'] || 'es-AR';
+        const fmt = n => (typeof n === 'number' ? n.toLocaleString(loc) : '—');
+        const poner = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = fmt(v); };
+        poner('pt-num-cud', ptDatos.cud);
+        poner('pt-num-reciente', ptDatos.reciente);
+        poner('pt-num-juntas', ptDatos.juntas);
+        poner('pt-num-prov', ptDatos.prov);
+      }
+      async function initPortada() {
+        try {
+          const [res, fue] = await Promise.all([
+            fetch('/api/resumen').then(r => r.json()),
+            fetch('/api/fuentes').then(r => r.json()),
+          ]);
+          const juntas = (fue.fuentes || []).find(f => f.origen === 'juntas_oficiales');
+          ptDatos = {
+            cud: res.total_cud_vigentes,
+            reciente: res.dato_reciente ? res.dato_reciente.total_cud_vigentes : null,
+            juntas: juntas ? juntas.valor : null,
+            prov: res.total_provincias,
+          };
+          ptPintar();
+        } catch (e) { /* sin API quedan los guiones: no se inventan cifras */ }
+      }
+      document.addEventListener('idioma-cambiado', ptPintar);
+    </script>
+  </div>
+
   <!-- ====================== INICIO ====================== -->
-  <div class="panel visible" id="panel-inicio">
+  <div class="panel" id="panel-inicio">
     <div class="wrap">
       <div class="home-intro">
         <p>
@@ -1976,7 +2143,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
   </div>
 
   <!-- ====================== ABOUT (EN) ====================== -->
-  <div class="panel" id="panel-about">
+  <div class="panel" id="panel-about" lang="en">
     <style>
       /* Scoped tokens — namespaced so they never leak into the rest of the site */
       #panel-about{--navy:#1d5d8c;--navy-soft:#2a74ad;--paper:#f4f9fd;--paper-line:#cfe5f6;
@@ -2812,7 +2979,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
 <!-- HOGARES:FIN -->
 
 <!-- MANUAL:INICIO (generado por scripts/gen_panel_manual.py) -->
-  <div class="panel" id="panel-manual" aria-label="Manual / User guide">
+  <div class="panel" id="panel-manual" aria-label="Manual / User guide / Guide d'utilisation">
     <style>
     #panel-manual .mn-lang{display:flex;gap:.5rem;margin:.4rem 0 1rem}
     #panel-manual .mn-lang button{border:1px solid #1d5d8c;background:#fff;color:#1d5d8c;border-radius:999px;padding:.35rem 1rem;font-weight:600;cursor:pointer}
@@ -2839,16 +3006,17 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
     #panel-manual .mn-tabla td:first-child{white-space:nowrap;font-weight:600}
     </style>
     <div class="wrap wrap-wide">
-      <div class="mn-lang" role="group" aria-label="Idioma / Language">
-        <button type="button" data-set-lang="es" aria-pressed="true">Español</button>
-        <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+      <div class="mn-lang" role="group" aria-label="Idioma / Language / Langue" data-i18n-skip>
+        <button type="button" data-set-idioma="es" lang="es" aria-pressed="true">Español</button>
+        <button type="button" data-set-idioma="en" lang="en" aria-pressed="false">English</button>
+        <button type="button" data-set-idioma="fr" lang="fr" aria-pressed="false">Français</button>
       </div>
-      <div class="mn-idioma" lang="es" data-lang="es">
+      <div class="mn-idioma" lang="es" data-lang="es" data-i18n-skip>
         <div class="card">
           <h2>Manual de uso del Observatorio de Discapacidad</h2>
           <p>Esta guía explica cómo moverte por el sitio, qué hay en cada pestaña y de dónde salen los datos. El sitio es un <strong>proyecto independiente, sin vínculo con organismos del Estado</strong>: reúne información oficial y científica, pero no reemplaza a un profesional ni al trámite oficial.</p>
           <h3>Cómo navegar</h3>
-          <ul class="ls-lista"><li>El <strong>menú de arriba</strong> tiene una pestaña por tema; en el celular ocupa dos filas, ninguna queda oculta.</li><li>El botón <strong>«Escuchar esta página»</strong> (abajo a la izquierda) lee en voz alta la sección abierta.</li><li>El botón de <strong>sobre</strong> (abajo a la derecha) abre el formulario de contacto.</li><li>En los mapas, tocá un punto para ver sus datos. Las tablas que no entran en la pantalla se deslizan de costado.</li><li>En <strong>Inicio</strong>, la tabla <strong>«Fuentes y antigüedad de los datos»</strong> dice de dónde sale cada sección y qué tan reciente es; el pie de página tiene un enlace directo.</li></ul>
+          <ul class="ls-lista"><li>El <strong>menú de arriba</strong> tiene una pestaña por tema; en el celular ocupa dos filas, ninguna queda oculta.</li><li>Los botones <strong>ES · EN · FR</strong> del encabezado cambian el idioma de todo el sitio; el sitio recuerda tu elección.</li><li>El botón <strong>«Escuchar esta página»</strong> (abajo a la izquierda) lee en voz alta la sección abierta, con una voz del idioma elegido.</li><li>El botón de <strong>sobre</strong> (abajo a la derecha) abre el formulario de contacto.</li><li>En los mapas, tocá un punto para ver sus datos. Las tablas que no entran en la pantalla se deslizan de costado.</li><li>En <strong>Inicio</strong>, la tabla <strong>«Fuentes y antigüedad de los datos»</strong> dice de dónde sale cada sección y qué tan reciente es; el pie de página tiene un enlace directo.</li></ul>
         </div>
         <div class="card">
           <h3>Grafo de uso: ¿qué necesitás?</h3>
@@ -2860,7 +3028,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
           <h3>Qué hay en cada pestaña</h3>
           <div class="am-table-wrap"><table class="tbl mn-tabla">
             <thead><tr><th scope="col">Pestaña</th><th scope="col">Para qué sirve</th></tr></thead>
-            <tbody><tr><td>Inicio</td><td>Resumen del sitio y accesos directos a cada sección.</td></tr><tr><td>CUD</td><td>Qué es el Certificado Único de Discapacidad, requisitos, formularios, pasos, la junta evaluadora de cada provincia, beneficios, cómo vincularlo con la SUBE y preguntas frecuentes.</td></tr><tr><td>Medico</td><td>Artículos científicos recientes de PubMed (con resumen en español) y ensayos clínicos que reclutan pacientes. Podés buscar por tema.</td></tr><tr><td>Estadistico</td><td>CUD vigentes por provincia, por tipo de discapacidad y su evolución, con mapa del país y de las comunas de CABA.</td></tr><tr><td>Vanguardia</td><td>Tratamientos nuevos o experimentales, con nivel de evidencia y aviso médico.</td></tr><tr><td>Calculadora</td><td>Respondé unas preguntas y ves los beneficios que te pueden corresponder.</td></tr><tr><td>Pensiones</td><td>La pensión no contributiva por discapacidad (PNC-PS, Decreto 84/2026): requisitos de referencia, cómo pedirla y causas de suspensión.</td></tr><tr><td>Condiciones</td><td>Catorce subpestañas (TEA, lenguaje, dislexia, hipoacusia, epilepsia, poco frecuentes, salud mental, visual, diabetes, celiaquía, fibrosis quística, cáncer infantil, trasplante y otras condiciones) con derechos y guía práctica. Las marcadas con * esperan revisión profesional.</td></tr><tr><td>Tratamientos</td><td>Musicoterapia, tratamientos visuales, otras terapias y tratamientos experimentales, con sus fuentes.</td></tr><tr><td>Comparador</td><td>Elegí dos provincias y comparás prestaciones, cupo laboral y juntas lado a lado.</td></tr><tr><td>Enfermedades No Tradicionales (EPOF)</td><td>Enfermedades poco frecuentes en tres subpestañas: información médica y patologías, diagnóstico y tratamientos, y la Ley 26.689 con el CUD.</td></tr><tr><td>About (EN)</td><td>Presentación del proyecto en inglés.</td></tr><tr><td>GCBA</td><td>Escuelas de educación especial y centros de salud de la Ciudad de Buenos Aires, con mapas.</td></tr><tr><td>Adultos Mayores</td><td>CUD y derechos de las personas de 65 años o más, tipologías, mapa provincial, calculadora y recursos.</td></tr><tr><td>Lengua de Señas</td><td>Lengua de Señas Argentina (Ley 27.710) y recursos de otros países.</td></tr><tr><td>Inclusión Laboral</td><td>Cupo de empleo público, estímulos para empresas privadas y leyes de cada provincia, con su verificación.</td></tr><tr><td>Normativa</td><td>Normas sobre discapacidad publicadas cada día hábil en el Boletín Oficial (aranceles, pensiones, CUD, asignaciones), con buscador, resumen y enlace oficial.</td></tr><tr><td>Hogares</td><td>Hogares para personas con discapacidad (Pequeños Cottolengos y otros) con mapa, direcciones y el organismo de cada provincia para pedir vacante.</td></tr><tr><td>Manual</td><td>Esta guía, en español e inglés, con los dos grafos.</td></tr><tr><td>Derechos y Trámites</td><td>Ocho subpestañas: transporte gratuito, vehículo y estacionamiento, educación inclusiva, reclamos a obra social o prepaga, asignaciones de ANSES, turismo accesible, deporte adaptado y sexualidad, ESI y violencia. Las marcadas con * esperan revisión profesional.</td></tr><tr><td>Comuna_07</td><td>Relevamiento vecinal de la Comuna 7 de CABA y su encuesta.</td></tr></tbody>
+            <tbody><tr><td>Portada</td><td>Vista de entrada: qué es el sitio, cifras con su fuente, selector de idioma y accesos directos.</td></tr><tr><td>Inicio</td><td>Resumen del sitio y accesos directos a cada sección.</td></tr><tr><td>CUD</td><td>Qué es el Certificado Único de Discapacidad, requisitos, formularios, pasos, la junta evaluadora de cada provincia, beneficios, cómo vincularlo con la SUBE y preguntas frecuentes.</td></tr><tr><td>Medico</td><td>Artículos científicos recientes de PubMed (con resumen en español) y ensayos clínicos que reclutan pacientes. Podés buscar por tema.</td></tr><tr><td>Estadistico</td><td>CUD vigentes por provincia, por tipo de discapacidad y su evolución, con mapa del país y de las comunas de CABA.</td></tr><tr><td>Vanguardia</td><td>Tratamientos nuevos o experimentales, con nivel de evidencia y aviso médico.</td></tr><tr><td>Calculadora</td><td>Respondé unas preguntas y ves los beneficios que te pueden corresponder.</td></tr><tr><td>Pensiones</td><td>La pensión no contributiva por discapacidad (PNC-PS, Decreto 84/2026): requisitos de referencia, cómo pedirla y causas de suspensión.</td></tr><tr><td>Condiciones</td><td>Catorce subpestañas (TEA, lenguaje, dislexia, hipoacusia, epilepsia, poco frecuentes, salud mental, visual, diabetes, celiaquía, fibrosis quística, cáncer infantil, trasplante y otras condiciones) con derechos y guía práctica. Las marcadas con * esperan revisión profesional.</td></tr><tr><td>Tratamientos</td><td>Musicoterapia, tratamientos visuales, otras terapias y tratamientos experimentales, con sus fuentes.</td></tr><tr><td>Comparador</td><td>Elegí dos provincias y comparás prestaciones, cupo laboral y juntas lado a lado.</td></tr><tr><td>Enfermedades No Tradicionales (EPOF)</td><td>Enfermedades poco frecuentes en tres subpestañas: información médica y patologías, diagnóstico y tratamientos, y la Ley 26.689 con el CUD.</td></tr><tr><td>Acerca de</td><td>Presentación del proyecto: qué problema resuelve y cómo está construido.</td></tr><tr><td>GCBA</td><td>Escuelas de educación especial y centros de salud de la Ciudad de Buenos Aires, con mapas.</td></tr><tr><td>Adultos Mayores</td><td>CUD y derechos de las personas de 65 años o más, tipologías, mapa provincial, calculadora y recursos.</td></tr><tr><td>Lengua de Señas</td><td>Lengua de Señas Argentina (Ley 27.710) y recursos de otros países.</td></tr><tr><td>Inclusión Laboral</td><td>Cupo de empleo público, estímulos para empresas privadas y leyes de cada provincia, con su verificación.</td></tr><tr><td>Normativa</td><td>Normas sobre discapacidad publicadas cada día hábil en el Boletín Oficial (aranceles, pensiones, CUD, asignaciones), con buscador, resumen y enlace oficial.</td></tr><tr><td>Hogares</td><td>Hogares para personas con discapacidad (Pequeños Cottolengos y otros) con mapa, direcciones y el organismo de cada provincia para pedir vacante.</td></tr><tr><td>Manual</td><td>Esta guía, en español, inglés y francés, con los dos grafos.</td></tr><tr><td>Derechos y Trámites</td><td>Ocho subpestañas: transporte gratuito, vehículo y estacionamiento, educación inclusiva, reclamos a obra social o prepaga, asignaciones de ANSES, turismo accesible, deporte adaptado y sexualidad, ESI y violencia. Las marcadas con * esperan revisión profesional.</td></tr><tr><td>Comuna_07</td><td>Relevamiento vecinal de la Comuna 7 de CABA y su encuesta.</td></tr></tbody>
           </table></div>
         </div>
         <div class="card">
@@ -2874,24 +3042,24 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
           <ul class="ls-lista"><li>Los formularios de contacto y de encuesta se envían por correo al equipo; el sitio no los guarda en una base de datos.</li><li>Se usan estadísticas de visitas de Google Analytics.</li><li>La información es educativa: ante una decisión médica o legal, consultá a un profesional y al organismo oficial.</li><li>¿Encontraste un error o un dato desactualizado? Avisanos desde el formulario de contacto.</li></ul>
         </div>
       </div>
-      <div class="mn-idioma" lang="en" data-lang="en" hidden>
+      <div class="mn-idioma" lang="en" data-lang="en" data-i18n-skip hidden>
         <div class="card">
           <h2>Disability Observatory user guide</h2>
-          <p>This guide explains how to move around the site, what each tab contains and where the data come from. The site is an <strong>independent project, not affiliated with any government agency</strong>: it gathers official and scientific information, but it does not replace a professional or the official procedure. Most of the site is in Spanish; tab names are kept as they appear in the menu.</p>
+          <p>This guide explains how to move around the site, what each tab contains and where the data come from. The site is an <strong>independent project, not affiliated with any government agency</strong>: it gathers official and scientific information, but it does not replace a professional or the official procedure.</p>
           <h3>How to navigate</h3>
-          <ul class="ls-lista"><li>The <strong>top menu</strong> has one tab per topic; on a phone it wraps onto two rows, so no tab is hidden.</li><li>The <strong>«Escuchar esta página»</strong> button (bottom left) reads the open section aloud (in Spanish).</li><li>The <strong>envelope</strong> button (bottom right) opens the contact form.</li><li>On the maps, tap a point to see its details. Tables wider than the screen scroll sideways.</li><li>On <strong>Inicio</strong>, the <strong>«Fuentes y antigüedad de los datos»</strong> table shows where each section comes from and how recent it is; the footer links straight to it.</li></ul>
+          <ul class="ls-lista"><li>The <strong>top menu</strong> has one tab per topic; on a phone it wraps onto two rows, so no tab is hidden.</li><li>The <strong>ES · EN · FR</strong> buttons in the header switch the language of the whole site; your choice is remembered.</li><li>The <strong>«Listen to this page»</strong> button (bottom left) reads the open section aloud, with a voice in the chosen language.</li><li>The <strong>envelope</strong> button (bottom right) opens the contact form.</li><li>On the maps, tap a point to see its details. Tables wider than the screen scroll sideways.</li><li>On <strong>Home</strong>, the <strong>«Sources and age of the data»</strong> table shows where each section comes from and how recent it is; the footer links straight to it.</li></ul>
         </div>
         <div class="card">
           <h3>Usage graph: what do you need?</h3>
           <p>Find your need on the left and follow the arrow. <strong>Tap the tab in the middle to open it.</strong></p>
           <ul class="mn-legend"><li><span class="mn-sw input"></span>What you need</li><li><span class="mn-sw output"></span>Tab (tap it to open)</li><li><span class="mn-sw signal"></span>What you get</li></ul>
-          <div class="mn-graph"><svg viewBox="0 0 1020 696" width="1020" role="img" aria-label="Usage graph: what you need, which tab to open and what you will find"><defs><marker id="mn-au-en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mn-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs><path class="mn-edge" d="M320 32 L380 32" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 32 L690 32" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 84 L380 84" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 84 L690 84" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 136 L380 136" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 136 L690 136" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 188 L380 188" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 188 L690 188" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 240 L380 240" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 240 L690 240" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 292 L380 292" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 292 L690 292" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 344 L380 344" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 344 L690 344" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 396 L380 396" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 396 L690 396" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 448 L380 448" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 448 L690 448" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 500 L380 500" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 500 L690 500" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 552 L380 552" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 552 L690 552" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 604 L380 604" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 604 L690 604" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 656 L380 656" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 656 L690 656" marker-end="url(#mn-au-en)"/><g class="mn-node input" data-node="cud-n"><rect x="20" y="10" width="300" height="44" rx="8"/><text class="t" x="170" y="37">Get or renew the CUD</text></g><g class="mn-node output" data-node="cud-p" data-ir="cud" tabindex="0" role="button"><rect x="380" y="10" width="230" height="44" rx="8"/><text class="t" x="495" y="37">CUD</text></g><g class="mn-node signal" data-node="cud-r"><rect x="690" y="10" width="310" height="44" rx="8"/><text class="t" x="845" y="37">requirements, steps, your province&#x27;s board</text></g><g class="mn-node input" data-node="sube-n"><rect x="20" y="62" width="300" height="44" rx="8"/><text class="t" x="170" y="89">Travel for free</text></g><g class="mn-node output" data-node="sube-p" data-ir="cud" tabindex="0" role="button"><rect x="380" y="62" width="230" height="44" rx="8"/><text class="t" x="495" y="89">CUD → SUBE</text></g><g class="mn-node signal" data-node="sube-r"><rect x="690" y="62" width="310" height="44" rx="8"/><text class="t" x="845" y="89">link the CUD to the SUBE card</text></g><g class="mn-node input" data-node="beneficios-n"><rect x="20" y="114" width="300" height="44" rx="8"/><text class="t" x="170" y="141">Know what I&#x27;m entitled to</text></g><g class="mn-node output" data-node="beneficios-p" data-ir="calculadora" tabindex="0" role="button"><rect x="380" y="114" width="230" height="44" rx="8"/><text class="t" x="495" y="141">Calculadora</text></g><g class="mn-node signal" data-node="beneficios-r"><rect x="690" y="114" width="310" height="44" rx="8"/><text class="t" x="845" y="141">benefits for your situation</text></g><g class="mn-node input" data-node="pension-n"><rect x="20" y="166" width="300" height="44" rx="8"/><text class="t" x="170" y="193">Receive a pension</text></g><g class="mn-node output" data-node="pension-p" data-ir="pensiones" tabindex="0" role="button"><rect x="380" y="166" width="230" height="44" rx="8"/><text class="t" x="495" y="193">Pensiones</text></g><g class="mn-node signal" data-node="pension-r"><rect x="690" y="166" width="310" height="44" rx="8"/><text class="t" x="845" y="193">disability pension: requirements</text></g><g class="mn-node input" data-node="condicion-n"><rect x="20" y="218" width="300" height="44" rx="8"/><text class="t" x="170" y="245">Understand a condition</text></g><g class="mn-node output" data-node="condicion-p" data-ir="condiciones" tabindex="0" role="button"><rect x="380" y="218" width="230" height="44" rx="8"/><text class="t" x="495" y="245">Condiciones</text></g><g class="mn-node signal" data-node="condicion-r"><rect x="690" y="218" width="310" height="44" rx="8"/><text class="t" x="845" y="245">autism, epilepsy, vision and 11 more</text></g><g class="mn-node input" data-node="tratamiento-n"><rect x="20" y="270" width="300" height="44" rx="8"/><text class="t" x="170" y="297">Treatments and research</text></g><g class="mn-node output" data-node="tratamiento-p" data-ir="tratamientos" tabindex="0" role="button"><rect x="380" y="270" width="230" height="44" rx="8"/><text class="t" x="495" y="297">Tratamientos · Médico</text></g><g class="mn-node signal" data-node="tratamiento-r"><rect x="690" y="270" width="310" height="44" rx="8"/><text class="t" x="845" y="297">PubMed, trials, cutting edge</text></g><g class="mn-node input" data-node="hogar-n"><rect x="20" y="322" width="300" height="44" rx="8"/><text class="t" x="170" y="349">Find a residential home</text></g><g class="mn-node output" data-node="hogar-p" data-ir="hogares" tabindex="0" role="button"><rect x="380" y="322" width="230" height="44" rx="8"/><text class="t" x="495" y="349">Hogares</text></g><g class="mn-node signal" data-node="hogar-r"><rect x="690" y="322" width="310" height="44" rx="8"/><text class="t" x="845" y="349">map and addresses by province</text></g><g class="mn-node input" data-node="trabajo-n"><rect x="20" y="374" width="300" height="44" rx="8"/><text class="t" x="170" y="401">Find a job</text></g><g class="mn-node output" data-node="trabajo-p" data-ir="laboral" tabindex="0" role="button"><rect x="380" y="374" width="230" height="44" rx="8"/><text class="t" x="495" y="401">Inclusión Laboral</text></g><g class="mn-node signal" data-node="trabajo-r"><rect x="690" y="374" width="310" height="44" rx="8"/><text class="t" x="845" y="401">job quotas and provincial laws</text></g><g class="mn-node input" data-node="normas-n"><rect x="20" y="426" width="300" height="44" rx="8"/><text class="t" x="170" y="453">See which rules were issued</text></g><g class="mn-node output" data-node="normas-p" data-ir="normativa" tabindex="0" role="button"><rect x="380" y="426" width="230" height="44" rx="8"/><text class="t" x="495" y="453">Normativa</text></g><g class="mn-node signal" data-node="normas-r"><rect x="690" y="426" width="310" height="44" rx="8"/><text class="t" x="845" y="453">daily Official Gazette, searchable</text></g><g class="mn-node input" data-node="mayores-n"><rect x="20" y="478" width="300" height="44" rx="8"/><text class="t" x="170" y="505">Older person</text></g><g class="mn-node output" data-node="mayores-p" data-ir="mayores" tabindex="0" role="button"><rect x="380" y="478" width="230" height="44" rx="8"/><text class="t" x="495" y="505">Adultos Mayores</text></g><g class="mn-node signal" data-node="mayores-r"><rect x="690" y="478" width="310" height="44" rx="8"/><text class="t" x="845" y="505">CUD, rights and resources 65+</text></g><g class="mn-node input" data-node="senas-n"><rect x="20" y="530" width="300" height="44" rx="8"/><text class="t" x="170" y="557">Sign language</text></g><g class="mn-node output" data-node="senas-p" data-ir="senas" tabindex="0" role="button"><rect x="380" y="530" width="230" height="44" rx="8"/><text class="t" x="495" y="557">Lengua de Señas</text></g><g class="mn-node signal" data-node="senas-r"><rect x="690" y="530" width="310" height="44" rx="8"/><text class="t" x="845" y="557">LSA, Law 27,710 and courses</text></g><g class="mn-node input" data-node="datos-n"><rect x="20" y="582" width="300" height="44" rx="8"/><text class="t" x="170" y="609">See or compare data</text></g><g class="mn-node output" data-node="datos-p" data-ir="estadistico" tabindex="0" role="button"><rect x="380" y="582" width="230" height="44" rx="8"/><text class="t" x="495" y="609">Estadístico · Comparador</text></g><g class="mn-node signal" data-node="datos-r"><rect x="690" y="582" width="310" height="44" rx="8"/><text class="t" x="845" y="609">CUD by province and type</text></g><g class="mn-node input" data-node="caba-n"><rect x="20" y="634" width="300" height="44" rx="8"/><text class="t" x="170" y="661">I live in Buenos Aires City</text></g><g class="mn-node output" data-node="caba-p" data-ir="gcba" tabindex="0" role="button"><rect x="380" y="634" width="230" height="44" rx="8"/><text class="t" x="495" y="661">GCBA · Comuna_07</text></g><g class="mn-node signal" data-node="caba-r"><rect x="690" y="634" width="310" height="44" rx="8"/><text class="t" x="845" y="661">schools, health and Comuna 7</text></g></svg></div>
+          <div class="mn-graph"><svg viewBox="0 0 1020 696" width="1020" role="img" aria-label="Usage graph: what you need, which tab to open and what you will find"><defs><marker id="mn-au-en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mn-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs><path class="mn-edge" d="M320 32 L380 32" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 32 L690 32" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 84 L380 84" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 84 L690 84" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 136 L380 136" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 136 L690 136" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 188 L380 188" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 188 L690 188" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 240 L380 240" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 240 L690 240" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 292 L380 292" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 292 L690 292" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 344 L380 344" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 344 L690 344" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 396 L380 396" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 396 L690 396" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 448 L380 448" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 448 L690 448" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 500 L380 500" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 500 L690 500" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 552 L380 552" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 552 L690 552" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 604 L380 604" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 604 L690 604" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M320 656 L380 656" marker-end="url(#mn-au-en)"/><path class="mn-edge" d="M610 656 L690 656" marker-end="url(#mn-au-en)"/><g class="mn-node input" data-node="cud-n"><rect x="20" y="10" width="300" height="44" rx="8"/><text class="t" x="170" y="37">Get or renew the CUD</text></g><g class="mn-node output" data-node="cud-p" data-ir="cud" tabindex="0" role="button"><rect x="380" y="10" width="230" height="44" rx="8"/><text class="t" x="495" y="37">CUD</text></g><g class="mn-node signal" data-node="cud-r"><rect x="690" y="10" width="310" height="44" rx="8"/><text class="t" x="845" y="37">requirements, steps, your province&#x27;s board</text></g><g class="mn-node input" data-node="sube-n"><rect x="20" y="62" width="300" height="44" rx="8"/><text class="t" x="170" y="89">Travel for free</text></g><g class="mn-node output" data-node="sube-p" data-ir="cud" tabindex="0" role="button"><rect x="380" y="62" width="230" height="44" rx="8"/><text class="t" x="495" y="89">CUD → SUBE</text></g><g class="mn-node signal" data-node="sube-r"><rect x="690" y="62" width="310" height="44" rx="8"/><text class="t" x="845" y="89">link the CUD to the SUBE card</text></g><g class="mn-node input" data-node="beneficios-n"><rect x="20" y="114" width="300" height="44" rx="8"/><text class="t" x="170" y="141">Know what I&#x27;m entitled to</text></g><g class="mn-node output" data-node="beneficios-p" data-ir="calculadora" tabindex="0" role="button"><rect x="380" y="114" width="230" height="44" rx="8"/><text class="t" x="495" y="141">Calculator</text></g><g class="mn-node signal" data-node="beneficios-r"><rect x="690" y="114" width="310" height="44" rx="8"/><text class="t" x="845" y="141">benefits for your situation</text></g><g class="mn-node input" data-node="pension-n"><rect x="20" y="166" width="300" height="44" rx="8"/><text class="t" x="170" y="193">Receive a pension</text></g><g class="mn-node output" data-node="pension-p" data-ir="pensiones" tabindex="0" role="button"><rect x="380" y="166" width="230" height="44" rx="8"/><text class="t" x="495" y="193">Pensions</text></g><g class="mn-node signal" data-node="pension-r"><rect x="690" y="166" width="310" height="44" rx="8"/><text class="t" x="845" y="193">disability pension: requirements</text></g><g class="mn-node input" data-node="condicion-n"><rect x="20" y="218" width="300" height="44" rx="8"/><text class="t" x="170" y="245">Understand a condition</text></g><g class="mn-node output" data-node="condicion-p" data-ir="condiciones" tabindex="0" role="button"><rect x="380" y="218" width="230" height="44" rx="8"/><text class="t" x="495" y="245">Conditions</text></g><g class="mn-node signal" data-node="condicion-r"><rect x="690" y="218" width="310" height="44" rx="8"/><text class="t" x="845" y="245">autism, epilepsy, vision and 11 more</text></g><g class="mn-node input" data-node="tratamiento-n"><rect x="20" y="270" width="300" height="44" rx="8"/><text class="t" x="170" y="297">Treatments and research</text></g><g class="mn-node output" data-node="tratamiento-p" data-ir="tratamientos" tabindex="0" role="button"><rect x="380" y="270" width="230" height="44" rx="8"/><text class="t" x="495" y="297">Treatments · Medical</text></g><g class="mn-node signal" data-node="tratamiento-r"><rect x="690" y="270" width="310" height="44" rx="8"/><text class="t" x="845" y="297">PubMed, trials, cutting edge</text></g><g class="mn-node input" data-node="hogar-n"><rect x="20" y="322" width="300" height="44" rx="8"/><text class="t" x="170" y="349">Find a residential home</text></g><g class="mn-node output" data-node="hogar-p" data-ir="hogares" tabindex="0" role="button"><rect x="380" y="322" width="230" height="44" rx="8"/><text class="t" x="495" y="349">Residential homes</text></g><g class="mn-node signal" data-node="hogar-r"><rect x="690" y="322" width="310" height="44" rx="8"/><text class="t" x="845" y="349">map and addresses by province</text></g><g class="mn-node input" data-node="trabajo-n"><rect x="20" y="374" width="300" height="44" rx="8"/><text class="t" x="170" y="401">Find a job</text></g><g class="mn-node output" data-node="trabajo-p" data-ir="laboral" tabindex="0" role="button"><rect x="380" y="374" width="230" height="44" rx="8"/><text class="t" x="495" y="401">Employment</text></g><g class="mn-node signal" data-node="trabajo-r"><rect x="690" y="374" width="310" height="44" rx="8"/><text class="t" x="845" y="401">job quotas and provincial laws</text></g><g class="mn-node input" data-node="normas-n"><rect x="20" y="426" width="300" height="44" rx="8"/><text class="t" x="170" y="453">See which rules were issued</text></g><g class="mn-node output" data-node="normas-p" data-ir="normativa" tabindex="0" role="button"><rect x="380" y="426" width="230" height="44" rx="8"/><text class="t" x="495" y="453">Regulations</text></g><g class="mn-node signal" data-node="normas-r"><rect x="690" y="426" width="310" height="44" rx="8"/><text class="t" x="845" y="453">daily Official Gazette, searchable</text></g><g class="mn-node input" data-node="mayores-n"><rect x="20" y="478" width="300" height="44" rx="8"/><text class="t" x="170" y="505">Older person</text></g><g class="mn-node output" data-node="mayores-p" data-ir="mayores" tabindex="0" role="button"><rect x="380" y="478" width="230" height="44" rx="8"/><text class="t" x="495" y="505">Older adults</text></g><g class="mn-node signal" data-node="mayores-r"><rect x="690" y="478" width="310" height="44" rx="8"/><text class="t" x="845" y="505">CUD, rights and resources 65+</text></g><g class="mn-node input" data-node="senas-n"><rect x="20" y="530" width="300" height="44" rx="8"/><text class="t" x="170" y="557">Sign language</text></g><g class="mn-node output" data-node="senas-p" data-ir="senas" tabindex="0" role="button"><rect x="380" y="530" width="230" height="44" rx="8"/><text class="t" x="495" y="557">Sign language</text></g><g class="mn-node signal" data-node="senas-r"><rect x="690" y="530" width="310" height="44" rx="8"/><text class="t" x="845" y="557">LSA, Law 27,710 and courses</text></g><g class="mn-node input" data-node="datos-n"><rect x="20" y="582" width="300" height="44" rx="8"/><text class="t" x="170" y="609">See or compare data</text></g><g class="mn-node output" data-node="datos-p" data-ir="estadistico" tabindex="0" role="button"><rect x="380" y="582" width="230" height="44" rx="8"/><text class="t" x="495" y="609">Statistics · Compare</text></g><g class="mn-node signal" data-node="datos-r"><rect x="690" y="582" width="310" height="44" rx="8"/><text class="t" x="845" y="609">CUD by province and type</text></g><g class="mn-node input" data-node="caba-n"><rect x="20" y="634" width="300" height="44" rx="8"/><text class="t" x="170" y="661">I live in Buenos Aires City</text></g><g class="mn-node output" data-node="caba-p" data-ir="gcba" tabindex="0" role="button"><rect x="380" y="634" width="230" height="44" rx="8"/><text class="t" x="495" y="661">GCBA · Comuna_07</text></g><g class="mn-node signal" data-node="caba-r"><rect x="690" y="634" width="310" height="44" rx="8"/><text class="t" x="845" y="661">schools, health and Comuna 7</text></g></svg></div>
         </div>
         <div class="card">
           <h3>What each tab contains</h3>
           <div class="am-table-wrap"><table class="tbl mn-tabla">
             <thead><tr><th scope="col">Tab</th><th scope="col">What it is for</th></tr></thead>
-            <tbody><tr><td>Inicio</td><td>Site overview and shortcuts to every section.</td></tr><tr><td>CUD</td><td>What the Single Disability Certificate (CUD) is: requirements, forms, steps, the assessment board in each province, benefits, how to link it to the SUBE transit card, and FAQs.</td></tr><tr><td>Medico</td><td>Recent PubMed articles (with a Spanish summary) and clinical trials that are recruiting. You can search by topic.</td></tr><tr><td>Estadistico</td><td>Active CUDs by province, by type of disability and over time, with maps of the country and of Buenos Aires City&#x27;s comunas.</td></tr><tr><td>Vanguardia</td><td>New or experimental treatments, with level of evidence and a medical notice.</td></tr><tr><td>Calculadora</td><td>Answer a few questions to see the benefits you may be entitled to.</td></tr><tr><td>Pensiones</td><td>The non-contributory disability pension (PNC-PS, Decree 84/2026): reference requirements, how to apply and grounds for suspension.</td></tr><tr><td>Condiciones</td><td>Fourteen sub-tabs (autism, language, dyslexia, hearing loss, epilepsy, rare diseases, mental health, vision, diabetes, celiac disease, cystic fibrosis, childhood cancer, transplants and other conditions) with rights and practical guidance. Those marked * await professional review.</td></tr><tr><td>Tratamientos</td><td>Music therapy, vision treatments, other therapies and experimental treatments, with their sources.</td></tr><tr><td>Comparador</td><td>Pick two provinces and compare benefits, job quotas and assessment boards side by side.</td></tr><tr><td>Enfermedades No Tradicionales (EPOF)</td><td>Rare diseases in three sub-tabs: medical information and conditions, diagnosis and treatments, and Law 26,689 with the CUD.</td></tr><tr><td>About (EN)</td><td>Project presentation in English.</td></tr><tr><td>GCBA</td><td>Special-education schools and health centres in Buenos Aires City, with maps.</td></tr><tr><td>Adultos Mayores</td><td>CUD and rights for people aged 65 and over, typologies, provincial map, calculator and resources.</td></tr><tr><td>Lengua de Señas</td><td>Argentine Sign Language (Law 27,710) and resources from other countries.</td></tr><tr><td>Inclusión Laboral</td><td>Public-sector job quotas, incentives for private employers and each province&#x27;s laws, with verification.</td></tr><tr><td>Normativa</td><td>Disability-related rules published every working day in the Official Gazette (fees, pensions, CUD, allowances), searchable, with a summary and the official link.</td></tr><tr><td>Hogares</td><td>Residential homes for people with disabilities (Pequeños Cottolengos and others) with a map, addresses and each province&#x27;s agency for requesting a place.</td></tr><tr><td>Manual</td><td>This guide, in Spanish and English, with both graphs.</td></tr><tr><td>Derechos y Trámites</td><td>Eight sub-tabs: free public transport, vehicles and parking, inclusive education, complaints to health insurers, ANSES allowances, accessible tourism, adapted sport, and sexuality, sex education and violence. Those marked * await professional review.</td></tr><tr><td>Comuna_07</td><td>Neighbourhood survey of Comuna 7 in Buenos Aires City.</td></tr></tbody>
+            <tbody><tr><td>Welcome</td><td>Entry page: what the site is, key figures with their source, the language selector and shortcuts.</td></tr><tr><td>Home</td><td>Site overview and shortcuts to every section.</td></tr><tr><td>CUD</td><td>What the Single Disability Certificate (CUD) is: requirements, forms, steps, the assessment board in each province, benefits, how to link it to the SUBE transit card, and FAQs.</td></tr><tr><td>Medical</td><td>Recent PubMed articles (with a Spanish summary) and clinical trials that are recruiting. You can search by topic.</td></tr><tr><td>Statistics</td><td>Active CUDs by province, by type of disability and over time, with maps of the country and of Buenos Aires City&#x27;s comunas.</td></tr><tr><td>Cutting-edge</td><td>New or experimental treatments, with level of evidence and a medical notice.</td></tr><tr><td>Calculator</td><td>Answer a few questions to see the benefits you may be entitled to.</td></tr><tr><td>Pensions</td><td>The non-contributory disability pension (PNC-PS, Decree 84/2026): reference requirements, how to apply and grounds for suspension.</td></tr><tr><td>Conditions</td><td>Fourteen sub-tabs (autism, language, dyslexia, hearing loss, epilepsy, rare diseases, mental health, vision, diabetes, celiac disease, cystic fibrosis, childhood cancer, transplants and other conditions) with rights and practical guidance. Those marked * await professional review.</td></tr><tr><td>Treatments</td><td>Music therapy, vision treatments, other therapies and experimental treatments, with their sources.</td></tr><tr><td>Compare</td><td>Pick two provinces and compare benefits, job quotas and assessment boards side by side.</td></tr><tr><td>Rare diseases (EPOF)</td><td>Rare diseases in three sub-tabs: medical information and conditions, diagnosis and treatments, and Law 26,689 with the CUD.</td></tr><tr><td>About</td><td>Project presentation: the problem it addresses and how it is built.</td></tr><tr><td>GCBA</td><td>Special-education schools and health centres in Buenos Aires City, with maps.</td></tr><tr><td>Older adults</td><td>CUD and rights for people aged 65 and over, typologies, provincial map, calculator and resources.</td></tr><tr><td>Sign language</td><td>Argentine Sign Language (Law 27,710) and resources from other countries.</td></tr><tr><td>Employment</td><td>Public-sector job quotas, incentives for private employers and each province&#x27;s laws, with verification.</td></tr><tr><td>Regulations</td><td>Disability-related rules published every working day in the Official Gazette (fees, pensions, CUD, allowances), searchable, with a summary and the official link.</td></tr><tr><td>Residential homes</td><td>Residential homes for people with disabilities (Pequeños Cottolengos and others) with a map, addresses and each province&#x27;s agency for requesting a place.</td></tr><tr><td>User guide</td><td>This guide, in Spanish, English and French, with both graphs.</td></tr><tr><td>Rights and procedures</td><td>Eight sub-tabs: free public transport, vehicles and parking, inclusive education, complaints to health insurers, ANSES allowances, accessible tourism, adapted sport, and sexuality, sex education and violence. Those marked * await professional review.</td></tr><tr><td>Comuna_07</td><td>Neighbourhood survey of Comuna 7 in Buenos Aires City.</td></tr></tbody>
           </table></div>
         </div>
         <div class="card">
@@ -2905,26 +3073,55 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
           <ul class="ls-lista"><li>Contact and survey forms are emailed to the team; the site does not store them in a database.</li><li>Visit statistics are collected with Google Analytics.</li><li>The information is educational: for a medical or legal decision, consult a professional and the official agency.</li><li>Found an error or outdated data? Tell us through the contact form.</li></ul>
         </div>
       </div>
+      <div class="mn-idioma" lang="fr" data-lang="fr" data-i18n-skip hidden>
+        <div class="card">
+          <h2>Guide d&#x27;utilisation de l&#x27;Observatoire du handicap</h2>
+          <p>Ce guide explique comment naviguer sur le site, ce que contient chaque onglet et d'où viennent les données. Le site est un <strong>projet indépendant, sans lien avec les organismes de l'État</strong> : il rassemble des informations officielles et scientifiques, mais il ne remplace ni un professionnel ni la démarche officielle.</p>
+          <h3>Comment naviguer</h3>
+          <ul class="ls-lista"><li>Le <strong>menu du haut</strong> comporte un onglet par thème ; sur téléphone, il s'affiche sur deux lignes et aucun onglet n'est masqué.</li><li>Les boutons <strong>ES · EN · FR</strong> de l'en-tête changent la langue de tout le site ; votre choix est mémorisé.</li><li>Le bouton <strong>« Écouter cette page »</strong> (en bas à gauche) lit à voix haute la section ouverte, avec une voix dans la langue choisie.</li><li>Le bouton <strong>enveloppe</strong> (en bas à droite) ouvre le formulaire de contact.</li><li>Sur les cartes, touchez un point pour afficher ses données. Les tableaux plus larges que l'écran défilent horizontalement.</li><li>Dans <strong>Accueil</strong>, le tableau <strong>« Sources et ancienneté des données »</strong> indique d'où vient chaque section et de quand elle date ; le pied de page y renvoie directement.</li></ul>
+        </div>
+        <div class="card">
+          <h3>Schéma d&#x27;utilisation : de quoi avez-vous besoin ?</h3>
+          <p>Repérez votre besoin à gauche et suivez la flèche. <strong>Touchez l'onglet du milieu pour l'ouvrir.</strong></p>
+          <ul class="mn-legend"><li><span class="mn-sw input"></span>Ce dont vous avez besoin</li><li><span class="mn-sw output"></span>Onglet (touchez-le pour l&#x27;ouvrir)</li><li><span class="mn-sw signal"></span>Ce que vous y trouvez</li></ul>
+          <div class="mn-graph"><svg viewBox="0 0 1020 696" width="1020" role="img" aria-label="Schéma d&#x27;utilisation : ce dont vous avez besoin, quel onglet ouvrir et ce que vous y trouverez"><defs><marker id="mn-au-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mn-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs><path class="mn-edge" d="M320 32 L380 32" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M610 32 L690 32" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M320 84 L380 84" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M610 84 L690 84" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M320 136 L380 136" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M610 136 L690 136" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M320 188 L380 188" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M610 188 L690 188" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M320 240 L380 240" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M610 240 L690 240" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M320 292 L380 292" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M610 292 L690 292" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M320 344 L380 344" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M610 344 L690 344" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M320 396 L380 396" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M610 396 L690 396" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M320 448 L380 448" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M610 448 L690 448" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M320 500 L380 500" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M610 500 L690 500" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M320 552 L380 552" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M610 552 L690 552" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M320 604 L380 604" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M610 604 L690 604" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M320 656 L380 656" marker-end="url(#mn-au-fr)"/><path class="mn-edge" d="M610 656 L690 656" marker-end="url(#mn-au-fr)"/><g class="mn-node input" data-node="cud-n"><rect x="20" y="10" width="300" height="44" rx="8"/><text class="t" x="170" y="37">Obtenir ou renouveler le CUD</text></g><g class="mn-node output" data-node="cud-p" data-ir="cud" tabindex="0" role="button"><rect x="380" y="10" width="230" height="44" rx="8"/><text class="t" x="495" y="37">CUD</text></g><g class="mn-node signal" data-node="cud-r"><rect x="690" y="10" width="310" height="44" rx="8"/><text class="t" x="845" y="37">conditions, étapes et commission de votre province</text></g><g class="mn-node input" data-node="sube-n"><rect x="20" y="62" width="300" height="44" rx="8"/><text class="t" x="170" y="89">Voyager gratuitement</text></g><g class="mn-node output" data-node="sube-p" data-ir="cud" tabindex="0" role="button"><rect x="380" y="62" width="230" height="44" rx="8"/><text class="t" x="495" y="89">CUD → SUBE</text></g><g class="mn-node signal" data-node="sube-r"><rect x="690" y="62" width="310" height="44" rx="8"/><text class="t" x="845" y="89">associer le CUD à la carte SUBE</text></g><g class="mn-node input" data-node="beneficios-n"><rect x="20" y="114" width="300" height="44" rx="8"/><text class="t" x="170" y="141">Savoir à quoi j&#x27;ai droit</text></g><g class="mn-node output" data-node="beneficios-p" data-ir="calculadora" tabindex="0" role="button"><rect x="380" y="114" width="230" height="44" rx="8"/><text class="t" x="495" y="141">Simulateur</text></g><g class="mn-node signal" data-node="beneficios-r"><rect x="690" y="114" width="310" height="44" rx="8"/><text class="t" x="845" y="141">prestations selon votre situation</text></g><g class="mn-node input" data-node="pension-n"><rect x="20" y="166" width="300" height="44" rx="8"/><text class="t" x="170" y="193">Percevoir une pension</text></g><g class="mn-node output" data-node="pension-p" data-ir="pensiones" tabindex="0" role="button"><rect x="380" y="166" width="230" height="44" rx="8"/><text class="t" x="495" y="193">Pensions</text></g><g class="mn-node signal" data-node="pension-r"><rect x="690" y="166" width="310" height="44" rx="8"/><text class="t" x="845" y="193">pension d&#x27;invalidité : conditions</text></g><g class="mn-node input" data-node="condicion-n"><rect x="20" y="218" width="300" height="44" rx="8"/><text class="t" x="170" y="245">Comprendre une condition de santé</text></g><g class="mn-node output" data-node="condicion-p" data-ir="condiciones" tabindex="0" role="button"><rect x="380" y="218" width="230" height="44" rx="8"/><text class="t" x="495" y="245">Conditions de santé</text></g><g class="mn-node signal" data-node="condicion-r"><rect x="690" y="218" width="310" height="44" rx="8"/><text class="t" x="845" y="245">autisme, épilepsie, vision et 11 autres</text></g><g class="mn-node input" data-node="tratamiento-n"><rect x="20" y="270" width="300" height="44" rx="8"/><text class="t" x="170" y="297">Traitements et recherche</text></g><g class="mn-node output" data-node="tratamiento-p" data-ir="tratamientos" tabindex="0" role="button"><rect x="380" y="270" width="230" height="44" rx="8"/><text class="t" x="495" y="297">Traitements · Médical</text></g><g class="mn-node signal" data-node="tratamiento-r"><rect x="690" y="270" width="310" height="44" rx="8"/><text class="t" x="845" y="297">PubMed, essais, innovations</text></g><g class="mn-node input" data-node="hogar-n"><rect x="20" y="322" width="300" height="44" rx="8"/><text class="t" x="170" y="349">Trouver un foyer</text></g><g class="mn-node output" data-node="hogar-p" data-ir="hogares" tabindex="0" role="button"><rect x="380" y="322" width="230" height="44" rx="8"/><text class="t" x="495" y="349">Foyers</text></g><g class="mn-node signal" data-node="hogar-r"><rect x="690" y="322" width="310" height="44" rx="8"/><text class="t" x="845" y="349">carte et adresses par province</text></g><g class="mn-node input" data-node="trabajo-n"><rect x="20" y="374" width="300" height="44" rx="8"/><text class="t" x="170" y="401">Trouver un emploi</text></g><g class="mn-node output" data-node="trabajo-p" data-ir="laboral" tabindex="0" role="button"><rect x="380" y="374" width="230" height="44" rx="8"/><text class="t" x="495" y="401">Emploi</text></g><g class="mn-node signal" data-node="trabajo-r"><rect x="690" y="374" width="310" height="44" rx="8"/><text class="t" x="845" y="401">quotas d&#x27;emploi et lois provinciales</text></g><g class="mn-node input" data-node="normas-n"><rect x="20" y="426" width="300" height="44" rx="8"/><text class="t" x="170" y="453">Voir les textes publiés</text></g><g class="mn-node output" data-node="normas-p" data-ir="normativa" tabindex="0" role="button"><rect x="380" y="426" width="230" height="44" rx="8"/><text class="t" x="495" y="453">Réglementation</text></g><g class="mn-node signal" data-node="normas-r"><rect x="690" y="426" width="310" height="44" rx="8"/><text class="t" x="845" y="453">Bulletin officiel du jour, avec recherche</text></g><g class="mn-node input" data-node="mayores-n"><rect x="20" y="478" width="300" height="44" rx="8"/><text class="t" x="170" y="505">Personne âgée</text></g><g class="mn-node output" data-node="mayores-p" data-ir="mayores" tabindex="0" role="button"><rect x="380" y="478" width="230" height="44" rx="8"/><text class="t" x="495" y="505">Personnes âgées</text></g><g class="mn-node signal" data-node="mayores-r"><rect x="690" y="478" width="310" height="44" rx="8"/><text class="t" x="845" y="505">CUD, droits et ressources 65+</text></g><g class="mn-node input" data-node="senas-n"><rect x="20" y="530" width="300" height="44" rx="8"/><text class="t" x="170" y="557">Langue des signes</text></g><g class="mn-node output" data-node="senas-p" data-ir="senas" tabindex="0" role="button"><rect x="380" y="530" width="230" height="44" rx="8"/><text class="t" x="495" y="557">Langue des signes</text></g><g class="mn-node signal" data-node="senas-r"><rect x="690" y="530" width="310" height="44" rx="8"/><text class="t" x="845" y="557">LSA, loi 27.710 et cours</text></g><g class="mn-node input" data-node="datos-n"><rect x="20" y="582" width="300" height="44" rx="8"/><text class="t" x="170" y="609">Voir ou comparer des données</text></g><g class="mn-node output" data-node="datos-p" data-ir="estadistico" tabindex="0" role="button"><rect x="380" y="582" width="230" height="44" rx="8"/><text class="t" x="495" y="609">Statistiques · Comparateur</text></g><g class="mn-node signal" data-node="datos-r"><rect x="690" y="582" width="310" height="44" rx="8"/><text class="t" x="845" y="609">CUD par province et par type</text></g><g class="mn-node input" data-node="caba-n"><rect x="20" y="634" width="300" height="44" rx="8"/><text class="t" x="170" y="661">J&#x27;habite à Buenos Aires (ville)</text></g><g class="mn-node output" data-node="caba-p" data-ir="gcba" tabindex="0" role="button"><rect x="380" y="634" width="230" height="44" rx="8"/><text class="t" x="495" y="661">GCBA · Comuna_07</text></g><g class="mn-node signal" data-node="caba-r"><rect x="690" y="634" width="310" height="44" rx="8"/><text class="t" x="845" y="661">écoles, santé et Comuna 7</text></g></svg></div>
+        </div>
+        <div class="card">
+          <h3>Ce que contient chaque onglet</h3>
+          <div class="am-table-wrap"><table class="tbl mn-tabla">
+            <thead><tr><th scope="col">Onglet</th><th scope="col">À quoi il sert</th></tr></thead>
+            <tbody><tr><td>Bienvenue</td><td>Page d&#x27;entrée : ce qu&#x27;est le site, les chiffres clés avec leur source, le choix de la langue et des accès directs.</td></tr><tr><td>Accueil</td><td>Vue d&#x27;ensemble du site et accès directs à chaque section.</td></tr><tr><td>CUD</td><td>Ce qu&#x27;est le Certificat unique de handicap (CUD) : conditions, formulaires, étapes, la commission d&#x27;évaluation de chaque province, prestations, comment l&#x27;associer à la carte de transport SUBE et questions fréquentes.</td></tr><tr><td>Médical</td><td>Articles scientifiques récents de PubMed (avec un résumé en espagnol) et essais cliniques qui recrutent des patients. Recherche possible par thème.</td></tr><tr><td>Statistiques</td><td>CUD en vigueur par province, par type de handicap et dans le temps, avec une carte du pays et des communes de la ville de Buenos Aires.</td></tr><tr><td>Innovations</td><td>Traitements nouveaux ou expérimentaux, avec leur niveau de preuve et un avertissement médical.</td></tr><tr><td>Simulateur</td><td>Répondez à quelques questions pour voir les prestations auxquelles vous pourriez avoir droit.</td></tr><tr><td>Pensions</td><td>La pension non contributive d&#x27;invalidité (PNC-PS, décret 84/2026) : conditions de référence, démarche et motifs de suspension.</td></tr><tr><td>Conditions de santé</td><td>Quatorze sous-onglets (autisme, langage, dyslexie, surdité, épilepsie, maladies rares, santé mentale, vision, diabète, maladie cœliaque, mucoviscidose, cancer de l&#x27;enfant, greffe et autres conditions) avec les droits et un guide pratique. Ceux marqués d&#x27;un * attendent une relecture professionnelle.</td></tr><tr><td>Traitements</td><td>Musicothérapie, traitements de la vision, autres thérapies et traitements expérimentaux, avec leurs sources.</td></tr><tr><td>Comparateur</td><td>Choisissez deux provinces et comparez côte à côte les prestations, les quotas d&#x27;emploi et les commissions d&#x27;évaluation.</td></tr><tr><td>Maladies rares (EPOF)</td><td>Les maladies rares en trois sous-onglets : informations médicales et pathologies, diagnostic et traitements, et la loi 26.689 avec le CUD.</td></tr><tr><td>À propos</td><td>Présentation du projet : le problème qu&#x27;il traite et la façon dont il est construit.</td></tr><tr><td>GCBA</td><td>Écoles d&#x27;éducation spécialisée et centres de santé de la ville de Buenos Aires, avec des cartes.</td></tr><tr><td>Personnes âgées</td><td>CUD et droits des personnes de 65 ans et plus, typologies, carte par province, simulateur et ressources.</td></tr><tr><td>Langue des signes</td><td>La langue des signes argentine (loi 27.710) et des ressources d&#x27;autres pays.</td></tr><tr><td>Emploi</td><td>Quota d&#x27;emplois dans le secteur public, incitations pour les entreprises privées et lois de chaque province, avec leur vérification.</td></tr><tr><td>Réglementation</td><td>Les textes sur le handicap publiés chaque jour ouvrable au Bulletin officiel (tarifs, pensions, CUD, allocations), avec recherche, résumé et lien officiel.</td></tr><tr><td>Foyers</td><td>Foyers pour personnes handicapées (Pequeños Cottolengos et autres) avec carte, adresses et l&#x27;organisme de chaque province auprès duquel demander une place.</td></tr><tr><td>Guide</td><td>Ce guide, en espagnol, anglais et français, avec les deux schémas.</td></tr><tr><td>Droits et démarches</td><td>Huit sous-onglets : transport gratuit, véhicule et stationnement, éducation inclusive, réclamations auprès de l&#x27;obra social ou de l&#x27;assurance privée, allocations de l&#x27;ANSES, tourisme accessible, sport adapté, et sexualité, éducation sexuelle et violences. Ceux marqués d&#x27;un * attendent une relecture professionnelle.</td></tr><tr><td>Comuna_07</td><td>Enquête de voisinage de la Comuna 7 de la ville de Buenos Aires.</td></tr></tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <h3>Schéma de fonctionnement : d&#x27;où viennent les données</h3>
+          <p>Des processus automatiques mettent à jour les données médicales chaque mercredi et les statistiques chaque lundi ; le serveur les relance aussi tous les 15 jours, un contrôle quotidien vérifie que le site répond et un contrôle mensuel que les données sont à jour. Les lois, guides et adresses sont saisis à la main, chacun avec sa source.</p>
+          <ul class="mn-legend"><li><span class="mn-sw input"></span>Source ou entrée</li><li><span class="mn-sw control"></span>Contrôle</li><li><span class="mn-sw process"></span>Processus</li><li><span class="mn-sw store"></span>Donnée enregistrée</li><li><span class="mn-sw endpoint"></span>API</li><li><span class="mn-sw output"></span>Ce que vous voyez</li></ul>
+          <div class="mn-graph"><svg viewBox="0 0 1060 470" width="1060" role="img" aria-label="Schéma de fonctionnement : des sources officielles et scientifiques aux onglets du site"><defs><marker id="mn-af-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mn-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs><path class="mn-edge" d="M200 49 L215 49 L215 110 L230 110" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M200 124 L230 124" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M200 199 L215 199 L215 138 L230 138" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M200 274 L215 274 L215 300 L230 300" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M200 349 L215 349 L215 322 L230 322" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M200 424 L230 424" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M320 188 L320 153" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M320 246 L320 282" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M410 124 L440 124" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M410 311 L440 311" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M410 424 L440 424" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M620 124 L635 124 L635 207 L650 207" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M620 311 L635 311 L635 227 L650 227" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M620 424 L640 424 L640 240 L650 240" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M740 153 L740 188" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M830 207 L845 207 L845 161 L860 161" marker-end="url(#mn-af-fr)"/><path class="mn-edge" d="M950 378 L950 395" marker-end="url(#mn-af-fr)"/><g class="mn-node input" data-node="pubmed"><rect x="20" y="20" width="180" height="58" rx="8"/><text class="t" x="110" y="47">PubMed</text><text class="s" x="110" y="63">articles ; aussi en direct</text></g><g class="mn-node input" data-node="ctgov"><rect x="20" y="95" width="180" height="58" rx="8"/><text class="t" x="110" y="122">ClinicalTrials.gov</text><text class="s" x="110" y="138">essais qui recrutent</text></g><g class="mn-node input" data-node="mymemory"><rect x="20" y="170" width="180" height="58" rx="8"/><text class="t" x="110" y="197">MyMemory</text><text class="s" x="110" y="213">traduction des résumés</text></g><g class="mn-node input" data-node="datosgob"><rect x="20" y="245" width="180" height="58" rx="8"/><text class="t" x="110" y="272">ANDIS · INDEC</text><text class="s" x="110" y="288">rapport officiel CUD, population</text></g><g class="mn-node input" data-node="georef"><rect x="20" y="320" width="180" height="58" rx="8"/><text class="t" x="110" y="347">GeoRef</text><text class="s" x="110" y="363">provinces et communes</text></g><g class="mn-node input" data-node="normas"><rect x="20" y="395" width="180" height="58" rx="8"/><text class="t" x="110" y="422">Lois et guides officiels</text><text class="s" x="110" y="438">lois, ANDIS, Don Orione</text></g><g class="mn-node process" data-node="etl_med"><rect x="230" y="95" width="180" height="58" rx="8"/><text class="t" x="320" y="122">ETL médical</text><text class="s" x="320" y="138">GitHub Actions, le mercredi</text></g><g class="mn-node control" data-node="sched"><rect x="230" y="188" width="180" height="58" rx="8"/><text class="t" x="320" y="215">Planificateur interne</text><text class="s" x="320" y="231">tous les 15 jours, sur le serveur</text></g><g class="mn-node process" data-node="etl_est"><rect x="230" y="282" width="180" height="58" rx="8"/><text class="t" x="320" y="309">Scraper + ETL statistique</text><text class="s" x="320" y="325">GitHub Actions, le lundi</text></g><g class="mn-node process" data-node="revision"><rect x="230" y="395" width="180" height="58" rx="8"/><text class="t" x="320" y="422">Révision manuelle</text><text class="s" x="320" y="438">source et vérification</text></g><g class="mn-node store" data-node="cache"><rect x="440" y="95" width="180" height="58" rx="8"/><text class="t" x="530" y="115">Cache médical</text><text class="s" x="530" y="131">etl_medico_cache.json</text><text class="s" x="530" y="145">traducciones_es.json</text></g><g class="mn-node store" data-node="csv"><rect x="440" y="282" width="180" height="58" rx="8"/><text class="t" x="530" y="309">Données statistiques</text><text class="s" x="530" y="325">data/processed/*.csv</text></g><g class="mn-node store" data-node="curados"><rect x="440" y="395" width="180" height="58" rx="8"/><text class="t" x="530" y="422">Données vérifiées</text><text class="s" x="530" y="438">datos_cud.py, générateurs</text></g><g class="mn-node control" data-node="health"><rect x="650" y="95" width="180" height="58" rx="8"/><text class="t" x="740" y="122">Contrôles</text><text class="s" x="740" y="138">quotidien et fraîcheur mensuelle</text></g><g class="mn-node endpoint" data-node="api"><rect x="650" y="188" width="180" height="58" rx="8"/><text class="t" x="740" y="215">API FastAPI</text><text class="s" x="740" y="231">/api/cud, /api/provincias…</text></g><g class="mn-node output" data-node="sitio"><rect x="860" y="132" width="180" height="58" rx="8"/><text class="t" x="950" y="159">Site web</text><text class="s" x="950" y="175">onglets et cartes</text></g><g class="mn-node input" data-node="forms"><rect x="860" y="320" width="180" height="58" rx="8"/><text class="t" x="950" y="347">Formulaires</text><text class="s" x="950" y="363">contact et enquête</text></g><g class="mn-node output" data-node="email"><rect x="860" y="395" width="180" height="58" rx="8"/><text class="t" x="950" y="422">Messagerie de l&#x27;équipe</text><text class="s" x="950" y="438">rien n&#x27;est stocké sur le site</text></g></svg></div>
+        </div>
+        <div class="card">
+          <h3>Confidentialité et avertissements</h3>
+          <ul class="ls-lista"><li>Les formulaires de contact et d'enquête sont envoyés par courriel à l'équipe ; le site ne les enregistre dans aucune base de données.</li><li>Le site utilise les statistiques de visites de Google Analytics.</li><li>Ces informations sont éducatives : pour toute décision médicale ou juridique, consultez un professionnel et l'organisme officiel.</li><li>Vous avez trouvé une erreur ou une donnée périmée ? Signalez-la-nous via le formulaire de contact.</li></ul>
+        </div>
+      </div>
     </div>
   </div>
   <script>
+    /* El idioma del manual sigue al selector global (ES | EN | FR): ver I18N.setIdioma. */
     function mnIdioma(lang) {
+      if (!['es', 'en', 'fr'].includes(lang)) lang = 'es';
       document.querySelectorAll('#panel-manual .mn-idioma').forEach(d => { d.hidden = d.dataset.lang !== lang; });
-      document.querySelectorAll('#panel-manual [data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
-      try { localStorage.setItem('manual-lang', lang); } catch (e) {}
     }
+    document.addEventListener('idioma-cambiado', ev => mnIdioma(ev.detail.lang));
     function mnIr(destino) {
       switchTab(destino);
     }
     function initManual() {
-      document.querySelectorAll('#panel-manual [data-set-lang]').forEach(b => b.addEventListener('click', () => mnIdioma(b.dataset.setLang)));
       document.querySelectorAll('#panel-manual [data-ir]').forEach(n => {
         n.addEventListener('click', () => mnIr(n.dataset.ir));
         n.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); mnIr(n.dataset.ir); } });
       });
-      let lang = 'es';
-      try { lang = localStorage.getItem('manual-lang') || 'es'; } catch (e) {}
-      mnIdioma(lang === 'en' ? 'en' : 'es');
+      mnIdioma(typeof I18N !== 'undefined' ? I18N.actual : 'es');
     }
   </script>
 <!-- MANUAL:FIN -->
@@ -4881,7 +5078,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
       const msg    = document.getElementById('contacto-mensaje').value.trim();
 
       if (!nombre || !email || !msg) {
-        alert('Por favor completa nombre, email y mensaje.');
+        alert(I18N.t('Por favor completa nombre, email y mensaje.'));
         return;
       }
 
@@ -4899,13 +5096,13 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
 
         if (!r.ok) throw new Error('fallo el envio');
 
-        alert('Gracias, tu mensaje fue enviado correctamente.');
+        alert(I18N.t('Gracias, tu mensaje fue enviado correctamente.'));
         document.getElementById('contacto-nombre').value = '';
         document.getElementById('contacto-email').value = '';
         document.getElementById('contacto-mensaje').value = '';
         closeContacto();
       } catch (err) {
-        alert('No se pudo enviar el mensaje. Por favor intenta nuevamente en unos minutos.');
+        alert(I18N.t('No se pudo enviar el mensaje. Por favor intenta nuevamente en unos minutos.'));
       } finally {
         btn.disabled = false;
         btn.textContent = textoOriginal;
@@ -4969,13 +5166,16 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
     let leyendoEnVoz = false;
     let keepAliveTimer = null;
 
-    function textoDelPanelActivo() {
+    /* Texto de la pestaña abierta, agrupado por idioma: [{ lang, texto }].
+       El idioma de cada bloque es su atributo lang más cercano: lo traducido está en el
+       idioma elegido y lo que todavía no tiene traducción queda marcado con su idioma. */
+    function segmentosDelPanelActivo() {
       const panel = document.querySelector('.panel.visible');
-      if (!panel) return '';
+      if (!panel) return [];
       const selector = 'h1, h2, h3, h4, h5, p, li, dt, dd, td, th, label, .verse-item, .kv-row';
       const nodos = Array.from(panel.querySelectorAll(selector));
       const nodoSet = new Set(nodos);
-      const partes = [];
+      const segmentos = [];
       nodos.forEach(el => {
         let ancestro = el.parentElement;
         let anidado = false;
@@ -4984,10 +5184,16 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
           ancestro = ancestro.parentElement;
         }
         if (anidado) return;
+        if (el.closest('[hidden]')) return;   // lo oculto (p. ej. el Manual en los otros idiomas) no se lee
         const txt = (el.innerText || el.textContent || '').trim();
-        if (txt) partes.push(txt);
+        if (!txt) return;
+        const marca = el.closest('[lang]');
+        const lang = (marca ? marca.getAttribute('lang') : 'es').slice(0, 2).toLowerCase();
+        const ultimo = segmentos[segmentos.length - 1];
+        if (ultimo && ultimo.lang === lang) ultimo.texto += '. ' + txt;
+        else segmentos.push({ lang, texto: txt });
       });
-      return partes.join('. ');
+      return segmentos;
     }
 
     function actualizarBotonEscuchar(hablando) {
@@ -5018,22 +5224,39 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
          detenía la lectura (con fragmentos cortos ya no hace falta). */
     let colaLectura = [];
     let vozEspanol = null;
+    /* Voz por idioma (ES / EN / FR): se usa la del idioma de cada fragmento. Si el equipo
+       no tiene voz de ese idioma, se pide igual con utter.lang y el navegador elige. */
+    const VOZ_PREFERIDA = {
+      es: ['es-AR', 'es-419', 'es-US', 'es-MX', 'es-ES'],
+      en: ['en-US', 'en-GB', 'en-CA', 'en-AU', 'en-IE', 'en-IN'],
+      fr: ['fr-FR', 'fr-CA', 'fr-BE', 'fr-CH'],
+    };
+    const VOZ_RESPALDO = { es: 'es-AR', en: 'en-US', fr: 'fr-FR' };
+    let vozPorIdioma = {};
 
-    function elegirVozEspanol() {
-      if (!speechSoportado) return;
+    function elegirVoz(lang) {
+      if (!speechSoportado) return null;
+      if (lang in vozPorIdioma) return vozPorIdioma[lang];
       const voces = window.speechSynthesis.getVoices() || [];
-      const pref = ['es-AR', 'es-419', 'es-US', 'es-MX', 'es-ES'];
-      vozEspanol = null;
-      for (const code of pref) {
-        vozEspanol = voces.find(v => (v.lang || '').replace('_', '-').toLowerCase() === code.toLowerCase());
-        if (vozEspanol) break;
+      let voz = null;
+      for (const code of (VOZ_PREFERIDA[lang] || [])) {
+        voz = voces.find(v => (v.lang || '').replace('_', '-').toLowerCase() === code.toLowerCase());
+        if (voz) break;
       }
-      if (!vozEspanol) vozEspanol = voces.find(v => (v.lang || '').toLowerCase().startsWith('es')) || null;
+      if (!voz) voz = voces.find(v => (v.lang || '').toLowerCase().startsWith(lang)) || null;
+      if (voces.length) vozPorIdioma[lang] = voz;   // sin voces cargadas todavía, no se memoriza
+      return voz;
+    }
+    function elegirVozEspanol() {
+      vozPorIdioma = {};
+      vozEspanol = elegirVoz('es');
     }
     if (speechSoportado) {
       elegirVozEspanol();
       window.speechSynthesis.onvoiceschanged = elegirVozEspanol;
     }
+    // al cambiar de idioma se corta la lectura en curso (seguiría con la voz anterior)
+    document.addEventListener('idioma-cambiado', () => detenerLectura());
 
     function fragmentarTexto(texto, max) {
       const partes = texto.replace(/\s+/g, ' ').match(/[^.!?;:]+[.!?;:]*\s*/g) || [texto];
@@ -5070,11 +5293,12 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
 
     function leerSiguiente() {
       if (!leyendoEnVoz) return;
-      const frag = colaLectura.shift();
-      if (!frag) { detenerLectura(); return; }
-      const utter = new SpeechSynthesisUtterance(frag);
-      utter.lang = vozEspanol ? vozEspanol.lang : 'es-AR';
-      if (vozEspanol) utter.voice = vozEspanol;
+      const item = colaLectura.shift();
+      if (!item) { detenerLectura(); return; }
+      const voz = elegirVoz(item.lang);
+      const utter = new SpeechSynthesisUtterance(item.texto);
+      utter.lang = voz ? voz.lang : (VOZ_RESPALDO[item.lang] || 'es-AR');
+      if (voz) utter.voice = voz;
       utter.rate = 1;
       utter.onend = () => leerSiguiente();
       utter.onerror = (e) => {
@@ -5087,25 +5311,29 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
 
     function toggleListen() {
       if (!speechSoportado) {
-        alert('Tu navegador no soporta la lectura en voz alta.');
+        alert(I18N.t('Tu navegador no soporta la lectura en voz alta.'));
         return;
       }
       if (leyendoEnVoz) {
         detenerLectura();
         return;
       }
-      const texto = textoDelPanelActivo();
-      if (!texto.trim()) {
-        alert('No hay contenido para leer en esta sección.');
+      const segmentos = segmentosDelPanelActivo();
+      if (!segmentos.length) {
+        alert(I18N.t('No hay contenido para leer en esta sección.'));
         return;
       }
       window.speechSynthesis.cancel();
       if (!vozEspanol) elegirVozEspanol();
-      colaLectura = fragmentarTexto(limpiarParaVoz(texto), 220).filter(tieneContenido);
+      colaLectura = [];
+      segmentos.forEach(({ lang, texto }) =>
+        fragmentarTexto(limpiarParaVoz(texto), 220).filter(tieneContenido)
+          .forEach(f => colaLectura.push({ texto: f, lang })));
       actualizarBotonEscuchar(true);
       leerSiguiente();
     }
 
+    document.addEventListener('DOMContentLoaded', () => onTabOpen('portada'));
     document.addEventListener('DOMContentLoaded', () => {
       if (!speechSoportado) {
         const btn = document.getElementById('btn-listen');
@@ -5174,6 +5402,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
     ajustarAltoMenu();
     window.addEventListener('resize', ajustarAltoMenu);
     window.addEventListener('load', ajustarAltoMenu);
+    document.addEventListener('idioma-cambiado', ajustarAltoMenu);
 
     function switchTab(name) {
       if (CONDICIONES.includes(name) || EPOF.includes(name) || DERECHOS.includes(name) || document.querySelector('.tab-btn[data-panel="' + name + '"]')) {
@@ -5184,6 +5413,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
     function onTabOpen(name) {
       if (loaded[name]) return;
       loaded[name] = true;
+      if (name === 'portada') initPortada();
       if (name === 'cud') initCud();
       if (name === 'estadistico') initEstadistico();
       if (name === 'gcba') initGcba();
@@ -6595,7 +6825,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
       const laboral    = document.getElementById('calc-laboral').value;
 
       if (!provincia || !tipo || !laboral) {
-        alert('Por favor completá los 3 campos.');
+        alert(I18N.t('Por favor completá los 3 campos.'));
         return;
       }
 
@@ -6677,8 +6907,8 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
     async function compararProvincias() {
       const pa = document.getElementById('comp-prov-a').value;
       const pb = document.getElementById('comp-prov-b').value;
-      if (!pa || !pb) { alert('Seleccioná ambas provincias.'); return; }
-      if (pa === pb) { alert('Seleccioná dos provincias diferentes.'); return; }
+      if (!pa || !pb) { alert(I18N.t('Seleccioná ambas provincias.')); return; }
+      if (pa === pb) { alert(I18N.t('Seleccioná dos provincias diferentes.')); return; }
 
       const res = document.getElementById('comp-resultado');
       res.style.display = 'block';
@@ -7269,6 +7499,371 @@ Teléfono / correo: [datos de contacto]` },
       document.querySelectorAll('#am-calc select').forEach(s => s.addEventListener('change', amCalcular));
       amCalcular();
     }
+  </script>
+  <!-- ====================== IDIOMA (ES / EN / FR) ======================
+       Fuente única de textos: el HTML tal como está (en español; la pestaña
+       "Acerca de" está escrita en inglés y lleva lang="en").
+       Las traducciones viven en data/i18n/{es,en,fr}.json con las mismas claves
+       (data/i18n/fuente.json guarda el texto de origen de cada clave) y las sirve
+       /i18n/{lang}.json como {texto de origen: traducción}.
+       Si falta una traducción queda el texto de origen marcado con su idioma
+       (lang="es"), así la voz y los lectores de pantalla lo pronuncian bien.
+       Guía de coordinación: docs/I18N_COORDINACION.md -->
+  <script>
+    const I18N = (() => {
+      const IDIOMAS = ['es', 'en', 'fr'];
+      const NOMBRES = { es: 'Español', en: 'English', fr: 'Français' };
+      const INLINE = new Set(['A', 'ABBR', 'B', 'BDI', 'BDO', 'BR', 'CITE', 'CODE', 'DATA', 'DFN', 'EM', 'I',
+        'KBD', 'MARK', 'Q', 'S', 'SAMP', 'SMALL', 'SPAN', 'STRONG', 'SUB', 'SUP', 'TIME', 'U', 'VAR', 'WBR', 'IMG']);
+      const SALTAR = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'SVG', 'CANVAS', 'TEMPLATE', 'IFRAME']);
+      const ATRIBUTOS = ['title', 'aria-label', 'placeholder', 'alt'];
+      const LETRA = /\p{L}/u;
+      const NUM = /\d+(?:[.,:\/]\d+)*/g;
+
+      let actual = 'es';
+      const dic = {};                 // lang -> {texto de origen: traducción}
+      const inverso = {};             // lang -> Set(traducciones), para no retraducir lo ya traducido
+      const registros = new Set();    // unidades modificadas (para volver al original)
+      const porNodo = new WeakMap();  // nodo -> registro
+      const faltantes = new Set();    // claves sin traducción en el idioma actual (diagnóstico)
+      let propio = false;
+      let obs = null;
+
+      function saltar(el) {
+        return SALTAR.has(el.tagName.toUpperCase()) || el.hasAttribute('data-i18n-skip') ||
+               el.getAttribute('translate') === 'no' || el.classList.contains('leaflet-container');
+      }
+      function dentroDeSalto(el) {
+        for (let n = el; n && n.nodeType === 1; n = n.parentElement) if (saltar(n)) return true;
+        return false;
+      }
+      function soloEnLinea(el) {
+        for (const c of el.children) {
+          if (!INLINE.has(c.tagName.toUpperCase()) || saltar(c) || !soloEnLinea(c)) return false;
+        }
+        return true;
+      }
+      /* idioma en que está escrito el texto (el atributo lang más cercano debajo de <html>) */
+      function idiomaOrigen(n) {
+        for (let e = n.nodeType === 1 ? n : n.parentElement; e && e !== document.documentElement; e = e.parentElement) {
+          if (e.hasAttribute('lang') && !e.hasAttribute('data-i18n-l')) return e.getAttribute('lang').slice(0, 2);
+        }
+        return 'es';
+      }
+      function idiomaEfectivo(el) {
+        const e = el.closest('[lang]');
+        return e ? e.getAttribute('lang').slice(0, 2) : 'es';
+      }
+
+      /* Clave = contenido con las etiquetas en línea como <0>…</0> y los números como {0}. */
+      function textoClave(t, nums) {
+        return t.replace(/[<{]/g, c => (c === '<' ? '&lt;' : '&lbrace;')).replace(NUM, m => '{' + (nums.push(m) - 1) + '}');
+      }
+      function serializar(el) {
+        const tags = [], nums = [];
+        const rec = n => {
+          let s = '';
+          n.childNodes.forEach(c => {
+            if (c.nodeType === 3) s += textoClave(c.nodeValue, nums);
+            else if (c.nodeType === 1) {
+              const i = tags.push(c) - 1;
+              s += c.childNodes.length ? '<' + i + '>' + rec(c) + '</' + i + '>' : '<' + i + '/>';
+            }
+          });
+          return s;
+        };
+        return { clave: rec(el).replace(/\s+/g, ' ').trim(), tags, nums };
+      }
+      function claveTexto(s) {
+        const nums = [];
+        return { clave: textoClave(s, nums).replace(/\s+/g, ' ').trim(), nums };
+      }
+
+      const TOKEN = /<(\d+)\/>|<(\d+)>|<\/(\d+)>|\{(\d+)\}|&lt;|&lbrace;|[^<{&]+|[<{&]/g;
+      /* Valida la traducción antes de tocar el DOM: etiquetas balanceadas y existentes, números válidos. */
+      function valida(trad, tags, nums) {
+        const pila = [], usados = new Set();
+        let m;
+        TOKEN.lastIndex = 0;
+        while ((m = TOKEN.exec(trad))) {
+          if (m[1] !== undefined || m[2] !== undefined) {
+            const k = +(m[1] !== undefined ? m[1] : m[2]);
+            if (!tags || k >= tags.length || usados.has(k)) return false;
+            if (m[1] !== undefined && tags[k].childNodes.length) return false;
+            usados.add(k);
+            if (m[2] !== undefined) pila.push(k);
+          } else if (m[3] !== undefined) {
+            if (pila.pop() !== +m[3]) return false;
+          } else if (m[4] !== undefined && +m[4] >= nums.length) return false;
+        }
+        return pila.length === 0;
+      }
+      function construir(trad, tags, nums) {
+        const frag = document.createDocumentFragment();
+        const pila = [frag];
+        const tope = () => pila[pila.length - 1];
+        const txt = s => tope().appendChild(document.createTextNode(s));
+        let m;
+        TOKEN.lastIndex = 0;
+        while ((m = TOKEN.exec(trad))) {
+          if (m[1] !== undefined || m[2] !== undefined) {
+            const orig = tags[+(m[1] !== undefined ? m[1] : m[2])];
+            orig.replaceChildren();
+            tope().appendChild(orig);
+            if (m[2] !== undefined) pila.push(orig);
+          } else if (m[3] !== undefined) pila.pop();
+          else if (m[4] !== undefined) txt(nums[+m[4]]);
+          else if (m[0] === '&lt;') txt('<');
+          else if (m[0] === '&lbrace;') txt('{');
+          else txt(m[0]);
+        }
+        return frag;
+      }
+      function rellenar(trad, nums) {
+        return trad.replace(/\{(\d+)\}/g, (_, i) => (nums[+i] !== undefined ? nums[+i] : '')).replace(/&lt;/g, '<').replace(/&lbrace;/g, '{');
+      }
+
+      function marcarIdioma(reg, el, lang) {
+        if (idiomaEfectivo(el) === lang) return;
+        reg.langPrevio = el.getAttribute('lang');
+        reg.langPuesto = true;
+        el.setAttribute('lang', lang);
+        el.setAttribute('data-i18n-l', '');
+      }
+      function restaurar(reg) {
+        if (reg.tipo === 'el') reg.hijos.forEach(([n, kids]) => n.replaceChildren(...kids));
+        else if (reg.tipo === 'txt') reg.nodo.nodeValue = reg.orig;
+        else if (reg.tipo === 'attr') reg.nodo.setAttribute(reg.attr, reg.orig);
+        olvidar(reg);
+      }
+      function olvidar(reg) {
+        if (reg.langPuesto) {
+          const el = reg.nodo;
+          if (reg.langPrevio === null) el.removeAttribute('lang'); else el.setAttribute('lang', reg.langPrevio);
+          el.removeAttribute('data-i18n-l');
+        }
+        registros.delete(reg);
+        if (reg.tipo === 'attr') {
+          const m = porNodo.get(reg.nodo);
+          if (m && m.attrs) delete m.attrs[reg.attr];
+        } else porNodo.delete(reg.nodo);
+      }
+
+      function traducirElemento(el) {
+        if (porNodo.has(el) && porNodo.get(el).tipo === 'el') return;
+        const src = idiomaOrigen(el);
+        if (src === actual) return;
+        const { clave, tags, nums } = serializar(el);
+        if (!LETRA.test(clave.replace(/<\/?\d+\/?>|\{\d+\}/g, ''))) return;
+        if (inverso[actual] && inverso[actual].has(clave)) return;
+        const trad = (dic[actual] || {})[clave];
+        const reg = { tipo: 'el', nodo: el, hijos: [[el, Array.from(el.childNodes)]] };
+        if (trad && valida(trad, tags, nums)) {
+          if (el.tagName === 'OPTION' && !el.hasAttribute('value')) el.setAttribute('value', el.textContent);
+          tags.forEach(t => reg.hijos.push([t, Array.from(t.childNodes)]));
+          el.replaceChildren(construir(trad, tags, nums));
+          marcarIdioma(reg, el, actual);
+        } else {
+          faltantes.add(clave);
+          marcarIdioma(reg, el, src);
+          if (!reg.langPuesto) return;
+        }
+        registros.add(reg);
+        porNodo.set(el, reg);
+      }
+      function traducirTexto(nodo) {
+        if (porNodo.has(nodo)) return;
+        const src = idiomaOrigen(nodo);
+        if (src === actual) return;
+        const v = nodo.nodeValue;
+        const { clave, nums } = claveTexto(v);
+        if (!LETRA.test(clave.replace(/\{\d+\}/g, ''))) return;
+        if (inverso[actual] && inverso[actual].has(clave)) return;
+        const trad = (dic[actual] || {})[clave];
+        if (!trad) { faltantes.add(clave); return; }
+        const reg = { tipo: 'txt', nodo, orig: v };
+        nodo.nodeValue = v.match(/^\s*/)[0] + rellenar(trad, nums) + v.match(/\s*$/)[0];
+        registros.add(reg);
+        porNodo.set(nodo, reg);
+      }
+      function traducirAtributos(el) {
+        ATRIBUTOS.forEach(a => {
+          if (!el.hasAttribute(a)) return;
+          const m = porNodo.get(el) || {};
+          if (m.attrs && m.attrs[a]) return;
+          const src = idiomaOrigen(el);
+          if (src === actual) return;
+          const v = el.getAttribute(a);
+          const { clave, nums } = claveTexto(v);
+          if (!LETRA.test(clave)) return;
+          if (inverso[actual] && inverso[actual].has(clave)) return;
+          const trad = (dic[actual] || {})[clave];
+          if (!trad) { faltantes.add(clave); return; }
+          const reg = { tipo: 'attr', nodo: el, attr: a, orig: v };
+          el.setAttribute(a, rellenar(trad, nums));
+          registros.add(reg);
+          if (!porNodo.has(el)) porNodo.set(el, { tipo: 'host', attrs: {} });
+          const host = porNodo.get(el);
+          host.attrs = host.attrs || {};
+          host.attrs[a] = reg;
+        });
+      }
+
+      /* Recorre un subárbol y llama a fn por cada unidad traducible (misma regla que el extractor). */
+      function unidades(raiz, fn) {
+        const visitar = el => {
+          if (saltar(el)) return;
+          fn('attr', el);
+          if (soloEnLinea(el)) {
+            if (LETRA.test(el.textContent)) fn('el', el);
+            el.querySelectorAll('*').forEach(d => fn('attr', d));
+            return;
+          }
+          el.childNodes.forEach(c => {
+            if (c.nodeType === 3) { if (LETRA.test(c.nodeValue)) fn('txt', c); }
+            else if (c.nodeType === 1) visitar(c);
+          });
+        };
+        if (raiz.nodeType === 3) { if (!dentroDeSalto(raiz.parentElement) && LETRA.test(raiz.nodeValue)) fn('txt', raiz); return; }
+        if (raiz.nodeType === 1 && !dentroDeSalto(raiz)) visitar(raiz);
+      }
+      function traducir(raiz) {
+        propio = true;
+        try {
+          unidades(raiz, (tipo, n) => {
+            if (tipo === 'el') traducirElemento(n);
+            else if (tipo === 'txt') traducirTexto(n);
+            else traducirAtributos(n);
+          });
+        } finally {
+          if (obs) obs.takeRecords();
+          propio = false;
+        }
+      }
+      function revertirTodo() {
+        propio = true;
+        try { Array.from(registros).forEach(restaurar); } finally { if (obs) obs.takeRecords(); propio = false; }
+      }
+
+      /* Unidad administrada que contiene a n (si la hay). */
+      function unidadDe(n) {
+        for (let e = n; e; e = e.parentNode) {
+          const r = porNodo.get(e);
+          if (r && r.tipo !== 'host') return r;
+        }
+        return null;
+      }
+      function alMutar(lista) {
+        if (propio) return;
+        const pendientes = new Set();
+        lista.forEach(m => {
+          if (m.type === 'attributes') {
+            const host = porNodo.get(m.target);
+            if (host && host.attrs && host.attrs[m.attributeName]) olvidar(host.attrs[m.attributeName]);
+            pendientes.add(m.target);
+            return;
+          }
+          const u = unidadDe(m.target);
+          if (u) {
+            olvidar(u);
+            pendientes.add(u.tipo === 'txt' ? u.nodo : (u.nodo.parentElement || u.nodo));
+            return;
+          }
+          if (m.type === 'characterData') pendientes.add(m.target);
+          else m.addedNodes.forEach(n => pendientes.add(n));
+        });
+        propio = true;
+        try {
+          pendientes.forEach(n => {
+            if (!n.isConnected) return;
+            if (n.nodeType === 1 && porNodo.get(n) && porNodo.get(n).tipo === 'host') {
+              traducirAtributos(n);
+              return;
+            }
+            const p = n.nodeType === 3 ? n.parentElement : n;
+            // un texto suelto que quedó dentro de un bloque en línea: se traduce el bloque entero
+            const bloque = p && p.parentElement && soloEnLinea(p) ? p : null;
+            unidades(n.nodeType === 3 && bloque ? bloque : n, (tipo, x) => {
+              if (tipo === 'el') traducirElemento(x);
+              else if (tipo === 'txt') traducirTexto(x);
+              else traducirAtributos(x);
+            });
+          });
+        } finally {
+          obs.takeRecords();
+          propio = false;
+        }
+        registros.forEach(r => { if (!r.nodo.isConnected) olvidar(r); });
+      }
+
+      async function cargar(lang) {
+        if (dic[lang]) return dic[lang];
+        try {
+          const r = await fetch('/i18n/' + lang + '.json');
+          dic[lang] = r.ok ? await r.json() : {};
+        } catch (e) {
+          dic[lang] = {};
+        }
+        inverso[lang] = new Set(Object.values(dic[lang]).map(v => v.replace(/\s+/g, ' ').trim()));
+        return dic[lang];
+      }
+
+      function t(s) {
+        if (actual === 'es') return s;
+        const { clave, nums } = claveTexto(s);
+        const trad = (dic[actual] || {})[clave];
+        return trad ? rellenar(trad, nums) : s;
+      }
+
+      const TITULOS = { es: document.title };
+      function pintarSelectores() {
+        document.querySelectorAll('[data-set-idioma]').forEach(b =>
+          b.setAttribute('aria-pressed', String(b.dataset.setIdioma === actual)));
+      }
+
+      async function setIdioma(lang, guardar = true) {
+        if (!IDIOMAS.includes(lang)) lang = 'es';
+        await cargar(lang);
+        revertirTodo();
+        faltantes.clear();
+        actual = lang;
+        document.documentElement.setAttribute('lang', lang === 'es' ? 'es' : lang);
+        traducir(document.body);
+        document.title = lang === 'es' ? TITULOS.es : (dic[lang][TITULOS.es] || TITULOS.es);
+        pintarSelectores();
+        if (guardar) { try { localStorage.setItem('site-lang', lang); } catch (e) {} }
+        document.dispatchEvent(new CustomEvent('idioma-cambiado', { detail: { lang } }));
+      }
+
+      function idiomaInicial() {
+        try {
+          const q = new URLSearchParams(location.search).get('lang');
+          if (IDIOMAS.includes(q)) return q;
+        } catch (e) {}
+        try {
+          const g = localStorage.getItem('site-lang');
+          if (IDIOMAS.includes(g)) return g;
+        } catch (e) {}
+        const nav = (navigator.languages || [navigator.language || 'es']).map(l => String(l).slice(0, 2).toLowerCase());
+        return nav.find(l => IDIOMAS.includes(l)) || 'es';
+      }
+
+      function iniciar() {
+        document.querySelectorAll('[data-set-idioma]').forEach(b =>
+          b.addEventListener('click', () => setIdioma(b.dataset.setIdioma)));
+        obs = new MutationObserver(alMutar);
+        obs.observe(document.body, { childList: true, subtree: true, characterData: true,
+                                     attributes: true, attributeFilter: ATRIBUTOS });
+        setIdioma(idiomaInicial(), false);
+      }
+
+      return {
+        IDIOMAS, NOMBRES, setIdioma, t, iniciar, unidades, serializar, claveTexto, idiomaOrigen,
+        get actual() { return actual; },
+        faltantes: () => Array.from(faltantes),
+      };
+    })();
+    I18N.iniciar();
   </script>
 </body>
 </html>

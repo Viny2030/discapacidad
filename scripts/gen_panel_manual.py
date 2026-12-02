@@ -1,13 +1,18 @@
 """
-gen_panel_manual.py — genera la pestaña "Manual" (ES/EN) de templates/index.html.
+gen_panel_manual.py — genera la pestaña "Manual" (ES/EN/FR) de templates/index.html.
 
-Incluye el manual de uso en español e inglés y dos grafos SVG, con nombre en
+Incluye el manual de uso en español, inglés y francés y dos grafos SVG, con nombre en
 todos los nodos (criterio del ecosistema):
   1. Funcionamiento: fuentes -> procesos automáticos -> datos guardados -> API -> pantallas.
   2. Uso: qué necesitás -> pestaña -> qué encontrás (los nodos de pestaña abren esa pestaña).
 
 Uso:  python -m scripts.gen_panel_manual
 Reemplaza el bloque entre los marcadores MANUAL:INICIO y MANUAL:FIN.
+
+El manual tiene un bloque por idioma (lang="es|en|fr", marcado data-i18n-skip para que el
+motor de idioma no lo retraduzca) y muestra el del idioma elegido en el selector global.
+Los nombres de pestaña de cada idioma son los mismos que usa el menú traducido
+(data/i18n/en.json y fr.json): si cambia uno, cambiar el otro (docs/I18N_COORDINACION.md).
 """
 from html import escape
 from pathlib import Path
@@ -16,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "templates" / "index.html"
 INICIO = "<!-- MANUAL:INICIO (generado por scripts/gen_panel_manual.py) -->"
 FIN = "<!-- MANUAL:FIN -->"
-LANGS = ("es", "en")
+LANGS = ("es", "en", "fr")
 
 # ── Grafo 1: funcionamiento ────────────────────────────────────────────────
 _W, _H = 180, 58
@@ -142,21 +147,64 @@ GRAPH_TEXT = {
         "uso": {
             "cud": ("Get or renew the CUD", "CUD", "requirements, steps, your province's board"),
             "sube": ("Travel for free", "CUD → SUBE", "link the CUD to the SUBE card"),
-            "beneficios": ("Know what I'm entitled to", "Calculadora", "benefits for your situation"),
-            "pension": ("Receive a pension", "Pensiones", "disability pension: requirements"),
-            "condicion": ("Understand a condition", "Condiciones", "autism, epilepsy, vision and 11 more"),
-            "tratamiento": ("Treatments and research", "Tratamientos · Médico", "PubMed, trials, cutting edge"),
-            "hogar": ("Find a residential home", "Hogares", "map and addresses by province"),
-            "trabajo": ("Find a job", "Inclusión Laboral", "job quotas and provincial laws"),
-            "normas": ("See which rules were issued", "Normativa", "daily Official Gazette, searchable"),
-            "mayores": ("Older person", "Adultos Mayores", "CUD, rights and resources 65+"),
-            "senas": ("Sign language", "Lengua de Señas", "LSA, Law 27,710 and courses"),
-            "datos": ("See or compare data", "Estadístico · Comparador", "CUD by province and type"),
+            "beneficios": ("Know what I'm entitled to", "Calculator", "benefits for your situation"),
+            "pension": ("Receive a pension", "Pensions", "disability pension: requirements"),
+            "condicion": ("Understand a condition", "Conditions", "autism, epilepsy, vision and 11 more"),
+            "tratamiento": ("Treatments and research", "Treatments · Medical", "PubMed, trials, cutting edge"),
+            "hogar": ("Find a residential home", "Residential homes", "map and addresses by province"),
+            "trabajo": ("Find a job", "Employment", "job quotas and provincial laws"),
+            "normas": ("See which rules were issued", "Regulations", "daily Official Gazette, searchable"),
+            "mayores": ("Older person", "Older adults", "CUD, rights and resources 65+"),
+            "senas": ("Sign language", "Sign language", "LSA, Law 27,710 and courses"),
+            "datos": ("See or compare data", "Statistics · Compare", "CUD by province and type"),
             "caba": ("I live in Buenos Aires City", "GCBA · Comuna_07", "schools, health and Comuna 7"),
         },
         "legend_uso": {"input": "What you need", "output": "Tab (tap it to open)", "signal": "What you get"},
         "aria_flow": "Operation graph: from official and scientific sources to the site's tabs",
         "aria_uso": "Usage graph: what you need, which tab to open and what you will find",
+    },
+    "fr": {
+        "flow": {
+            "pubmed": ("PubMed", ["articles ; aussi en direct"]),
+            "ctgov": ("ClinicalTrials.gov", ["essais qui recrutent"]),
+            "mymemory": ("MyMemory", ["traduction des résumés"]),
+            "datosgob": ("ANDIS · INDEC", ["rapport officiel CUD, population"]),
+            "georef": ("GeoRef", ["provinces et communes"]),
+            "normas": ("Lois et guides officiels", ["lois, ANDIS, Don Orione"]),
+            "etl_med": ("ETL médical", ["GitHub Actions, le mercredi"]),
+            "sched": ("Planificateur interne", ["tous les 15 jours, sur le serveur"]),
+            "etl_est": ("Scraper + ETL statistique", ["GitHub Actions, le lundi"]),
+            "revision": ("Révision manuelle", ["source et vérification"]),
+            "cache": ("Cache médical", ["etl_medico_cache.json", "traducciones_es.json"]),
+            "csv": ("Données statistiques", ["data/processed/*.csv"]),
+            "curados": ("Données vérifiées", ["datos_cud.py, générateurs"]),
+            "health": ("Contrôles", ["quotidien et fraîcheur mensuelle"]),
+            "api": ("API FastAPI", ["/api/cud, /api/provincias…"]),
+            "sitio": ("Site web", ["onglets et cartes"]),
+            "forms": ("Formulaires", ["contact et enquête"]),
+            "email": ("Messagerie de l'équipe", ["rien n'est stocké sur le site"]),
+        },
+        "legend_flow": {"input": "Source ou entrée", "control": "Contrôle", "process": "Processus",
+                        "store": "Donnée enregistrée", "endpoint": "API", "output": "Ce que vous voyez"},
+        "uso": {
+            "cud": ("Obtenir ou renouveler le CUD", "CUD", "conditions, étapes et commission de votre province"),
+            "sube": ("Voyager gratuitement", "CUD → SUBE", "associer le CUD à la carte SUBE"),
+            "beneficios": ("Savoir à quoi j'ai droit", "Simulateur", "prestations selon votre situation"),
+            "pension": ("Percevoir une pension", "Pensions", "pension d'invalidité : conditions"),
+            "condicion": ("Comprendre une condition de santé", "Conditions de santé", "autisme, épilepsie, vision et 11 autres"),
+            "tratamiento": ("Traitements et recherche", "Traitements · Médical", "PubMed, essais, innovations"),
+            "hogar": ("Trouver un foyer", "Foyers", "carte et adresses par province"),
+            "trabajo": ("Trouver un emploi", "Emploi", "quotas d'emploi et lois provinciales"),
+            "normas": ("Voir les textes publiés", "Réglementation", "Bulletin officiel du jour, avec recherche"),
+            "mayores": ("Personne âgée", "Personnes âgées", "CUD, droits et ressources 65+"),
+            "senas": ("Langue des signes", "Langue des signes", "LSA, loi 27.710 et cours"),
+            "datos": ("Voir ou comparer des données", "Statistiques · Comparateur", "CUD par province et par type"),
+            "caba": ("J'habite à Buenos Aires (ville)", "GCBA · Comuna_07", "écoles, santé et Comuna 7"),
+        },
+        "legend_uso": {"input": "Ce dont vous avez besoin", "output": "Onglet (touchez-le pour l'ouvrir)",
+                       "signal": "Ce que vous y trouvez"},
+        "aria_flow": "Schéma de fonctionnement : des sources officielles et scientifiques aux onglets du site",
+        "aria_uso": "Schéma d'utilisation : ce dont vous avez besoin, quel onglet ouvrir et ce que vous y trouverez",
     },
 }
 
@@ -235,9 +283,10 @@ CSS = """
     #panel-manual .mn-tabla td:first-child{white-space:nowrap;font-weight:600}
 """
 
-# Manual: (pestaña, texto) por idioma. Los nombres de pestaña quedan como en el menú.
+# Manual: (pestaña, texto) por idioma. Los nombres de pestaña son los del menú en ese idioma.
 MANUAL_TABS = {
     "es": [
+        ("Portada", "Vista de entrada: qué es el sitio, cifras con su fuente, selector de idioma y accesos directos."),
         ("Inicio", "Resumen del sitio y accesos directos a cada sección."),
         ("CUD", "Qué es el Certificado Único de Discapacidad, requisitos, formularios, pasos, la junta evaluadora de cada provincia, beneficios, cómo vincularlo con la SUBE y preguntas frecuentes."),
         ("Medico", "Artículos científicos recientes de PubMed (con resumen en español) y ensayos clínicos que reclutan pacientes. Podés buscar por tema."),
@@ -249,39 +298,64 @@ MANUAL_TABS = {
         ("Tratamientos", "Musicoterapia, tratamientos visuales, otras terapias y tratamientos experimentales, con sus fuentes."),
         ("Comparador", "Elegí dos provincias y comparás prestaciones, cupo laboral y juntas lado a lado."),
         ("Enfermedades No Tradicionales (EPOF)", "Enfermedades poco frecuentes en tres subpestañas: información médica y patologías, diagnóstico y tratamientos, y la Ley 26.689 con el CUD."),
-        ("About (EN)", "Presentación del proyecto en inglés."),
+        ("Acerca de", "Presentación del proyecto: qué problema resuelve y cómo está construido."),
         ("GCBA", "Escuelas de educación especial y centros de salud de la Ciudad de Buenos Aires, con mapas."),
         ("Adultos Mayores", "CUD y derechos de las personas de 65 años o más, tipologías, mapa provincial, calculadora y recursos."),
         ("Lengua de Señas", "Lengua de Señas Argentina (Ley 27.710) y recursos de otros países."),
         ("Inclusión Laboral", "Cupo de empleo público, estímulos para empresas privadas y leyes de cada provincia, con su verificación."),
         ("Normativa", "Normas sobre discapacidad publicadas cada día hábil en el Boletín Oficial (aranceles, pensiones, CUD, asignaciones), con buscador, resumen y enlace oficial."),
         ("Hogares", "Hogares para personas con discapacidad (Pequeños Cottolengos y otros) con mapa, direcciones y el organismo de cada provincia para pedir vacante."),
-        ("Manual", "Esta guía, en español e inglés, con los dos grafos."),
+        ("Manual", "Esta guía, en español, inglés y francés, con los dos grafos."),
         ("Derechos y Trámites", "Ocho subpestañas: transporte gratuito, vehículo y estacionamiento, educación inclusiva, reclamos a obra social o prepaga, asignaciones de ANSES, turismo accesible, deporte adaptado y sexualidad, ESI y violencia. Las marcadas con * esperan revisión profesional."),
         ("Comuna_07", "Relevamiento vecinal de la Comuna 7 de CABA y su encuesta."),
     ],
     "en": [
-        ("Inicio", "Site overview and shortcuts to every section."),
+        ("Welcome", "Entry page: what the site is, key figures with their source, the language selector and shortcuts."),
+        ("Home", "Site overview and shortcuts to every section."),
         ("CUD", "What the Single Disability Certificate (CUD) is: requirements, forms, steps, the assessment board in each province, benefits, how to link it to the SUBE transit card, and FAQs."),
-        ("Medico", "Recent PubMed articles (with a Spanish summary) and clinical trials that are recruiting. You can search by topic."),
-        ("Estadistico", "Active CUDs by province, by type of disability and over time, with maps of the country and of Buenos Aires City's comunas."),
-        ("Vanguardia", "New or experimental treatments, with level of evidence and a medical notice."),
-        ("Calculadora", "Answer a few questions to see the benefits you may be entitled to."),
-        ("Pensiones", "The non-contributory disability pension (PNC-PS, Decree 84/2026): reference requirements, how to apply and grounds for suspension."),
-        ("Condiciones", "Fourteen sub-tabs (autism, language, dyslexia, hearing loss, epilepsy, rare diseases, mental health, vision, diabetes, celiac disease, cystic fibrosis, childhood cancer, transplants and other conditions) with rights and practical guidance. Those marked * await professional review."),
-        ("Tratamientos", "Music therapy, vision treatments, other therapies and experimental treatments, with their sources."),
-        ("Comparador", "Pick two provinces and compare benefits, job quotas and assessment boards side by side."),
-        ("Enfermedades No Tradicionales (EPOF)", "Rare diseases in three sub-tabs: medical information and conditions, diagnosis and treatments, and Law 26,689 with the CUD."),
-        ("About (EN)", "Project presentation in English."),
+        ("Medical", "Recent PubMed articles (with a Spanish summary) and clinical trials that are recruiting. You can search by topic."),
+        ("Statistics", "Active CUDs by province, by type of disability and over time, with maps of the country and of Buenos Aires City's comunas."),
+        ("Cutting-edge", "New or experimental treatments, with level of evidence and a medical notice."),
+        ("Calculator", "Answer a few questions to see the benefits you may be entitled to."),
+        ("Pensions", "The non-contributory disability pension (PNC-PS, Decree 84/2026): reference requirements, how to apply and grounds for suspension."),
+        ("Conditions", "Fourteen sub-tabs (autism, language, dyslexia, hearing loss, epilepsy, rare diseases, mental health, vision, diabetes, celiac disease, cystic fibrosis, childhood cancer, transplants and other conditions) with rights and practical guidance. Those marked * await professional review."),
+        ("Treatments", "Music therapy, vision treatments, other therapies and experimental treatments, with their sources."),
+        ("Compare", "Pick two provinces and compare benefits, job quotas and assessment boards side by side."),
+        ("Rare diseases (EPOF)", "Rare diseases in three sub-tabs: medical information and conditions, diagnosis and treatments, and Law 26,689 with the CUD."),
+        ("About", "Project presentation: the problem it addresses and how it is built."),
         ("GCBA", "Special-education schools and health centres in Buenos Aires City, with maps."),
-        ("Adultos Mayores", "CUD and rights for people aged 65 and over, typologies, provincial map, calculator and resources."),
-        ("Lengua de Señas", "Argentine Sign Language (Law 27,710) and resources from other countries."),
-        ("Inclusión Laboral", "Public-sector job quotas, incentives for private employers and each province's laws, with verification."),
-        ("Normativa", "Disability-related rules published every working day in the Official Gazette (fees, pensions, CUD, allowances), searchable, with a summary and the official link."),
-        ("Hogares", "Residential homes for people with disabilities (Pequeños Cottolengos and others) with a map, addresses and each province's agency for requesting a place."),
-        ("Manual", "This guide, in Spanish and English, with both graphs."),
-        ("Derechos y Trámites", "Eight sub-tabs: free public transport, vehicles and parking, inclusive education, complaints to health insurers, ANSES allowances, accessible tourism, adapted sport, and sexuality, sex education and violence. Those marked * await professional review."),
+        ("Older adults", "CUD and rights for people aged 65 and over, typologies, provincial map, calculator and resources."),
+        ("Sign language", "Argentine Sign Language (Law 27,710) and resources from other countries."),
+        ("Employment", "Public-sector job quotas, incentives for private employers and each province's laws, with verification."),
+        ("Regulations", "Disability-related rules published every working day in the Official Gazette (fees, pensions, CUD, allowances), searchable, with a summary and the official link."),
+        ("Residential homes", "Residential homes for people with disabilities (Pequeños Cottolengos and others) with a map, addresses and each province's agency for requesting a place."),
+        ("User guide", "This guide, in Spanish, English and French, with both graphs."),
+        ("Rights and procedures", "Eight sub-tabs: free public transport, vehicles and parking, inclusive education, complaints to health insurers, ANSES allowances, accessible tourism, adapted sport, and sexuality, sex education and violence. Those marked * await professional review."),
         ("Comuna_07", "Neighbourhood survey of Comuna 7 in Buenos Aires City."),
+    ],
+    "fr": [
+        ("Bienvenue", "Page d'entrée : ce qu'est le site, les chiffres clés avec leur source, le choix de la langue et des accès directs."),
+        ("Accueil", "Vue d'ensemble du site et accès directs à chaque section."),
+        ("CUD", "Ce qu'est le Certificat unique de handicap (CUD) : conditions, formulaires, étapes, la commission d'évaluation de chaque province, prestations, comment l'associer à la carte de transport SUBE et questions fréquentes."),
+        ("Médical", "Articles scientifiques récents de PubMed (avec un résumé en espagnol) et essais cliniques qui recrutent des patients. Recherche possible par thème."),
+        ("Statistiques", "CUD en vigueur par province, par type de handicap et dans le temps, avec une carte du pays et des communes de la ville de Buenos Aires."),
+        ("Innovations", "Traitements nouveaux ou expérimentaux, avec leur niveau de preuve et un avertissement médical."),
+        ("Simulateur", "Répondez à quelques questions pour voir les prestations auxquelles vous pourriez avoir droit."),
+        ("Pensions", "La pension non contributive d'invalidité (PNC-PS, décret 84/2026) : conditions de référence, démarche et motifs de suspension."),
+        ("Conditions de santé", "Quatorze sous-onglets (autisme, langage, dyslexie, surdité, épilepsie, maladies rares, santé mentale, vision, diabète, maladie cœliaque, mucoviscidose, cancer de l'enfant, greffe et autres conditions) avec les droits et un guide pratique. Ceux marqués d'un * attendent une relecture professionnelle."),
+        ("Traitements", "Musicothérapie, traitements de la vision, autres thérapies et traitements expérimentaux, avec leurs sources."),
+        ("Comparateur", "Choisissez deux provinces et comparez côte à côte les prestations, les quotas d'emploi et les commissions d'évaluation."),
+        ("Maladies rares (EPOF)", "Les maladies rares en trois sous-onglets : informations médicales et pathologies, diagnostic et traitements, et la loi 26.689 avec le CUD."),
+        ("À propos", "Présentation du projet : le problème qu'il traite et la façon dont il est construit."),
+        ("GCBA", "Écoles d'éducation spécialisée et centres de santé de la ville de Buenos Aires, avec des cartes."),
+        ("Personnes âgées", "CUD et droits des personnes de 65 ans et plus, typologies, carte par province, simulateur et ressources."),
+        ("Langue des signes", "La langue des signes argentine (loi 27.710) et des ressources d'autres pays."),
+        ("Emploi", "Quota d'emplois dans le secteur public, incitations pour les entreprises privées et lois de chaque province, avec leur vérification."),
+        ("Réglementation", "Les textes sur le handicap publiés chaque jour ouvrable au Bulletin officiel (tarifs, pensions, CUD, allocations), avec recherche, résumé et lien officiel."),
+        ("Foyers", "Foyers pour personnes handicapées (Pequeños Cottolengos et autres) avec carte, adresses et l'organisme de chaque province auprès duquel demander une place."),
+        ("Guide", "Ce guide, en espagnol, anglais et français, avec les deux schémas."),
+        ("Droits et démarches", "Huit sous-onglets : transport gratuit, véhicule et stationnement, éducation inclusive, réclamations auprès de l'obra social ou de l'assurance privée, allocations de l'ANSES, tourisme accessible, sport adapté, et sexualité, éducation sexuelle et violences. Ceux marqués d'un * attendent une relecture professionnelle."),
+        ("Comuna_07", "Enquête de voisinage de la Comuna 7 de la ville de Buenos Aires."),
     ],
 }
 
@@ -294,7 +368,8 @@ TEXTOS = {
         "nav_t": "Cómo navegar",
         "nav": [
             "El <strong>menú de arriba</strong> tiene una pestaña por tema; en el celular ocupa dos filas, ninguna queda oculta.",
-            "El botón <strong>«Escuchar esta página»</strong> (abajo a la izquierda) lee en voz alta la sección abierta.",
+            "Los botones <strong>ES · EN · FR</strong> del encabezado cambian el idioma de todo el sitio; el sitio recuerda tu elección.",
+            "El botón <strong>«Escuchar esta página»</strong> (abajo a la izquierda) lee en voz alta la sección abierta, con una voz del idioma elegido.",
             "El botón de <strong>sobre</strong> (abajo a la derecha) abre el formulario de contacto.",
             "En los mapas, tocá un punto para ver sus datos. Las tablas que no entran en la pantalla se deslizan de costado.",
             "En <strong>Inicio</strong>, la tabla <strong>«Fuentes y antigüedad de los datos»</strong> dice de dónde sale cada sección y qué tan reciente es; el pie de página tiene un enlace directo.",
@@ -319,15 +394,15 @@ TEXTOS = {
         "titulo": "Disability Observatory user guide",
         "intro": "This guide explains how to move around the site, what each tab contains and where the data come from. "
                  "The site is an <strong>independent project, not affiliated with any government agency</strong>: "
-                 "it gathers official and scientific information, but it does not replace a professional or the official procedure. "
-                 "Most of the site is in Spanish; tab names are kept as they appear in the menu.",
+                 "it gathers official and scientific information, but it does not replace a professional or the official procedure.",
         "nav_t": "How to navigate",
         "nav": [
             "The <strong>top menu</strong> has one tab per topic; on a phone it wraps onto two rows, so no tab is hidden.",
-            "The <strong>«Escuchar esta página»</strong> button (bottom left) reads the open section aloud (in Spanish).",
+            "The <strong>ES · EN · FR</strong> buttons in the header switch the language of the whole site; your choice is remembered.",
+            "The <strong>«Listen to this page»</strong> button (bottom left) reads the open section aloud, with a voice in the chosen language.",
             "The <strong>envelope</strong> button (bottom right) opens the contact form.",
             "On the maps, tap a point to see its details. Tables wider than the screen scroll sideways.",
-            "On <strong>Inicio</strong>, the <strong>«Fuentes y antigüedad de los datos»</strong> table shows where each section comes from and how recent it is; the footer links straight to it.",
+            "On <strong>Home</strong>, the <strong>«Sources and age of the data»</strong> table shows where each section comes from and how recent it is; the footer links straight to it.",
         ],
         "uso_t": "Usage graph: what do you need?",
         "uso_p": "Find your need on the left and follow the arrow. <strong>Tap the tab in the middle to open it.</strong>",
@@ -345,6 +420,36 @@ TEXTOS = {
             "Found an error or outdated data? Tell us through the contact form.",
         ],
     },
+    "fr": {
+        "titulo": "Guide d'utilisation de l'Observatoire du handicap",
+        "intro": "Ce guide explique comment naviguer sur le site, ce que contient chaque onglet et d'où viennent les données. "
+                 "Le site est un <strong>projet indépendant, sans lien avec les organismes de l'État</strong> : "
+                 "il rassemble des informations officielles et scientifiques, mais il ne remplace ni un professionnel ni la démarche officielle.",
+        "nav_t": "Comment naviguer",
+        "nav": [
+            "Le <strong>menu du haut</strong> comporte un onglet par thème ; sur téléphone, il s'affiche sur deux lignes et aucun onglet n'est masqué.",
+            "Les boutons <strong>ES · EN · FR</strong> de l'en-tête changent la langue de tout le site ; votre choix est mémorisé.",
+            "Le bouton <strong>« Écouter cette page »</strong> (en bas à gauche) lit à voix haute la section ouverte, avec une voix dans la langue choisie.",
+            "Le bouton <strong>enveloppe</strong> (en bas à droite) ouvre le formulaire de contact.",
+            "Sur les cartes, touchez un point pour afficher ses données. Les tableaux plus larges que l'écran défilent horizontalement.",
+            "Dans <strong>Accueil</strong>, le tableau <strong>« Sources et ancienneté des données »</strong> indique d'où vient chaque section et de quand elle date ; le pied de page y renvoie directement.",
+        ],
+        "uso_t": "Schéma d'utilisation : de quoi avez-vous besoin ?",
+        "uso_p": "Repérez votre besoin à gauche et suivez la flèche. <strong>Touchez l'onglet du milieu pour l'ouvrir.</strong>",
+        "tabs_t": "Ce que contient chaque onglet",
+        "col": ("Onglet", "À quoi il sert"),
+        "func_t": "Schéma de fonctionnement : d'où viennent les données",
+        "func_p": "Des processus automatiques mettent à jour les données médicales chaque mercredi et les statistiques chaque lundi ; "
+                  "le serveur les relance aussi tous les 15 jours, un contrôle quotidien vérifie que le site répond et un contrôle mensuel que les données sont à jour. "
+                  "Les lois, guides et adresses sont saisis à la main, chacun avec sa source.",
+        "priv_t": "Confidentialité et avertissements",
+        "priv": [
+            "Les formulaires de contact et d'enquête sont envoyés par courriel à l'équipe ; le site ne les enregistre dans aucune base de données.",
+            "Le site utilise les statistiques de visites de Google Analytics.",
+            "Ces informations sont éducatives : pour toute décision médicale ou juridique, consultez un professionnel et l'organisme officiel.",
+            "Vous avez trouvé une erreur ou une donnée périmée ? Signalez-la-nous via le formulaire de contact.",
+        ],
+    },
 }
 
 
@@ -353,7 +458,7 @@ def bloque_idioma(lang):
     filas = "".join(f"<tr><td>{escape(t)}</td><td>{escape(d)}</td></tr>" for t, d in MANUAL_TABS[lang])
     li = lambda xs: "".join(f"<li>{x}</li>" for x in xs)  # noqa: E731 — textos propios con HTML controlado
     hidden = "" if lang == "es" else " hidden"
-    return f"""      <div class="mn-idioma" lang="{lang}" data-lang="{lang}"{hidden}>
+    return f"""      <div class="mn-idioma" lang="{lang}" data-lang="{lang}" data-i18n-skip{hidden}>
         <div class="card">
           <h2>{escape(tx["titulo"])}</h2>
           <p>{tx["intro"]}</p>
@@ -388,35 +493,35 @@ def bloque_idioma(lang):
 
 def panel():
     return f"""{INICIO}
-  <div class="panel" id="panel-manual" aria-label="Manual / User guide">
+  <div class="panel" id="panel-manual" aria-label="Manual / User guide / Guide d'utilisation">
     <style>{CSS}    </style>
     <div class="wrap wrap-wide">
-      <div class="mn-lang" role="group" aria-label="Idioma / Language">
-        <button type="button" data-set-lang="es" aria-pressed="true">Español</button>
-        <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+      <div class="mn-lang" role="group" aria-label="Idioma / Language / Langue" data-i18n-skip>
+        <button type="button" data-set-idioma="es" lang="es" aria-pressed="true">Español</button>
+        <button type="button" data-set-idioma="en" lang="en" aria-pressed="false">English</button>
+        <button type="button" data-set-idioma="fr" lang="fr" aria-pressed="false">Français</button>
       </div>
 {bloque_idioma("es")}
 {bloque_idioma("en")}
+{bloque_idioma("fr")}
     </div>
   </div>
   <script>
+    /* El idioma del manual sigue al selector global (ES | EN | FR): ver I18N.setIdioma. */
     function mnIdioma(lang) {{
+      if (!['es', 'en', 'fr'].includes(lang)) lang = 'es';
       document.querySelectorAll('#panel-manual .mn-idioma').forEach(d => {{ d.hidden = d.dataset.lang !== lang; }});
-      document.querySelectorAll('#panel-manual [data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
-      try {{ localStorage.setItem('manual-lang', lang); }} catch (e) {{}}
     }}
+    document.addEventListener('idioma-cambiado', ev => mnIdioma(ev.detail.lang));
     function mnIr(destino) {{
       switchTab(destino);
     }}
     function initManual() {{
-      document.querySelectorAll('#panel-manual [data-set-lang]').forEach(b => b.addEventListener('click', () => mnIdioma(b.dataset.setLang)));
       document.querySelectorAll('#panel-manual [data-ir]').forEach(n => {{
         n.addEventListener('click', () => mnIr(n.dataset.ir));
         n.addEventListener('keydown', ev => {{ if (ev.key === 'Enter' || ev.key === ' ') {{ ev.preventDefault(); mnIr(n.dataset.ir); }} }});
       }});
-      let lang = 'es';
-      try {{ lang = localStorage.getItem('manual-lang') || 'es'; }} catch (e) {{}}
-      mnIdioma(lang === 'en' ? 'en' : 'es');
+      mnIdioma(typeof I18N !== 'undefined' ? I18N.actual : 'es');
     }}
   </script>
 {FIN}"""
@@ -432,7 +537,7 @@ def main():
         ancla = "  <!-- ====================== COMUNA_07 ====================== -->"
         texto = texto.replace(ancla, bloque + "\n\n" + ancla, 1)
     INDEX.write_bytes(texto.encode("utf-8"))
-    print(f"Pestaña Manual: {len(FLOW_NODES)} nodos de funcionamiento, {3 * len(USO_FILAS)} de uso, ES/EN")
+    print(f"Pestaña Manual: {len(FLOW_NODES)} nodos de funcionamiento, {3 * len(USO_FILAS)} de uso, ES/EN/FR")
 
 
 if __name__ == "__main__":
