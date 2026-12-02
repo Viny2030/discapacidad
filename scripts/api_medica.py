@@ -34,6 +34,8 @@ try:
 except ImportError:
     def _traduccion_guardada(pmid) -> str:
         return ""
+# Resúmenes en francés (data/processed/traducciones_fr.json + traducción a pedido)
+from scripts import traduccion_resumenes as _trad_otros
 
 router = APIRouter(prefix="/api", tags=["médico"])
 
@@ -109,6 +111,8 @@ def _load_etl_cache(force: bool = False) -> dict | None:
         for _a in data.get("articulos", []) or []:
             _a["resumen_es"] = (_limpiar_traduccion(_a.get("resumen_es", ""))
                                 or _traduccion_guardada(_a.get("pmid")))
+            _a["resumen_fr"] = _trad_otros.traduccion_guardada(_a.get("pmid"), "fr")
+            _trad_otros.recordar_resumen(_a.get("pmid"), _a.get("resumen", ""))
         _etl_cache_mem = data
         _etl_cache_ts  = max(mtime, __import__("time").time())
         return _etl_cache_mem
@@ -123,6 +127,7 @@ class ArticuloOut(BaseModel):
     autores: str
     resumen: str
     resumen_es: str = ""   # Tarea 8 — traducción al español
+    resumen_fr: str = ""   # traducción al francés (si ya existe; si no, GET /api/traduccion/{pmid})
     revista: str
     fecha_pub: Optional[str]
     doi: Optional[str]
@@ -244,11 +249,13 @@ def _pubmed_search_live(query: str, max_results: int = 10) -> list[dict]:
             else:
                 tipo_estudio = "Original"
             resumen_texto = " ".join(abstract_texts)[:1500]
+            _trad_otros.recordar_resumen(pmid, resumen_texto)
             results.append({
                 "pmid": pmid, "titulo": titulo,
                 "autores": "; ".join(autores[:5]),
                 "resumen": resumen_texto,
                 "resumen_es": _traduccion_guardada(pmid) or _limpiar_traduccion(_traducir(resumen_texto)),
+                "resumen_fr": _trad_otros.traduccion_guardada(pmid, "fr"),
                 "revista": revista,
                 "fecha_pub": f"{year}-{month}" if year else None,
                 "doi": doi, "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
@@ -715,6 +722,19 @@ def tratamientos_por_tipo(tipo: str, limit: int = Query(5, ge=1, le=20)):
         "fuentes":          ["PubMed (NIH)", "ClinicalTrials.gov", "SciELO"],
         "ultima_actualizacion": "cada 15 días",
     }
+
+
+@router.get("/traduccion/{pmid}")
+def traduccion_resumen(pmid: str, lang: str = Query("fr", pattern="^(fr)$")):
+    """
+    Resumen de un artículo de PubMed en otro idioma del sitio (hoy, francés).
+    Solo traduce artículos que el sitio ya mostró (caché del ETL o búsquedas recientes); si no hay
+    traducción posible devuelve "texto": "" y la página deja el original en inglés.
+    """
+    if not _re.fullmatch(r"\d{1,10}", pmid or ""):
+        raise HTTPException(status_code=422, detail="PMID inválido")
+    _load_etl_cache()   # registra los resúmenes de la caché la primera vez
+    return {"pmid": pmid, "lang": lang, "texto": _trad_otros.traducir_pmid(pmid, lang)}
 
 
 @router.get("/buscar")

@@ -146,6 +146,7 @@
                    margin-bottom:.6rem}
     .article-card a{font-weight:600;font-size:.88rem}
     .article-card .muted{margin-top:.2rem;display:block}
+    .article-card [hidden]{display:none}
     .article-resumen{font-size:.82rem;color:#444;margin-top:.4rem;line-height:1.5;
                      border-left:3px solid #b5d6f0;padding-left:.6rem;margin-left:.1rem}
 
@@ -5502,22 +5503,15 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
       antiguo: ['Antiguo', '#fde8ec', '#9b2c45'],
       en_vivo: ['En vivo', '#e8eefc', '#2d4fb0'],
     };
-    function textoAntiguedad(a) {
-      if (!a || a.estado === 'en_vivo') return 'se consulta al momento';
-      if (a.meses === 0) return 'este mes';
-      if (a.meses < 24) return a.meses + (a.meses === 1 ? ' mes' : ' meses');
-      const anios = Math.floor(a.meses / 12), resto = a.meses % 12;
-      return anios + (anios === 1 ? ' año' : ' años') + (resto ? ' y ' + resto + (resto === 1 ? ' mes' : ' meses') : '');
-    }
     function renderFuentes(data) {
       const filas = (data.fuentes || []).map(f => {
         const est = ESTADO_FUENTE[(f.antiguedad || {}).estado] || ESTADO_FUENTE.en_vivo;
         const fuente = f.url ? '<a href="' + escapeHtml(f.url) + '" target="_blank" rel="noopener">' + escapeHtml(f.fuente) + '</a>' : escapeHtml(f.fuente);
-        const fecha = f.fecha ? (f.tipo === 'datos' ? 'datos a ' + mesAnio(f.fecha) : 'revisado el ' + fechaCorta(f.fecha)) : '&mdash;';
+        const fecha = f.fecha ? (f.tipo === 'datos' ? 'datos a ' + fmt('mes', f.fecha) : 'revisado el ' + fechaCorta(f.fecha)) : '&mdash;';
         return '<tr><th scope="row"><a href="#" data-ir="' + escapeHtml(f.pestana) + '">' + escapeHtml(f.seccion) + '</a></th>' +
           '<td>' + fuente + '<br><span class="muted" style="font-size:.78rem">' + escapeHtml(f.actualizacion || '') + '</span></td>' +
           '<td style="white-space:nowrap">' + fecha + '</td>' +
-          '<td style="white-space:nowrap"><span style="display:inline-block;padding:.1rem .5rem;border-radius:999px;font-size:.76rem;font-weight:600;background:' + est[1] + ';color:' + est[2] + '">' + est[0] + '</span><br>' + textoAntiguedad(f.antiguedad) + '</td></tr>';
+          '<td style="white-space:nowrap"><span style="display:inline-block;padding:.1rem .5rem;border-radius:999px;font-size:.76rem;font-weight:600;background:' + est[1] + ';color:' + est[2] + '">' + est[0] + '</span><br>' + fmt('edad', f.antiguedad || { estado: 'en_vivo' }) + '</td></tr>';
       }).join('');
       return '<table class="tbl"><caption class="muted" style="text-align:left">' + escapeHtml(data.criterio || '') + '</caption>' +
         '<thead><tr><th scope="col">Secci&oacute;n</th><th scope="col">Fuente y actualizaci&oacute;n</th><th scope="col">Fecha</th><th scope="col">Antig&uuml;edad</th></tr></thead>' +
@@ -5531,20 +5525,19 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
       const caja = document.getElementById('aviso-actualizacion');
       const princ = document.getElementById('aviso-act-principal');
       const det = document.getElementById('aviso-act-detalle');
-      const edad = textoAntiguedad(oficial.antiguedad);
       if (oficial.antiguedad.estado === 'al_dia') {
         caja.classList.add('al-dia');
-        princ.innerHTML = 'Informaci&oacute;n oficial al d&iacute;a: el &uacute;ltimo informe del Estado (ANDIS) es de ' + escapeHtml(mesAnio(oficial.fecha)) + '.';
+        princ.innerHTML = 'Informaci&oacute;n oficial al d&iacute;a: el &uacute;ltimo informe del Estado (ANDIS) es de ' + fmt('mes', oficial.fecha) + '.';
         det.innerHTML = 'Revisamos la fuente oficial todas las semanas.';
         return;
       }
       princ.innerHTML = 'Las estad&iacute;sticas oficiales de discapacidad est&aacute;n desactualizadas: el &uacute;ltimo informe que public&oacute; el Estado (ANDIS) es de ' +
-        escapeHtml(mesAnio(oficial.fecha)) + ' &mdash; hace ' + escapeHtml(edad) + '.';
+        fmt('mes', oficial.fecha) + ' &mdash; ' + fmt('hace', oficial.antiguedad) + '.';
       let d = 'No es un atraso de este sitio: revisamos la fuente oficial todas las semanas y la reemplazamos apenas se publique un informe nuevo.';
       if (reciente && reciente.fecha && reciente.valor) {
         d += ' Dato m&aacute;s reciente conocido: <a href="' + escapeHtml(reciente.url) + '" target="_blank" rel="noopener">' +
-          Number(reciente.valor).toLocaleString('es-AR') + ' personas con CUD vigente a ' +
-          escapeHtml(mesAnio(reciente.fecha)) + '</a>, informado al Congreso y sin desglose por provincia.';
+          fmt('num', String(reciente.valor)) + ' personas con CUD vigente a ' +
+          fmt('mes', reciente.fecha) + '</a>, informado al Congreso y sin desglose por provincia.';
       }
       det.innerHTML = d;
     }
@@ -5558,8 +5551,8 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
           const p = document.createElement('p');
           p.id = 'aviso-act-boletin';
           p.innerHTML = '<strong>Novedades en el Bolet&iacute;n Oficial:</strong> ' + nov.normas.map(n =>
-            '<a href="' + escapeHtml(n.url) + '" target="_blank" rel="noopener">' + escapeHtml(n.norma) + '</a> (' +
-            escapeHtml(fechaCorta(n.fecha)) + ', ' + escapeHtml((BO_CAT[n.categoria] || BO_CAT.otras)[0].toLowerCase()) + ')').join(' &middot; ') +
+            '<a href="' + escapeHtml(n.url) + '" target="_blank" rel="noopener" translate="no" lang="es">' + escapeHtml(n.norma) + '</a> (' +
+            escapeHtml(fechaCorta(n.fecha)) + ', <span>' + escapeHtml((BO_CAT[n.categoria] || BO_CAT.otras)[0].toLowerCase()) + '</span>)').join(' &middot; ') +
             ' &mdash; <a href="#" onclick="switchTab(\'normativa\');return false">ver todas</a>';
           document.getElementById('aviso-act-detalle').after(p);
         }
@@ -5598,9 +5591,9 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
         out.innerHTML = d.normas.map(n => {
           const c = BO_CAT[n.categoria] || BO_CAT.otras;
           return '<div class="list-item"><span style="display:inline-block;padding:.05rem .5rem;border-radius:999px;font-size:.74rem;font-weight:700;background:' + c[1] + ';color:' + c[2] + '">' + c[0] + '</span> ' +
-            '<strong>' + escapeHtml(fechaCorta(n.fecha)) + '</strong> &middot; <strong>' + escapeHtml(n.norma || 'Aviso') + '</strong>' +
-            (n.codigo ? ' <span class="muted" style="font-size:.78rem">' + escapeHtml(n.codigo) + '</span>' : '') +
-            '<br><span class="muted">' + escapeHtml(n.organismo) + '</span><br>' + escapeHtml(n.resumen) +
+            '<strong>' + escapeHtml(fechaCorta(n.fecha)) + '</strong> &middot; <strong translate="no" lang="es">' + escapeHtml(n.norma || 'Aviso') + '</strong>' +
+            (n.codigo ? ' <span class="muted" style="font-size:.78rem" translate="no">' + escapeHtml(n.codigo) + '</span>' : '') +
+            '<br><span class="muted" translate="no" lang="es">' + escapeHtml(n.organismo) + '</span><br><span translate="no" lang="es">' + escapeHtml(n.resumen) + '</span>' +
             '<br><a href="' + escapeHtml(n.url) + '" target="_blank" rel="noopener">Edici&oacute;n del d&iacute;a en el Bolet&iacute;n Oficial</a>' +
             (n.pdf ? ' &middot; <a href="' + escapeHtml(n.pdf) + '" target="_blank" rel="noopener">PDF oficial</a>' : '') + '</div>';
         }).join('') || '<p class="muted">No hay normas con esos filtros.</p>';
@@ -6140,18 +6133,71 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
     }
 
     /* ---------- MEDICO ---------- */
+    // Artículos de PubMed. El título y la revista se dejan en inglés (lang="en", sin traducir). El resumen
+    // se pinta en el idioma elegido y se vuelve a pintar al cambiarlo: ES → traducción guardada; EN → el
+    // original; FR → traducción al francés (guardada, o pedida a /api/traduccion) y, mientras tanto, el
+    // original en inglés con un aviso. Si no hay traducción, nunca se muestra un texto a medias.
+    const ARTICULOS = new Map();   // id de tarjeta → artículo
+    const AVISO_ORIGINAL = {
+      es: 'Resumen original en inglés (traducción no disponible por el momento):',
+      fr: 'Résumé original en anglais (traduction non disponible pour le moment) :',
+    };
+    function recortar(t, n) { return t.length > n ? t.slice(0, n) + '…' : t; }
+    function resumenEnIdioma(a, L) {
+      const trad = L === 'es' ? a.resumen_es : (L === 'fr' ? a.resumen_fr : '');
+      const texto = trad || recortar(a.resumen || '', L === 'en' ? 600 : 300);
+      return { texto, lang: trad ? L : 'en', aviso: (!trad && L !== 'en' && texto) ? AVISO_ORIGINAL[L] : '' };
+    }
+    function pintarResumen(card) {
+      const a = ARTICULOS.get(card.dataset.art);
+      if (!a) return;
+      const r = resumenEnIdioma(a, idiomaActual());
+      const aviso = card.querySelector('.article-aviso'), p = card.querySelector('.article-resumen');
+      aviso.textContent = r.aviso; aviso.hidden = !r.aviso; aviso.setAttribute('lang', idiomaActual());
+      p.textContent = r.texto; p.hidden = !r.texto; p.setAttribute('lang', r.lang);
+      if (idiomaActual() === 'fr') pedirFrances(a);
+    }
+    // Traducciones al francés a pedido: de a dos, para no saturar el servicio de traducción.
+    const colaFr = [];
+    let pidiendoFr = 0;
+    function pedirFrances(a) {
+      if (a.resumen_fr || !a.resumen || !a.pmid || a._fr) return;
+      a._fr = true;
+      colaFr.push(a);
+      atenderColaFr();
+    }
+    async function atenderColaFr() {
+      while (pidiendoFr < 2 && colaFr.length) {
+        const a = colaFr.shift();
+        pidiendoFr++;
+        fetchJSON('/api/traduccion/' + encodeURIComponent(a.pmid) + '?lang=fr')
+          .then(r => {
+            if (!r.texto) return;
+            a.resumen_fr = r.texto;
+            document.querySelectorAll('.article-card[data-art]').forEach(c => {
+              if (ARTICULOS.get(c.dataset.art) === a) pintarResumen(c);
+            });
+          })
+          .catch(() => {})
+          .finally(() => { pidiendoFr--; atenderColaFr(); });
+      }
+    }
+    document.addEventListener('idioma-cambiado', () => document.querySelectorAll('.article-card[data-art]').forEach(pintarResumen));
+    let nArticulo = 0;
     function renderArticulos(articulos) {
       if (!articulos || !articulos.length) return '<p class="muted">No se encontraron articulos.</p>';
+      const L = idiomaActual();
       return articulos.map(a => {
-        let h = '<div class="article-card">';
-        h += '<a href="' + escapeHtml(a.url || '#') + '" target="_blank" rel="noopener">' + escapeHtml(a.titulo || 'Sin titulo') + '</a>';
-        const meta = [a.revista, a.fecha_pub, a.tipo_estudio].filter(Boolean).join(' &middot; ');
-        if (meta) h += '<span class="muted">' + meta + '</span>';
-        // Resumen en español (Tarea 8) — mostrar si existe, sino el inglés truncado
-        const resumen = a.resumen_es || (a.resumen ? a.resumen.slice(0, 300) + (a.resumen.length > 300 ? '…' : '') : '');
-        // FIX: avisar cuando se muestra el original en inglés (traducción no disponible)
-        if (resumen && !a.resumen_es) h += '<span class="muted" lang="es">Resumen original en ingl&eacute;s (traducci&oacute;n no disponible por el momento):</span>';
-        if (resumen) h += '<p class="article-resumen"' + (a.resumen_es ? '' : ' lang="en"') + '>' + escapeHtml(resumen) + '</p>';
+        const id = 'a' + (++nArticulo);
+        ARTICULOS.set(id, a);
+        if (L === 'fr') pedirFrances(a);
+        const r = resumenEnIdioma(a, L);
+        let h = '<div class="article-card" data-art="' + id + '">';
+        h += '<a href="' + escapeHtml(a.url || '#') + '" target="_blank" rel="noopener" translate="no" lang="en">' + escapeHtml(a.titulo || 'Sin titulo') + '</a>';
+        const meta = [a.revista, a.fecha_pub, a.tipo_estudio].filter(Boolean).map(escapeHtml).join(' &middot; ');
+        if (meta) h += '<span class="muted" translate="no" lang="en">' + meta + '</span>';
+        h += '<span class="muted article-aviso" data-i18n-skip lang="' + L + '"' + (r.aviso ? '' : ' hidden') + '>' + escapeHtml(r.aviso) + '</span>';
+        h += '<p class="article-resumen" data-i18n-skip lang="' + r.lang + '"' + (r.texto ? '' : ' hidden') + '>' + escapeHtml(r.texto) + '</p>';
         h += '</div>';
         return h;
       }).join('');
@@ -6591,33 +6637,75 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
       return html;
     }
 
-    const MESES_ES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-    function mesAnio(iso) {
-      const [a, m] = String(iso || '').split('-').map(Number);
-      return (a && m) ? MESES_ES[m - 1] + ' de ' + a : String(iso || '');
-    }
     function fechaCorta(iso) {
       const [a, m, d] = String(iso || '').split('-');
       return (a && m && d) ? d + '/' + m + '/' + a : String(iso || '');
     }
+
+    /* ---------- Textos que arma el código según el idioma ----------
+       Meses, antigüedad y cifras se escriben en el idioma elegido (Intl) dentro de un elemento con
+       data-fmt + data-i18n-skip, y se reescriben al cambiar de idioma. Así el catálogo de traducciones
+       no depende del mes ni de la cifra del día: cuando los datos se actualizan, la traducción sigue
+       valiendo (ver docs/I18N_COORDINACION.md, "Fechas y cifras"). */
+    const LOCALES = { es: 'es-AR', en: 'en-GB', fr: 'fr-FR' };
+    function idiomaActual() { return (typeof I18N !== 'undefined' && I18N.actual) || 'es'; }
+    const EDAD = {
+      es: { vivo: 'se consulta al momento', este: 'este mes', mes: ['mes', 'meses'], anio: ['año', 'años'], y: ' y ', hace: x => 'hace ' + x },
+      en: { vivo: 'checked live', este: 'this month', mes: ['month', 'months'], anio: ['year', 'years'], y: ' and ', hace: x => x + ' ago' },
+      fr: { vivo: 'consulté en direct', este: 'ce mois-ci', mes: ['mois', 'mois'], anio: ['an', 'ans'], y: ' et ', hace: x => 'il y a ' + x },
+    };
+    function textoEdad(a, lang, conHace) {
+      const t = EDAD[lang] || EDAD.es;
+      if (!a || a.estado === 'en_vivo') return t.vivo;
+      if (!a.meses) return t.este;
+      const n = (k, v) => v + ' ' + t[k][v === 1 ? 0 : 1];
+      let x;
+      if (a.meses < 24) x = n('mes', a.meses);
+      else {
+        const anios = Math.floor(a.meses / 12), resto = a.meses % 12;
+        x = n('anio', anios) + (resto ? t.y + n('mes', resto) : '');
+      }
+      return conHace ? t.hace(x) : x;
+    }
+    const FMT = {
+      mes: (v, L) => {
+        const [a, m] = String(v).split('-').map(Number);
+        return (a && m) ? new Intl.DateTimeFormat(LOCALES[L], { month: 'long', year: 'numeric' }).format(new Date(a, m - 1, 15)) : String(v);
+      },
+      num: (v, L) => Number(v).toLocaleString(LOCALES[L]),
+      edad: (v, L) => textoEdad(JSON.parse(v), L, false),
+      hace: (v, L) => textoEdad(JSON.parse(v), L, true),
+    };
+    function fmt(tipo, v) {
+      const L = idiomaActual(), s = typeof v === 'string' ? v : JSON.stringify(v);
+      return '<span data-fmt="' + tipo + '" data-v="' + escapeHtml(s) + '" data-i18n-skip lang="' + L + '">' +
+             escapeHtml(FMT[tipo](s, L)) + '</span>';
+    }
+    document.addEventListener('idioma-cambiado', ev => {
+      const L = ev.detail.lang;
+      document.querySelectorAll('[data-fmt]').forEach(el => {
+        el.textContent = FMT[el.dataset.fmt](el.dataset.v, L);
+        el.setAttribute('lang', L);
+      });
+    });
     /* Aviso de fuentes: se arma con lo que devuelve /api/resumen, que sale de
        data/processed/andis_oficial.json (lo actualiza scripts/scraper_andis.py). */
     function renderAvisoFuentes(data) {
       if (!data.fuente) return '';
       let h = '<div class="disclaimer" id="estad-fuentes" style="margin-top:1rem;font-size:.86rem;line-height:1.55">';
-      h += '<strong>Datos oficiales a ' + escapeHtml(mesAnio(data.fecha_datos)) + '.</strong> Fuente: ' +
+      h += '<strong>Datos oficiales a ' + fmt('mes', data.fecha_datos) + '.</strong> Fuente: ' +
            '<a href="' + escapeHtml(data.fuente_url) + '" target="_blank" rel="noopener">' + escapeHtml(data.fuente) + '</a>' +
            ' (<a href="' + escapeHtml(data.fuente_pdf) + '" target="_blank" rel="noopener">informe en PDF</a>). ' +
            'Es el &uacute;ltimo informe publicado por el Estado; el sitio revisa cada semana si hay uno nuevo' +
            (data.fecha_lectura ? ' (le&iacute;do el ' + escapeHtml(fechaCorta(data.fecha_lectura)) + ')' : '') + '.';
       const r = data.dato_reciente;
       if (r) {
-        h += '<br><strong>Dato m&aacute;s reciente:</strong> ' + Number(r.total_cud_vigentes).toLocaleString('es-AR') +
-             ' personas con CUD vigente a ' + escapeHtml(mesAnio(r.fecha + '-01')) + '. ' + escapeHtml(r.descripcion) +
+        h += '<br><strong>Dato m&aacute;s reciente:</strong> ' + fmt('num', String(r.total_cud_vigentes)) +
+             ' personas con CUD vigente a ' + fmt('mes', r.fecha + '-01') + '. <span>' + escapeHtml(r.descripcion) + '</span>' +
              ' Fuente: <a href="' + escapeHtml(r.url) + '" target="_blank" rel="noopener">' + escapeHtml(r.fuente) + '</a>.';
       }
       (data.no_oficiales || []).forEach(n => {
-        h += '<br><strong>No oficial &mdash; ' + escapeHtml(n.dato) + ':</strong> ' + escapeHtml(n.detalle);
+        h += '<br><strong>No oficial &mdash; ' + escapeHtml(n.dato) + ':</strong> <span>' + escapeHtml(n.detalle) + '</span>';
       });
       return h + '</div>';
     }
@@ -6738,9 +6826,10 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
     /* Evidencia en vivo (PubMed + ClinicalTrials.gov): título original enlazado y,
        debajo, su traducción al español en texto chico. */
     function refVanguardiaHtml(titulo, tituloEs, url, meta) {
-      let h = '<li style="margin-bottom:.5rem"><a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(titulo) + '</a>';
-      if (meta) h += ' <span class="muted" style="font-size:.78rem">(' + escapeHtml(meta) + ')</span>';
-      if (tituloEs) h += '<br><small style="color:#3f6380">🇪🇸 ' + escapeHtml(tituloEs) + '</small>';
+      // contenido vivo: el título queda en inglés y su versión en español, en español (marcados, sin traducir)
+      let h = '<li style="margin-bottom:.5rem"><a href="' + escapeHtml(url) + '" target="_blank" rel="noopener" translate="no" lang="en">' + escapeHtml(titulo) + '</a>';
+      if (meta) h += ' <span class="muted" style="font-size:.78rem" translate="no">(' + escapeHtml(meta) + ')</span>';
+      if (tituloEs) h += '<br><small style="color:#3f6380" translate="no" lang="es">🇪🇸 ' + escapeHtml(tituloEs) + '</small>';
       return h + '</li>';
     }
 
@@ -7756,11 +7845,12 @@ Teléfono / correo: [datos de contacto]` },
       function alMutar(lista) {
         if (propio) return;
         const pendientes = new Set();
+        const soloAtributos = new Set();   // nodos a los que solo les cambió un atributo traducible
         lista.forEach(m => {
           if (m.type === 'attributes') {
             const host = porNodo.get(m.target);
             if (host && host.attrs && host.attrs[m.attributeName]) olvidar(host.attrs[m.attributeName]);
-            pendientes.add(m.target);
+            soloAtributos.add(m.target);
             return;
           }
           const u = unidadDe(m.target);
@@ -7774,12 +7864,14 @@ Teléfono / correo: [datos de contacto]` },
         });
         propio = true;
         try {
+          soloAtributos.forEach(n => {
+            if (n.isConnected && n.nodeType === 1 && !pendientes.has(n)) traducirAtributos(n);
+          });
+          // Un contenedor con un atributo ya traducido (p. ej. aria-label) puede recibir contenido
+          // nuevo: se recorre entero (lo ya traducido se saltea solo). Antes solo se volvía a traducir
+          // el atributo y el texto nuevo quedaba en español (aviso de actualización, en EN/FR).
           pendientes.forEach(n => {
             if (!n.isConnected) return;
-            if (n.nodeType === 1 && porNodo.get(n) && porNodo.get(n).tipo === 'host') {
-              traducirAtributos(n);
-              return;
-            }
             const p = n.nodeType === 3 ? n.parentElement : n;
             // un texto suelto que quedó dentro de un bloque en línea: se traduce el bloque entero
             const bloque = p && p.parentElement && soloEnLinea(p) ? p : null;

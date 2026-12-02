@@ -1,0 +1,59 @@
+name: Control de traducciones
+
+# Cada miércoles, después del ETL médico y del Boletín del día, abre el sitio publicado en inglés y
+# en francés, recorre todas las pestañas y busca:
+#   - textos en español sin traducción (texto nuevo, o que cambió con una actualización de datos);
+#   - traducciones que existen pero la página no aplicó (error del motor de idioma).
+# Si encuentra algo, abre (o comenta) un issue con la lista. No modifica nada.
+# Herramienta y cómo corregir: docs/I18N_COORDINACION.md
+
+on:
+  schedule:
+    - cron: "0 13 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  traducciones:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Instalar navegador
+        working-directory: scripts/i18n_extractor
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Revisar el sitio en EN y FR
+        id: control
+        continue-on-error: true
+        run: |
+          URL="${{ secrets.RAILWAY_URL }}"
+          URL="${URL:-https://discapacidad.viny2030.com.ar}"
+          node scripts/i18n_extractor/revisar.mjs "$URL" informe.md
+
+      - name: Resumen
+        if: always()
+        run: '[ -f informe.md ] && cat informe.md >> "$GITHUB_STEP_SUMMARY" || true'
+
+      - name: Abrir issue si hay textos sin traducir
+        if: steps.control.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          titulo="Textos sin traducir en el sitio (EN/FR)"
+          [ -f informe.md ] || echo "El control no llegó a generar el informe; ver el run." > informe.md
+          printf '%s\n\nRun: %s\n' "$(head -c 60000 informe.md)" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > cuerpo.md
+          n=$(gh issue list --state open --search "$titulo in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file cuerpo.md; else gh issue create --title "$titulo" --body-file cuerpo.md; fi
+          exit 1
