@@ -1,0 +1,9 @@
+{
+  "name": "i18n-extractor",
+  "private": true,
+  "description": "Herramientas de idioma del sitio: extractor del catálogo y control de traducciones (ver docs/I18N_COORDINACION.md)",
+  "type": "module",
+  "dependencies": {
+    "playwright": "1.52.0"
+  }
+}

@@ -9,7 +9,9 @@
  "002bdd0524cd": {
   "texto": "Backend",
   "lang": "en",
-  "zonas": []
+  "zonas": [
+   "about"
+  ]
  },
  "00404cded8b6": {
   "texto": "Caducidad y rehabilitación",
@@ -144,6 +146,14 @@
    "dea"
   ]
  },
+ "02e90c99bc0b": {
+  "texto": "personas con CUD vigente a",
+  "lang": "es",
+  "zonas": [
+   "estadistico",
+   "global"
+  ]
+ },
  "02ed0949f552": {
   "texto": "Dentro de los {0} días de notificado",
   "lang": "es",
@@ -223,7 +233,9 @@
  "04090591f8cb": {
   "texto": "Docker · Railway",
   "lang": "en",
-  "zonas": []
+  "zonas": [
+   "about"
+  ]
  },
  "040c7596df7b": {
   "texto": "💊 Medicamentos y cobertura adicional con la pensión",
@@ -564,7 +576,9 @@
  "08904e195c4b": {
   "texto": "PubMed + ClinicalTrials.gov",
   "lang": "en",
-  "zonas": []
+  "zonas": [
+   "about"
+  ]
  },
  "089c0bd9607d": {
   "texto": "Nombre y apellido <0>*</0>",
@@ -735,7 +749,9 @@
  "0a569c5769db": {
   "texto": "GET /api/cud",
   "lang": "en",
-  "zonas": []
+  "zonas": [
+   "about"
+  ]
  },
  "0a5c72dfe3aa": {
   "texto": "📍 Tierra del Fuego",
@@ -1063,6 +1079,13 @@
    "inicio",
    "mayores",
    "vanguardia"
+  ]
+ },
+ "0e85a6eb2f3b": {
+  "texto": "ver todas",
+  "lang": "es",
+  "zonas": [
+   "global"
   ]
  },
  "0e8b5b4991df": {
@@ -1727,6 +1750,13 @@
    "cud"
   ]
  },
+ "1821ad6f1fa4": {
+  "texto": "Informe de gestión del Jefe de Gabinete ante el Congreso, citado por Chequeado ({0})",
+  "lang": "es",
+  "zonas": [
+   "estadistico"
+  ]
+ },
  "1821f29df4b2": {
   "texto": "<0>🏛️ Organizaciones y referencias</0>",
   "lang": "es",
@@ -1766,6 +1796,13 @@
   "texto": "<0>{0}</0><1>REST endpoints</1>",
   "lang": "en",
   "zonas": []
+ },
+ "18818342dfcc": {
+  "texto": "aranceles",
+  "lang": "es",
+  "zonas": [
+   "global"
+  ]
  },
  "1898303989ac": {
   "texto": "Junta evaluadora en tu provincia",
@@ -1903,6 +1940,13 @@
   "lang": "es",
   "zonas": [
    "nuevas"
+  ]
+ },
+ "1a8627b52e36": {
+  "texto": "informe en PDF",
+  "lang": "es",
+  "zonas": [
+   "estadistico"
   ]
  },
  "1a900034b207": {
@@ -2443,7 +2487,9 @@
  "242adc7cd008": {
   "texto": "ANDIS + INDEC",
   "lang": "en",
-  "zonas": []
+  "zonas": [
+   "about"
+  ]
  },
  "242c39500f0a": {
   "texto": "<0>Prof. Leonardo Militello</0> — Comunero",
@@ -3386,6 +3432,13 @@
    "mayores"
   ]
  },
+ "324021f037ba": {
+  "texto": "Personas con CUD vigente informadas por el Jefe de Gabinete al Congreso en {0}, con datos de ANDIS. No está publicado en la página oficial de estadísticas y no tiene desglose por provincia.",
+  "lang": "es",
+  "zonas": [
+   "estadistico"
+  ]
+ },
  "3261138ea1e7": {
   "texto": "Grupo de trastornos permanentes del movimiento y la postura atribuidos a alteraciones no progresivas del cerebro en desarrollo.",
   "lang": "es",
@@ -3792,6 +3845,13 @@
   "lang": "es",
   "zonas": [
    "tea"
+  ]
+ },
+ "399004faa1a7": {
+  "texto": "No oficial — Distribución en CABA por comuna:",
+  "lang": "es",
+  "zonas": [
+   "estadistico"
   ]
  },
  "3997f67607e4": {
@@ -4665,6 +4725,13 @@
    "vanguardia"
   ]
  },
+ "44d5efb897bb": {
+  "texto": "En vivo",
+  "lang": "es",
+  "zonas": [
+   "inicio"
+  ]
+ },
  "44ea016ed43d": {
   "texto": "<0>Cobertura médica integral</0><1/><2>{0}% de cobertura en prestaciones de rehabilitación vinculadas a la discapacidad (Ley {1}).</2>",
   "lang": "es",
@@ -4726,6 +4793,13 @@
   "lang": "es",
   "zonas": [
    "mayores"
+  ]
+ },
+ "45d7f207dd3f": {
+  "texto": "<0>PubMed — Evidencia clínica de Mirror Therapy ↗</0><1>Búsqueda PubMed — Mirror Therapy stroke rehabilitation ↗</1><2>Búsqueda PubMed — Mirror Therapy miembro fantasma (phantom limb pain) ↗</2>",
+  "lang": "es",
+  "zonas": [
+   "tratamientos"
   ]
  },
  "45dd04fa3eaf": {
@@ -5014,6 +5088,13 @@
   "lang": "es",
   "zonas": [
    "inicio"
+  ]
+ },
+ "4a3b4525bca7": {
+  "texto": "pensiones",
+  "lang": "es",
+  "zonas": [
+   "global"
   ]
  },
  "4a3ed0786b2b": {
@@ -6783,6 +6864,13 @@
    "global"
   ]
  },
+ "6640f00b94d7": {
+  "texto": "<0>Cómo funciona:</0> Se coloca un espejo vertical en la línea media del cuerpo; al mover la extremidad sana, el reflejo crea la ilusión óptica de que el lado parético se mueve correctamente, reactivando circuitos motores en la corteza cerebral.",
+  "lang": "es",
+  "zonas": [
+   "tratamientos"
+  ]
+ },
  "664693b420c7": {
   "texto": "Province + disability type + work status → exact entitlements.",
   "lang": "en",
@@ -6879,7 +6967,9 @@
  "678fdb755acb": {
   "texto": "GET /api/cud/juntas",
   "lang": "en",
-  "zonas": []
+  "zonas": [
+   "about"
+  ]
  },
  "67a5bf1221c6": {
   "texto": "Comuna_{0}",
@@ -7067,6 +7157,13 @@
   "lang": "es",
   "zonas": [
    "nuevas"
+  ]
+ },
+ "6996fc5e2b7b": {
+  "texto": "datos a",
+  "lang": "es",
+  "zonas": [
+   "inicio"
   ]
  },
  "69acddfa00d1": {
@@ -7837,6 +7934,13 @@
    "tratamientos"
   ]
  },
+ "73a2d535e836": {
+  "texto": "Novedades en el Boletín Oficial:",
+  "lang": "es",
+  "zonas": [
+   "global"
+  ]
+ },
  "73ae1ccb433d": {
   "texto": "Define como <0>Enfermedades Poco Frecuentes (EPOF)</0> a aquellas cuya prevalencia es <1>igual o inferior a {0} persona cada {1} habitantes</1>, y garantiza el <2>acceso integral a la salud y la cobertura de tratamientos</2>.",
   "lang": "es",
@@ -8254,7 +8358,9 @@
  "79ad7d9b40de": {
   "texto": "PubMed · ClinicalTrials.gov",
   "lang": "en",
-  "zonas": []
+  "zonas": [
+   "about"
+  ]
  },
  "79d44a794155": {
   "texto": "<0>Mapas de provincias y comunas</0>",
@@ -8273,7 +8379,9 @@
  "7a1f9fa1347c": {
   "texto": "<0>\"endpoints_disponibles\"</0>: [ <1>\"/api/cud\"</1>, <2>\"/api/cud/formularios\"</2>, <3>\"/api/cud/requisitos\"</3>, <4>\"/api/cud/pasos\"</4>, <5>\"/api/cud/beneficios\"</5>, <6>\"/api/cud/juntas\"</6>, <7>\"/api/cud/faq\"</7>, … ]",
   "lang": "en",
-  "zonas": []
+  "zonas": [
+   "about"
+  ]
  },
  "7a4ed5680289": {
   "texto": "Uso de graves fuertes y superficies vibrátiles (no percepción auditiva) para que la música se sienta como vibración corporal.",
@@ -8771,6 +8879,13 @@
   "lang": "es",
   "zonas": [
    "tratamientos"
+  ]
+ },
+ "8211692879ff": {
+  "texto": "Edición del día en el Boletín Oficial",
+  "lang": "es",
+  "zonas": [
+   "normativa"
   ]
  },
  "8247f90044c3": {
@@ -9608,6 +9723,13 @@
    "comuna_07"
   ]
  },
+ "8ebbb7867392": {
+  "texto": "Cálculo propio: CUD vigentes del informe oficial dividido la población estimada {0} (INDEC).",
+  "lang": "es",
+  "zonas": [
+   "estadistico"
+  ]
+ },
  "8ebc504a2e67": {
   "texto": "Ver normativa",
   "lang": "es",
@@ -9824,6 +9946,13 @@
   "lang": "es",
   "zonas": [
    "gcba"
+  ]
+ },
+ "919b874eebc2": {
+  "texto": ", informado al Congreso y sin desglose por provincia.",
+  "lang": "es",
+  "zonas": [
+   "global"
   ]
  },
  "91bee9aaa316": {
@@ -10146,6 +10275,13 @@
   "lang": "es",
   "zonas": [
    "dea"
+  ]
+ },
+ "95d33d4de1d5": {
+  "texto": "Estimación propia: el informe oficial no publica datos por comuna.",
+  "lang": "es",
+  "zonas": [
+   "estadistico"
   ]
  },
  "9600e77bbb45": {
@@ -10576,6 +10712,13 @@
    "dt-vehiculo"
   ]
  },
+ "9c9d96fadafc": {
+  "texto": "No es un atraso de este sitio: revisamos la fuente oficial todas las semanas y la reemplazamos apenas se publique un informe nuevo. Dato más reciente conocido:",
+  "lang": "es",
+  "zonas": [
+   "global"
+  ]
+ },
  "9ca6e89da4bb": {
   "texto": "Semáforo territorial: envejecimiento vs. certificación",
   "lang": "es",
@@ -10707,6 +10850,13 @@
   "lang": "es",
   "zonas": [
    "comuna_07"
+  ]
+ },
+ "9e85d33ef4de": {
+  "texto": "Al día",
+  "lang": "es",
+  "zonas": [
+   "inicio"
   ]
  },
  "9e935aebb222": {
@@ -11495,6 +11645,13 @@
    "tratamientos"
   ]
  },
+ "ab295e1cc9b6": {
+  "texto": "Terapia de Espejo (Mirror Therapy)",
+  "lang": "es",
+  "zonas": [
+   "tratamientos"
+  ]
+ },
  "ab322e3d27d3": {
   "texto": "La Defensoría del Pueblo de tu provincia o municipio puede intervenir sin costo.",
   "lang": "es",
@@ -11933,6 +12090,13 @@
    "estadistico"
   ]
  },
+ "b041b44a6204": {
+  "texto": "Datos oficiales a",
+  "lang": "es",
+  "zonas": [
+   "estadistico"
+  ]
+ },
  "b0483a56cf80": {
   "texto": "Usada como coadyuvante no farmacológico en dolor crónico y contextos oncológicos, junto al tratamiento médico indicado.",
   "lang": "es",
@@ -12138,7 +12302,9 @@
  "b2a128c551d2": {
   "texto": "ANDIS · INDEC · Georef",
   "lang": "en",
-  "zonas": []
+  "zonas": [
+   "about"
+  ]
  },
  "b2b0707f2bf9": {
   "texto": "Cargando pasos...",
@@ -12500,6 +12666,13 @@
   "lang": "es",
   "zonas": [
    "pensiones"
+  ]
+ },
+ "b863e663f6e5": {
+  "texto": "Pérdida parcial o total de audición. Incluye hipoacusia, sordera profunda.",
+  "lang": "es",
+  "zonas": [
+   "medico"
   ]
  },
  "b8f5335200c7": {
@@ -13071,6 +13244,13 @@
    "estadistico"
   ]
  },
+ "c0918dcf2bac": {
+  "texto": "ANDIS — Registro Nacional de Personas con Discapacidad",
+  "lang": "es",
+  "zonas": [
+   "estadistico"
+  ]
+ },
  "c09956fa1d5a": {
   "texto": "{0}% — <0>Ley XIX N.º {1}</0> (antes {2}; modif. Ley XIX-{3})<1/><2>✔ texto de la ley</2>",
   "lang": "es",
@@ -13637,6 +13817,13 @@
   "zonas": [
    "epof-info",
    "medico"
+  ]
+ },
+ "c90316c72d7b": {
+  "texto": "<0>Objetivo:</0> Rehabilitación motora en miembros afectados tras accidentes cerebrovasculares (ACV), hemiparesia o dolor del miembro fantasma.",
+  "lang": "es",
+  "zonas": [
+   "tratamientos"
   ]
  },
  "c90565f11930": {
@@ -14746,6 +14933,13 @@
    "global"
   ]
  },
+ "da2ef73a50f2": {
+  "texto": "Dato más reciente:",
+  "lang": "es",
+  "zonas": [
+   "estadistico"
+  ]
+ },
  "da62454fe4d1": {
   "texto": "Vale para escuela común o especial (pública o privada oficial), maestros/as particulares, talleres protegidos, formación laboral o rehabilitación.",
   "lang": "es",
@@ -14920,6 +15114,13 @@
   "lang": "es",
   "zonas": [
    "mayores"
+  ]
+ },
+ "dcc72a731150": {
+  "texto": "No hay normas con esos filtros.",
+  "lang": "es",
+  "zonas": [
+   "normativa"
   ]
  },
  "dce2fe42723a": {
@@ -15236,6 +15437,13 @@
    "tea"
   ]
  },
+ "e261a2db5f65": {
+  "texto": "Fuente:",
+  "lang": "es",
+  "zonas": [
+   "estadistico"
+  ]
+ },
  "e26df498d415": {
   "texto": "Pendiente de revisión por un/a endocrinólogo/a o diabetólogo/a",
   "lang": "es",
@@ -15353,6 +15561,13 @@
    "comuna_07"
   ]
  },
+ "e42993ed88f6": {
+  "texto": "). Es el último informe publicado por el Estado; el sitio revisa cada semana si hay uno nuevo (leído el {0}).",
+  "lang": "es",
+  "zonas": [
+   "estadistico"
+  ]
+ },
  "e463224b527d": {
   "texto": "<0>Foniatría</0> (especialidad médica) y <1>neurología infantil</1>, según el caso.",
   "lang": "es",
@@ -15372,6 +15587,13 @@
   "lang": "es",
   "zonas": [
    "inicio"
+  ]
+ },
+ "e51fc12379d0": {
+  "texto": "<0>Búsqueda — cómo hacer terapia de espejo en casa (guía en video) <1>(YouTube (búsqueda))</1> ↗</0>",
+  "lang": "es",
+  "zonas": [
+   "tratamientos"
   ]
  },
  "e55b7dcb32c5": {
@@ -15470,6 +15692,13 @@
   "lang": "es",
   "zonas": [
    "comparador"
+  ]
+ },
+ "e74c26fdc3f9": {
+  "texto": "PDF oficial",
+  "lang": "es",
+  "zonas": [
+   "normativa"
   ]
  },
  "e76a09de2a56": {
@@ -15658,7 +15887,9 @@
  "e9dae369ff96": {
   "texto": "Python · FastAPI",
   "lang": "en",
-  "zonas": []
+  "zonas": [
+   "about"
+  ]
  },
  "e9dc8ba6ad5a": {
   "texto": "Pesquisa neonatal obligatoria y estudio de <0>hermanos y descendientes directos</0>, con cobertura total.",
@@ -16131,6 +16362,13 @@
    "pensiones"
   ]
  },
+ "f13a87c75ea7": {
+  "texto": "Las estadísticas oficiales de discapacidad están desactualizadas: el último informe que publicó el Estado (ANDIS) es de",
+  "lang": "es",
+  "zonas": [
+   "global"
+  ]
+ },
  "f1448daa4b65": {
   "texto": "— Seleccioná tipo —",
   "lang": "es",
@@ -16352,6 +16590,13 @@
    "global"
   ]
  },
+ "f5bfed512c56": {
+  "texto": "No oficial — Tasa por provincia:",
+  "lang": "es",
+  "zonas": [
+   "estadistico"
+  ]
+ },
  "f5fc511ad71d": {
   "texto": "Cobertura de salud",
   "lang": "es",
@@ -16504,6 +16749,13 @@
    "mayores"
   ]
  },
+ "f7784e004c1e": {
+  "texto": "Antiguo",
+  "lang": "es",
+  "zonas": [
+   "inicio"
+  ]
+ },
  "f785b9e8f449": {
   "texto": "Ver datos",
   "lang": "es",
@@ -16535,7 +16787,9 @@
  "f8379ac7e4c4": {
   "texto": "<0>GET</0>/api/cud",
   "lang": "en",
-  "zonas": []
+  "zonas": [
+   "about"
+  ]
  },
  "f84c31643f54": {
   "texto": "Real-time pulls from international public science databases.",

@@ -34,3 +34,6 @@ repomix-output.xml
 
 # Capturas y logs del navegador de prueba (Playwright MCP)
 .playwright-mcp/
+
+# herramientas de idioma (scripts/i18n_extractor)
+node_modules/
