@@ -6442,14 +6442,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
               const stat  = byName[normName(name)];
               const cud   = stat ? (stat.cud_vigentes || 0) : 0;
               const tasa  = stat ? (stat.tasa_prevalencia || 0) : null;
-              let popup = '<strong>' + escapeHtml(name) + '</strong><br>';
-              if (stat) {
-                popup += 'CUD vigentes: ' + cud.toLocaleString('es-AR') + '<br>';
-                popup += 'Tasa de prevalencia: ' + tasa + '%';
-              } else {
-                popup += '<span class="muted">Sin datos estadisticos</span>';
-              }
-              layer.bindPopup(popup);
+              layer.bindPopup(() => popupMapa(name, stat, cud, tasa, 'prov'));
               plotted.add(normName(name));
               // Para fitBounds necesitamos recopilar coordenadas
               try {
@@ -6472,14 +6465,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
             }).addTo(map);
             const dentroDeRango = lat >= -56 && lat <= -21 && lon >= -74 && lon <= -52;
             if (dentroDeRango) bounds.push([lat, lon]);
-            let popup = '<strong>' + escapeHtml(name) + '</strong><br>';
-            if (stat) {
-              popup += 'CUD vigentes: ' + cud.toLocaleString('es-AR') + '<br>';
-              popup += 'Tasa de prevalencia: ' + tasa + '%';
-            } else {
-              popup += '<span class="muted">Sin datos estadisticos</span>';
-            }
-            marker.bindPopup(popup);
+            marker.bindPopup(() => popupMapa(name, stat, cud, tasa, 'prov'));
           }
 
           features.forEach(f => {
@@ -6508,9 +6494,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
           const marker = L.circleMarker([coords[0], coords[1]], {
             radius, fillColor: color, color: '#1d5d8c', weight: 1, fillOpacity: 0.75,
           }).addTo(map);
-          marker.bindPopup('<strong>' + escapeHtml(s.provincia) + '</strong><br>'
-            + 'CUD vigentes: ' + cud.toLocaleString('es-AR') + '<br>'
-            + 'Tasa de prevalencia: ' + tasa + '%');
+          marker.bindPopup(() => popupMapa(s.provincia, s, cud, tasa, 'prov'));
           plotted.add(key);
           bounds.push([coords[0], coords[1]]);
         });
@@ -6599,14 +6583,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
             fillOpacity: 0.75,
           }).addTo(map);
 
-          let popup = '<strong>' + escapeHtml(name) + '</strong><br>';
-          if (stat) {
-            popup += 'CUD: ' + cud.toLocaleString('es-AR') + '<br>';
-            popup += 'Tasa estimada: ' + tasa + '%';
-          } else {
-            popup += '<span class="muted">Sin datos estadisticos</span>';
-          }
-          marker.bindPopup(popup);
+          marker.bindPopup(() => popupMapa(name, stat, cud, tasa, 'caba'));
         });
       } catch (e) {
         el.innerHTML = '<p class="muted">No se pudo cargar el mapa. ' +
@@ -6688,6 +6665,21 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
         el.setAttribute('lang', L);
       });
     });
+    /* Popups de los mapas: Leaflet queda fuera del motor de idioma (.leaflet-container), asi que
+       el popup se arma al abrirse, con etiquetas y cifras en el idioma activo. */
+    const POPUP_MAPA = {
+      es: { cudVig: 'CUD vigentes', cud: 'CUD', prev: 'Tasa de prevalencia', est: 'Tasa estimada', sin: 'Sin datos estadísticos' },
+      en: { cudVig: 'Valid CUDs', cud: 'CUD', prev: 'Prevalence rate', est: 'Estimated rate', sin: 'No statistical data' },
+      fr: { cudVig: 'CUD en vigueur', cud: 'CUD', prev: 'Taux de prévalence', est: 'Taux estimé', sin: 'Aucune donnée statistique' },
+    };
+    function popupMapa(nombre, stat, cud, tasa, tipo) {
+      const L = idiomaActual(), t = POPUP_MAPA[L] || POPUP_MAPA.es, loc = LOCALES[L] || LOCALES.es;
+      const h = '<strong>' + escapeHtml(nombre) + '</strong><br>';
+      if (!stat) return h + '<span class="muted">' + t.sin + '</span>';
+      const n = v => Number(v).toLocaleString(loc);
+      return h + (tipo === 'caba' ? t.cud : t.cudVig) + ': ' + n(cud) + '<br>' +
+             (tipo === 'caba' ? t.est : t.prev) + ': ' + n(tasa) + '%';
+    }
     /* Aviso de fuentes: se arma con lo que devuelve /api/resumen, que sale de
        data/processed/andis_oficial.json (lo actualiza scripts/scraper_andis.py). */
     function renderAvisoFuentes(data) {
@@ -6742,7 +6734,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
       let html = '<table class="tbl"' + (ariaLabel ? ' aria-label="' + escapeHtml(ariaLabel) + '"' : '') + '><tr><th>Provincia</th><th>CUD vigentes</th><th>Tasa prevalencia</th></tr>';
       arr.slice(0, 8).forEach(p => {
         html += '<tr><td>' + escapeHtml(p.provincia || '') + '</td><td>' +
-          escapeHtml(p.cud_vigentes != null ? p.cud_vigentes.toLocaleString('es-AR') : '') +
+          (p.cud_vigentes != null ? fmt('num', String(p.cud_vigentes)) : '') +
           '</td><td>' + escapeHtml(p.tasa_prevalencia != null ? p.tasa_prevalencia + '%' : '') + '</td></tr>';
       });
       html += '</table>';
@@ -6756,7 +6748,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
       let html = '<table class="tbl"' + (ariaLabel ? ' aria-label="' + escapeHtml(ariaLabel) + '"' : '') + '><tr><th>Comuna</th><th>CUD</th><th>Tasa estimada</th></tr>';
       arr.forEach(c => {
         html += '<tr><td>' + escapeHtml((c.comuna != null ? c.comuna + ' - ' : '') + (c.nombre || '')) + '</td><td>' +
-          escapeHtml(c.cud != null ? c.cud.toLocaleString('es-AR') : '') + '</td><td>' +
+          (c.cud != null ? fmt('num', String(c.cud)) : '') + '</td><td>' +
           escapeHtml(c.tasa_estimada != null ? c.tasa_estimada + '%' : '') + '</td></tr>';
       });
       html += '</table>';

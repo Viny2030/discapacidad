@@ -103,3 +103,16 @@ def test_herramientas_de_idioma_en_el_repo():
     assert "node scripts/i18n_extractor/revisar.mjs" in flujo and "gh issue create" in flujo
     guia = (ROOT / "docs" / "I18N_COORDINACION.md").read_text(encoding="utf-8")
     assert "scripts/i18n_extractor/revisar.mjs" in guia and "Fechas y cifras" in guia
+
+
+def test_cifras_de_mapas_y_tablas_en_el_idioma_activo():
+    # popups: Leaflet queda fuera del motor de idioma, se arman al abrirse en el idioma activo
+    assert "function popupMapa(nombre, stat, cud, tasa, tipo)" in HTML
+    assert HTML.count("bindPopup(() => popupMapa(") == 4
+    for L in ("es:", "en:", "fr:"):
+        assert L in HTML[HTML.index("const POPUP_MAPA = {"):HTML.index("function popupMapa(")]
+    # tablas de provincias y comunas: cifra con fmt('num'), que se reescribe al cambiar de idioma
+    assert "fmt('num', String(p.cud_vigentes))" in HTML
+    assert "fmt('num', String(c.cud))" in HTML
+    # solo queda es-AR fijo en la nota de "millones" (su clave del catalogo depende del texto plano)
+    assert HTML.count(".toLocaleString('es-AR')") == 2
