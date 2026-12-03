@@ -18,7 +18,8 @@ permissions:
 
 jobs:
   traducciones:
-    runs-on: ubuntu-latest
+    # Fijo en 24.04: ubuntu-latest ya es 26.04 y Playwright 1.52 no instala Chromium ahi.
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
 
     steps:
@@ -47,7 +48,8 @@ jobs:
         run: '[ -f informe.md ] && cat informe.md >> "$GITHUB_STEP_SUMMARY" || true'
 
       - name: Abrir issue si hay textos sin traducir
-        if: steps.control.outcome == 'failure'
+        # tambien si fallo la instalacion: sin esto el control no revisa nada y nadie se entera
+        if: failure() || steps.control.outcome == 'failure'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
