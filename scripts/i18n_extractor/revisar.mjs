@@ -23,7 +23,11 @@ for (const lang of IDIOMAS) {
   await page.route('**/api/traduccion/**', r => r.fulfill({ json: { texto: '' } }));
   await page.evaluate(async l => {
     const dic = await (await fetch('/i18n/' + l + '.json')).json();
-    window.__rev = { origen: new Set(Object.keys(dic)), traducido: new Set(Object.values(dic).map(v => v.replace(/\s+/g, ' ').trim())) };
+    // cifras -> #, sin mayusculas ni espacio antes de %: la traduccion puede escribir cifras que el
+    // original no tiene ("24 heures sur 24", "trisomie 21") o cambiar mayusculas ("loi" / "Loi")
+    const norm = s => s.replace(/\s+/g, ' ').trim().replace(/\{\d+\}/g, '#')
+      .replace(/(?<![<\/])\d+(?:[.,:\/]\d+)*(?!\/?>)/g, '#').replace(/ %/g, '%').toLowerCase();
+    window.__rev = { origen: new Set(Object.keys(dic)), traducido: new Set(Object.values(dic).map(norm)), norm };
   }, lang);
   const faltan = new Map(), noAplicadas = new Map();
   const anotar = (m, clave, zona) => { if (!m.has(clave)) m.set(clave, new Set()); m.get(clave).add(zona); };
@@ -43,7 +47,7 @@ for (const lang of IDIOMAS) {
         const p = e.closest('.panel');
         const z = p ? p.id.replace('panel-', '') : 'global';
         if (I18N.idiomaOrigen(n) === I18N.actual) return;           // escrito ya en este idioma
-        if (window.__rev.traducido.has(clave)) return;               // traducido
+        if (window.__rev.traducido.has(window.__rev.norm(clave))) return;   // traducido
         out.push([window.__rev.origen.has(clave) ? 'no_aplicada' : 'falta', clave, z]);
       });
       return out;
