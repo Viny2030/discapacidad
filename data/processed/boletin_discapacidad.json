@@ -1,6 +1,17 @@
 {
  "normas": [
   {
+   "id": "20261204-RESOL-2026-1751-APN-MS",
+   "organismo": "MINISTERIO DE SALUD",
+   "norma": "Resolución 1751/2026",
+   "codigo": "RESOL-2026-1751-APN-MS",
+   "fecha": "2026-12-04",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261204",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/1ab21156adf0e0d6ba7e16d94a229fef6705116f15acb0ca62ac28b05bc1629d/0/",
+   "resumen": "Dase por designada con carácter transitorio, a partir del 15 de octubre de 2026 y por el término de CIENTO OCHENTA (180) días hábiles, a la doctora Gisela Paola BRACCO (D.N.I. N° [omitido]), en el cargo de Directora Nacional de Políticas y Regulación de Servicios dependiente de la SUBSECRETARÍA DE REGULACIÓN, CERTIFICACIÓN Y PROYECTOS de la SECRETARÍA NACIONAL DE DISCAPACIDAD del MINISTERIO DE SALUD, Nivel A,…",
+   "categoria": "otras"
+  },
+  {
    "id": "20261201-RESOL-2026-328-ANSES-ANSES",
    "organismo": "ADMINISTRACIÓN NACIONAL DE LA SEGURIDAD SOCIAL",
    "norma": "Resolución 328/2026",
@@ -1190,6 +1201,7 @@
   }
  ],
  "dias_revisados": [
+  "2026-12-04",
   "2026-12-03",
   "2026-12-02",
   "2026-12-01",
@@ -1417,5 +1429,5 @@
  ],
  "fuente": "Boletín Oficial de la República Argentina — sección primera (PDF oficial)",
  "fuente_url": "https://otslist.boletinoficial.gob.ar/ots/",
- "actualizado": "2026-12-03"
+ "actualizado": "2026-12-04"
 }
