@@ -132,6 +132,11 @@
    "medico"
   ]
  },
+ "02a22444abe4": {
+  "texto": "Médico",
+  "lang": "es",
+  "zonas": []
+ },
  "02da57e1c88e": {
   "texto": "Si el beneficiario es menor de edad o fue declarado incapaz por sentencia judicial, cobra el padre, madre, tutor, guardador o curador.",
   "lang": "es",
@@ -4344,6 +4349,11 @@
    "pensiones"
   ]
  },
+ "3f9d451a4b01": {
+  "texto": "Condición específica",
+  "lang": "es",
+  "zonas": []
+ },
  "3fd6208f37c8": {
   "texto": "GCBA — Recursos de la Ciudad",
   "lang": "es",
@@ -4631,6 +4641,11 @@
   "zonas": [
    "laboral"
   ]
+ },
+ "43d685c410b1": {
+  "texto": "Si perdiste el CUD: Secretaría Nacional de Discapacidad (ex ANDIS), <0>{0}-{1}-{2}</0>.",
+  "lang": "es",
+  "zonas": []
  },
  "43dfeddf4e90": {
   "texto": "🧳 Turismo accesible: Ley {0}*",
@@ -6526,6 +6541,11 @@
    "pensiones"
   ]
  },
+ "605d0d6c16d7": {
+  "texto": "Los datos publicados en este portal provienen exclusivamente de fuentes oficiales del Estado argentino (<0>Secretaría Nacional de Discapacidad</0>, ex ANDIS, <1>INDEC</1>, <2>Georef</2>/datos.gob.ar) y de organismos científicos internacionales de acceso público (<3>PubMed/NIH</3>, <4>ClinicalTrials.gov</4>). Su reutilización está amparada por la <5>Ley {0} de Acceso a la Información Pública</5> y el <6>Decreto {1}</6> sobre libre acceso a la información pública en el Poder Ejecutivo Nacional.",
+  "lang": "es",
+  "zonas": []
+ },
  "608ac8ccd1a1": {
   "texto": "Síndrome de Prader-Willi",
   "lang": "es",
@@ -6554,6 +6574,11 @@
    "comparador",
    "cud"
   ]
+ },
+ "60ce9c70d172": {
+  "texto": "<0><1>—</1>Secretaría Nacional de Discapacidad (formerly ANDIS)</0> <2><3>—</3>INDEC, Censo {0}</2> <4><5>—</5>Ley {1} & Ley {2}</4> <6><7>—</7>Georef / datos.gob.ar</6>",
+  "lang": "en",
+  "zonas": []
  },
  "60ef33f624fb": {
   "texto": "* Sección pendiente de revisión por un/a endocrinólogo/a o diabetólogo/a matriculado/a.",
@@ -6927,6 +6952,11 @@
   "zonas": [
    "cud"
   ]
+ },
+ "671f7bf82cc5": {
+  "texto": "<0>{0} Juan {1}</0> ¹⁷ Pero el que tiene bienes de este mundo y ve a su hermano tener necesidad, y cierra contra él su corazón, ¿cómo mora el amor de Dios en él?",
+  "lang": "es",
+  "zonas": []
  },
  "676d5a7daa65": {
   "texto": "<0>Motora</0><1>Visceral</1>",
@@ -8103,6 +8133,11 @@
    "mayores"
   ]
  },
+ "75be3001b615": {
+  "texto": "Especialidad médica",
+  "lang": "es",
+  "zonas": []
+ },
  "75c923fc8ab5": {
   "texto": "<0>ESC. PARA NIÑOS,NIÑAS, JOVENES Y ADULTOS CON DISCAPACIDAD MENTAL Y FORMACIÓN INTEGRAL Nº {0} CLELIA AMELIA C.SESSA DE {1}</0><1/><2>Estatal · Moron {2}, Velez Sarsfield (Comuna {3})</2>",
   "lang": "es",
@@ -8669,6 +8704,11 @@
  "7eac34839e33": {
   "texto": "Requirements differ by disability type, scattered across PDFs.",
   "lang": "en",
+  "zonas": []
+ },
+ "7ebfcb6e6555": {
+  "texto": "Estadísticas oficiales",
+  "lang": "es",
   "zonas": []
  },
  "7ec1bb1c6ac0": {
@@ -9665,6 +9705,11 @@
   "zonas": [
    "calculadora"
   ]
+ },
+ "8dcb7cc376a6": {
+  "texto": "Comuna {0}",
+  "lang": "es",
+  "zonas": []
  },
  "8e27ddff6ea9": {
   "texto": "Pedí turno en la junta evaluadora de San Juan (organismo provincial o municipal de discapacidad).",
@@ -11088,6 +11133,11 @@
   "zonas": [
    "cud"
   ]
+ },
+ "a29e786e7cda": {
+  "texto": "Término de búsqueda...",
+  "lang": "es",
+  "zonas": []
  },
  "a29f09edf487": {
   "texto": "¿Recibe alguna de estas prestaciones?",
@@ -12541,6 +12591,11 @@
    "mayores"
   ]
  },
+ "b56d28e23185": {
+  "texto": "Buscar tratamiento de vanguardia",
+  "lang": "es",
+  "zonas": []
+ },
  "b5aa46995537": {
   "texto": "<0>Aclaración importante:</0> el pasaje gratuito con CUD (Ley {0} y Decreto {1}) vale solo para el <1>transporte colectivo terrestre</1> (colectivos, trenes y micros). Para vuelos no encontramos una norma que obligue a dar pasajes gratis ni con descuento.",
   "lang": "es",
@@ -13596,6 +13651,11 @@
    "gcba"
   ]
  },
+ "c611d0d18fb0": {
+  "texto": "Evidencia médica",
+  "lang": "es",
+  "zonas": []
+ },
  "c61dc1f31145": {
   "texto": "Primario incompleto",
   "lang": "es",
@@ -13914,6 +13974,11 @@
   "zonas": [
    "pensiones"
   ]
+ },
+ "ca35736c7f4a": {
+  "texto": "Basado en la normativa de la Secretaría Nacional de Discapacidad (ex ANDIS) - Ley {0} - Ley {1}<0/> Para consultas oficiales: <1>argentina.gob.ar/salud/senadis</1> - {2}-{3}-{4}",
+  "lang": "es",
+  "zonas": []
  },
  "ca38accf56cf": {
   "texto": "De dónde sale cada sección y qué tan reciente es. La <0>fecha</0> es la de los datos (cuando vienen de un organismo) o la de la última revisión del contenido (cuando lo armamos nosotros). La antigüedad se calcula al abrir la página.",
@@ -16533,6 +16598,11 @@
   "zonas": [
    "mayores"
   ]
+ },
+ "f40e93a2e2be": {
+  "texto": "Buscar artículos científicos",
+  "lang": "es",
+  "zonas": []
  },
  "f44b57bee412": {
   "texto": "<0>Pequeño Cottolengo Don Orione — Itatí</0><1/>Obispo Luis María Niella {0}, Itatí · ({1}) {2}-{3}<2/><3>✔ guía oficial de la Obra Don Orione</3>",
