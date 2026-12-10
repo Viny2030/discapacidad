@@ -1,6 +1,17 @@
 {
  "normas": [
   {
+   "id": "20261209-RESOL-2026-590-APN-MJ",
+   "organismo": "MINISTERIO DE JUSTICIA",
+   "norma": "Resolución 590/2026",
+   "codigo": "RESOL-2026-590-APN-MJ",
+   "fecha": "2026-12-09",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261209",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/43b7527c75ad16e30fd5b072b253247d299a8e2e9c2c4b9e28c6385c7a2d7b6a/0/",
+   "resumen": "Créase el “PLAN NACIONAL DE FORTALECIMIENTO ESTRATÉGICO DEL SISTEMA REGISTRAL DE ASPIRANTES A GUARDA CON FINES ADOPTIVOS”, como marco institucional para guiar la implementación ordenada y efectiva de las acciones orientadas a la modernización del sistema registral y al fortalecimiento de la articulación interinstitucional entre la Nación, las provincias y la CIUDAD AUTÓNOMA DE BUENOS AIRES.",
+   "categoria": "otras"
+  },
+  {
    "id": "20261204-RESOL-2026-1751-APN-MS",
    "organismo": "MINISTERIO DE SALUD",
    "norma": "Resolución 1751/2026",
@@ -1201,6 +1212,7 @@
   }
  ],
  "dias_revisados": [
+  "2026-12-09",
   "2026-12-04",
   "2026-12-03",
   "2026-12-02",
@@ -1429,5 +1441,5 @@
  ],
  "fuente": "Boletín Oficial de la República Argentina — sección primera (PDF oficial)",
  "fuente_url": "https://otslist.boletinoficial.gob.ar/ots/",
- "actualizado": "2026-12-04"
+ "actualizado": "2026-12-10"
 }
