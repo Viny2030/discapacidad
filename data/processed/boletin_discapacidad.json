@@ -1,6 +1,17 @@
 {
  "normas": [
   {
+   "id": "20261211-RESOL-2026-1994-APN-MEC",
+   "organismo": "MINISTERIO DE ECONOMÍA",
+   "norma": "Resolución 1994/2026",
+   "codigo": "RESOL-2026-1994-APN-MEC",
+   "fecha": "2026-12-11",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261211",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/1adb49cf60aa66f693656eccdc191e01cd7edc494837897e04e5d2579917077b/0/",
+   "resumen": "Iníciase, en el marco de lo establecido en el artículo 1° del decreto 286 del 24 de abril de 2025 y en el artículo 1° del decreto 1107 del 25 de septiembre de 2026, el procedimiento de venta de la totalidad de las acciones de titularidad de Energía Argentina Sociedad Anónima (ENARSA), en Termoeléctrica Manuel Belgrano Sociedad Anónima (TMB SA) y Termoeléctrica José de San Martín Sociedad Anónima (TSM SA),…",
+   "categoria": "otras"
+  },
+  {
    "id": "20261210-DECTO-2026-1457-APN-PTE",
    "organismo": "JUSTICIA",
    "norma": "Decreto 1457/2026",
@@ -1223,6 +1234,7 @@
   }
  ],
  "dias_revisados": [
+  "2026-12-11",
   "2026-12-10",
   "2026-12-09",
   "2026-12-04",
@@ -1453,5 +1465,5 @@
  ],
  "fuente": "Boletín Oficial de la República Argentina — sección primera (PDF oficial)",
  "fuente_url": "https://otslist.boletinoficial.gob.ar/ots/",
- "actualizado": "2026-12-11"
+ "actualizado": "2026-12-12"
 }
