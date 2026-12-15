@@ -1,6 +1,17 @@
 {
  "normas": [
   {
+   "id": "20261214-DI-2026-1406-APN-PSA#MSG",
+   "organismo": "POLICÍA DE SEGURIDAD AEROPORTUARIA",
+   "norma": "Disposición 1406/2026",
+   "codigo": "DI-2026-1406-APN-PSA#MSG",
+   "fecha": "2026-12-14",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261214",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/959c280c45d49eb2f86daf8d4a66bcffee94ce31052a6ed6bc94fb350cbfa8ab/0/",
+   "resumen": "Derógase la Disposición PSA N° 752/12. ARTÍCULO 2º.- Apruébase el “Protocolo General de Actuación ante Personas con Discapacidad - PGA Nº 1”, que como Anexo (DI-2026-118341349-APN-PSA#MSG) integra la presente Disposición. ARTÍCULO 3º.- Establécese que el Protocolo General de Actuación aprobado por el artículo 2º de la presente Disposición será de aplicación obligatoria para todo el personal policial de la POLICÍA…",
+   "categoria": "otras"
+  },
+  {
    "id": "20261211-RESOL-2026-1994-APN-MEC",
    "organismo": "MINISTERIO DE ECONOMÍA",
    "norma": "Resolución 1994/2026",
@@ -1234,6 +1245,8 @@
   }
  ],
  "dias_revisados": [
+  "2026-12-15",
+  "2026-12-14",
   "2026-12-11",
   "2026-12-10",
   "2026-12-09",
@@ -1465,5 +1478,5 @@
  ],
  "fuente": "Boletín Oficial de la República Argentina — sección primera (PDF oficial)",
  "fuente_url": "https://otslist.boletinoficial.gob.ar/ots/",
- "actualizado": "2026-12-12"
+ "actualizado": "2026-12-15"
 }
