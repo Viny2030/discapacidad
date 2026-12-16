@@ -11,7 +11,8 @@ Para cada día hábil:
   2. Extrae el texto con pypdf y lo separa en avisos por la marca de cierre de cada uno
      ("e. 03/11/2026 N° 82345/26 v. 03/11/2026").
   3. Se queda con los avisos que mencionan discapacidad, los clasifica (aranceles,
-     asignaciones, pensiones, cud, otras) y guarda un resumen del artículo 1°.
+     asignaciones, pensiones, cud, otras) y guarda un resumen del artículo 1°
+     (hasta ~1200 caracteres) y, si la hay, la aclaración de que no afecta derechos.
 
 NO se guardan los anexos ni el texto completo: solo el resumen y los enlaces oficiales
 (la página de la sección del día y el PDF). Si un resumen contiene un número de DNI, se oculta.
@@ -134,15 +135,30 @@ def separar_avisos(texto: str) -> list[dict]:
     return avisos
 
 
+LARGO_RESUMEN = 1200
+# artículo que aclara que la medida no toca derechos: sin él, una derogación se lee como una pérdida
+ACLARA_DERECHOS = re.compile(r"\bno (afecta|altera|modifica)\b[^.]{0,80}\bderecho", re.I)
+
+
+def _cortar(texto: str, largo: int) -> str:
+    return texto if len(texto) <= largo else texto[:largo - 3].rsplit(" ", 1)[0] + "…"
+
+
 def resumir(cuerpo: str) -> str:
-    """Artículo 1° (o el comienzo de la parte resolutiva), sin DNI, hasta ~420 caracteres."""
+    """Artículo 1° (o el comienzo de la parte resolutiva) más la aclaración de que no afecta
+    derechos, si la hay; sin DNI y hasta LARGO_RESUMEN caracteres."""
     m = re.search(r"ART[IÍ]CULO 1[°º]?\.?\s*-?\s*(.*?)(?=ART[IÍ]CULO 2|$)", cuerpo, re.S)
     texto = m.group(1) if m else cuerpo
     # art. 1° muy corto o que anuncia un texto ("… por el siguiente: “"): seguir leyendo
     if m and (len(texto) < 160 or texto.rstrip().endswith((":", "“", '"', "«"))):
         texto = cuerpo[m.start(1):]
     texto = DNI.sub(r"\1[omitido]", texto).strip()
-    return texto if len(texto) <= 420 else texto[:417].rsplit(" ", 1)[0] + "…"
+    aclaracion = next((a.strip() for a in re.split(r"(?=ART[IÍ]CULO \d)", cuerpo)[1:]
+                       if ACLARA_DERECHOS.search(a)), "")
+    aclaracion = _cortar(DNI.sub(r"\1[omitido]", aclaracion), LARGO_RESUMEN // 2)
+    if not aclaracion or aclaracion in _cortar(texto, LARGO_RESUMEN):
+        return _cortar(texto, LARGO_RESUMEN)
+    return f"{_cortar(texto, LARGO_RESUMEN - len(aclaracion) - 1)} {aclaracion}"
 
 
 def categoria(texto: str) -> str:
@@ -173,7 +189,7 @@ def _get(s: requests.Session, url: str) -> requests.Response:
     for espera in (30, 60, 120, None):
         try:
             r = s.get(url, timeout=90)
-        except (requests.ConnectionError, requests.Timeout):
+        except (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError):
             if espera is None:
                 raise
             time.sleep(espera)

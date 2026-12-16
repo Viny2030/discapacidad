@@ -99,7 +99,7 @@ def test_json_del_boletin_sin_anexos_ni_texto_completo():
     d = json.loads((ROOT / "data" / "processed" / "boletin_discapacidad.json").read_text(encoding="utf-8"))
     for n in d["normas"]:
         assert set(n) <= {"id", "organismo", "norma", "codigo", "fecha", "url", "pdf", "resumen", "categoria"}
-        assert len(n["resumen"]) <= 420
+        assert len(n["resumen"]) <= sb.LARGO_RESUMEN
 
 
 def test_reintenta_ante_corte_de_conexion(monkeypatch):
@@ -125,3 +125,63 @@ def test_reintenta_ante_corte_de_conexion(monkeypatch):
 def test_aranceles_exige_el_sistema_de_prestaciones():
     assert sb.categoria("Establécese una actualización al valor de los aranceles vigentes del Sistema de Prestaciones Básicas") == "aranceles"
     assert sb.categoria("Dase por designado al Director; el arancel consular se mantiene") == "otras"
+
+
+# Resolución 28/2026 (Secretaría de Transporte), recortada: con 420 caracteres se perdía
+# "pasajes gratuitos" y la aclaración de que el derecho no cambia
+RES_28 = (
+    "RESUELVE: ARTÍCULO 1°.- Deróganse las resoluciones 717 del 14 de agosto de 2018 (RESOL-2018-717-APN-MTR), 567 del "
+    "13 de septiembre de 2019 (RESOL-2019-567-APN-MTR), 536 del 8 de agosto de 2022 (RESOL-2022-536-APN-MTR) y 549 del 3 "
+    "de octubre de 2023 (RESOL-2023-549-APN-MTR), todas ellas del entonces Ministerio de Transporte, y déjase sin efecto "
+    "el régimen de compensaciones económicas destinadas a las empresas de transporte automotor de pasajeros de carácter "
+    "interjurisdiccional por los pasajes gratuitos otorgados en el marco de las leyes 22.431, 26.928 y 27.674. "
+    "ARTÍCULO 2°.- La presente medida no afecta el derecho a la gratuidad previsto en las leyes 22.431, 26.928 y 27.674 "
+    "y sus respectivas reglamentaciones ni la obligación de los transportistas de dar cumplimiento a lo dispuesto en "
+    "dichas normas. ARTÍCULO 3°.- Encomiéndase a la Comisión Nacional de Regulación del Transporte el mantenimiento de "
+    "los procedimientos pertinentes."
+)
+
+
+def test_resumen_no_corta_de_que_trata_la_norma():
+    assert "pasajes gratuitos" in sb.resumir(RES_28)
+
+
+def test_resumen_agrega_la_aclaracion_de_que_el_derecho_no_cambia():
+    r = sb.resumir(RES_28)
+    assert "no afecta el derecho a la gratuidad" in r
+    assert "Encomiéndase" not in r
+
+
+def test_resumen_largo_respeta_el_tope_y_conserva_la_aclaracion():
+    cuerpo = ("ARTÍCULO 1°.- " + "Apruébase el anexo. " * 200 +
+              "ARTÍCULO 2°.- La presente no modifica el derecho de las personas con discapacidad. ARTÍCULO 3°.- Fin.")
+    r = sb.resumir(cuerpo)
+    assert len(r) <= sb.LARGO_RESUMEN
+    assert "no modifica el derecho" in r and "…" in r
+
+
+def test_resumen_oculta_dni_en_la_aclaracion():
+    cuerpo = ("ARTÍCULO 1°.- " + "Déjase sin efecto la resolución anterior. " * 6 +
+              "ARTÍCULO 2°.- La baja de Juan Pérez, DNI N° 12.345.678, no afecta el derecho a la pensión.")
+    r = sb.resumir(cuerpo)
+    assert "12.345.678" not in r and "no afecta el derecho" in r
+
+
+def test_reintenta_ante_descarga_incompleta(monkeypatch):
+    import requests
+    llamadas = []
+
+    class Resp:
+        status_code, headers = 200, {}
+        def raise_for_status(self): pass
+
+    def get(url, timeout):
+        llamadas.append(url)
+        if len(llamadas) == 1:
+            raise requests.exceptions.ChunkedEncodingError("Connection broken: IncompleteRead")
+        return Resp()
+
+    s = requests.Session()
+    monkeypatch.setattr(s, "get", get)
+    monkeypatch.setattr(sb.time, "sleep", lambda _: None)
+    assert sb._get(s, "https://otslist.boletinoficial.gob.ar/x").status_code == 200 and len(llamadas) == 2
