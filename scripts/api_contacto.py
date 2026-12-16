@@ -14,8 +14,10 @@ import logging
 from email.mime.text import MIMEText
 from email.utils import formataddr
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, EmailStr, Field
+
+from scripts.limite_envios import limitar
 
 log = logging.getLogger(__name__)
 
@@ -30,7 +32,7 @@ class MensajeContacto(BaseModel):
 
 
 @router.post("")
-def enviar_contacto(datos: MensajeContacto):
+def enviar_contacto(datos: MensajeContacto, request: Request):
     gmail_user = os.getenv("GMAIL_USER")
     gmail_password = os.getenv("GMAIL_APP_PASSWORD")
     destino = os.getenv("CONTACT_EMAIL_TO")
@@ -38,6 +40,8 @@ def enviar_contacto(datos: MensajeContacto):
     if not gmail_user or not gmail_password or not destino:
         log.error("Faltan variables de entorno GMAIL_USER / GMAIL_APP_PASSWORD / CONTACT_EMAIL_TO")
         raise HTTPException(status_code=500, detail="El servicio de contacto no esta configurado.")
+
+    limitar(request, "contacto")
 
     asunto = f"[Observatorio Discapacidad] {datos.tipo} de {datos.nombre}"
     cuerpo = (

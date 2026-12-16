@@ -5211,6 +5211,10 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
           body: JSON.stringify({ nombre, email, tipo, mensaje: msg })
         });
 
+        if (r.status === 429) {
+          alert(I18N.t('Se alcanzó el límite de envíos. Probá de nuevo más tarde.'));
+          return;
+        }
         if (!r.ok) throw new Error('fallo el envio');
 
         alert(I18N.t('Gracias, tu mensaje fue enviado correctamente.'));
@@ -5264,6 +5268,11 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
           body: JSON.stringify({ nombre_apellido: nombre, correo, respuestas })
         });
 
+        if (r.status === 429) {
+          statusEl.textContent = 'Se alcanzó el límite de envíos. Probá de nuevo más tarde.';
+          statusEl.className = 'survey-status err';
+          return;
+        }
         if (!r.ok) throw new Error('fallo el envio');
 
         statusEl.textContent = '¡Gracias! Tu respuesta fue enviada correctamente.';
