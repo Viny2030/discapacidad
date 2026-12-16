@@ -1615,6 +1615,13 @@
    "tea"
   ]
  },
+ "165357a0613b": {
+  "texto": "Los resultados están en español.",
+  "lang": "es",
+  "zonas": [
+   "normativa"
+  ]
+ },
  "16583bea8033": {
   "texto": "<0>Residencia “Nicky” — Asociación Todos Juntos</0><1/>Salta {0}, San Salvador de Jujuy · ({1}) {2}-{3}<2/><3>✔ sitio oficial de la asociación</3>",
   "lang": "es",
@@ -1957,6 +1964,13 @@
   "texto": "La Resolución {0} aprobó el Nomenclador: define módulos, modalidades de atención y aranceles.",
   "lang": "es",
   "zonas": []
+ },
+ "1a5e50b10d7b": {
+  "texto": "Normas del Boletín Oficial",
+  "lang": "es",
+  "zonas": [
+   "normativa"
+  ]
  },
  "1a7569b4951f": {
   "texto": "Tasa prevalencia",
@@ -2969,6 +2983,13 @@
   "lang": "es",
   "zonas": [
    "tdl"
+  ]
+ },
+ "2a48657cb112": {
+  "texto": "Buscando...",
+  "lang": "es",
+  "zonas": [
+   "normativa"
   ]
  },
  "2a4db6b15b27": {
@@ -5036,6 +5057,13 @@
    "dinamico"
   ]
  },
+ "488ef700fe20": {
+  "texto": "Buscá tu trámite o derecho",
+  "lang": "es",
+  "zonas": [
+   "normativa"
+  ]
+ },
  "48b5e10d32f1": {
   "texto": "<0>Turismo accesible en la Ciudad de Buenos Aires (Ente de Turismo) ↗</0>",
   "lang": "es",
@@ -6250,6 +6278,13 @@
    "tratamientos"
   ]
  },
+ "5be410d04a25": {
+  "texto": "Fuente ↗",
+  "lang": "es",
+  "zonas": [
+   "normativa"
+  ]
+ },
  "5bf1cadb8a61": {
   "texto": "Leve, gradual, sin diagnóstico de enfermedad.",
   "lang": "es",
@@ -6828,6 +6863,13 @@
    "medico"
   ]
  },
+ "64149b04127b": {
+  "texto": "Escribí tu pregunta y te mostramos lo publicado sobre el tema, con su fuente. No redacta respuestas ni reemplaza el asesoramiento: confirmá siempre en el organismo oficial.",
+  "lang": "es",
+  "zonas": [
+   "normativa"
+  ]
+ },
  "64152939abd7": {
   "texto": "Catamarca",
   "lang": "es",
@@ -7214,6 +7256,13 @@
   "lang": "es",
   "zonas": [
    "mayores"
+  ]
+ },
+ "69268c3d053f": {
+  "texto": "Escribí al menos {0} letras.",
+  "lang": "es",
+  "zonas": [
+   "normativa"
   ]
  },
  "693b5e9bbeb8": {
@@ -7784,6 +7833,13 @@
   "lang": "es",
   "zonas": [
    "epilepsia"
+  ]
+ },
+ "6f0435fecf52": {
+  "texto": "No se pudo buscar. Probá de nuevo en unos minutos.",
+  "lang": "es",
+  "zonas": [
+   "normativa"
   ]
  },
  "6f21f093cf97": {
@@ -14656,6 +14712,13 @@
    "laboral"
   ]
  },
+ "d0fcf04fd166": {
+  "texto": "No encontramos nada sobre eso. Probá con otras palabras o llamá al {0}-{1}-{2}.",
+  "lang": "es",
+  "zonas": [
+   "normativa"
+  ]
+ },
  "d1626d4ed023": {
   "texto": "<0>Directrices de accesibilidad en servicios turísticos (PDF, argentina.gob.ar) ↗</0>",
   "lang": "es",
@@ -15213,6 +15276,13 @@
   "lang": "es",
   "zonas": [
    "saludmental"
+  ]
+ },
+ "d96a4d4df68d": {
+  "texto": "Ej.: cómo renuevo el CUD",
+  "lang": "es",
+  "zonas": [
+   "normativa"
   ]
  },
  "d96ee857f521": {
@@ -16555,6 +16625,13 @@
    "laboral"
   ]
  },
+ "eec2c688ff7d": {
+  "texto": "Tu pregunta",
+  "lang": "es",
+  "zonas": [
+   "normativa"
+  ]
+ },
  "eed82965e1c5": {
   "texto": "Discapacidad intelectual (incluye TEA — ver también Plan Nacional TEA)",
   "lang": "es",
@@ -16621,6 +16698,13 @@
   "lang": "es",
   "zonas": [
    "tratamientos"
+  ]
+ },
+ "ef9fbf295bbe": {
+  "texto": "Buscar en las fuentes",
+  "lang": "es",
+  "zonas": [
+   "normativa"
   ]
  },
  "efe1f16e833a": {
@@ -17202,6 +17286,13 @@
   "lang": "es",
   "zonas": [
    "pensiones"
+  ]
+ },
+ "f8e1bd6ce170": {
+  "texto": "Resúmenes del Observatorio",
+  "lang": "es",
+  "zonas": [
+   "normativa"
   ]
  },
  "f908f2b46ff5": {

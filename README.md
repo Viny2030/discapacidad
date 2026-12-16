@@ -24,7 +24,7 @@ discapacidad/
 │   ├── control_frescura.py  # Compara la fuente oficial con lo publicado
 │   ├── i18n_catalogo.py · i18n_extractor/   # Traducciones ES / EN / FR
 │   ├── gen_panel_*.py       # Generan bloques de index.html (no editarlos a mano)
-│   └── asistente/           # Base del asistente normativo (todavía sin conectar)
+│   └── asistente/           # Buscador de trámites y derechos (sin IA)
 ├── data/
 │   ├── fuentes.json         # De dónde sale cada dato
 │   ├── i18n/                # Catálogo de textos en tres idiomas
@@ -186,6 +186,7 @@ Tratamientos de vanguardia con fichas clínicas, estado de aprobación y disclai
 | `GET /api/boletin/novedades` | Normas recientes de aranceles, pensiones y CUD |
 | `GET /api/fuentes` | Fuente y antigüedad de cada dato del sitio |
 | `GET /api/presupuesto` | Crédito vigente y ejecutado en los programas de discapacidad (Presupuesto Abierto) |
+| `POST /api/asistente` | Buscador de trámites y derechos: fragmentos publicados, con su fuente |
 
 ### 6. Formularios e idiomas
 
