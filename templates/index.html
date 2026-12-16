@@ -3247,6 +3247,18 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
   <div class="panel" id="panel-normativa" aria-labelledby="bo-titulo">
     <div class="wrap wrap-wide">
       <div class="card">
+        <h2>Buscá tu trámite o derecho</h2>
+        <p>Escribí tu pregunta y te mostramos lo publicado sobre el tema, con su fuente. No redacta respuestas ni reemplaza el asesoramiento: confirmá siempre en el organismo oficial.</p>
+        <form class="form-row" style="gap:.6rem;flex-wrap:wrap;align-items:flex-end" onsubmit="event.preventDefault(); asBuscar();">
+          <label style="flex:1;min-width:220px">Tu pregunta<br>
+            <input type="search" id="as-q" maxlength="200" placeholder="Ej.: cómo renuevo el CUD" style="width:100%;padding:.45rem .6rem;border:1px solid #cfe5f6;border-radius:8px"></label>
+          <button type="submit" class="go-btn">Buscar en las fuentes</button>
+        </form>
+        <p id="as-estado" class="muted" aria-live="polite" style="margin-top:.6rem"></p>
+        <div id="as-resultados"></div>
+      </div>
+
+      <div class="card">
         <h2 id="bo-titulo">Normativa del d&iacute;a &mdash; Bolet&iacute;n Oficial</h2>
         <p>Todos los d&iacute;as h&aacute;biles revisamos el PDF oficial de la primera secci&oacute;n del <a href="https://www.boletinoficial.gob.ar/seccion/primera" target="_blank" rel="noopener">Bolet&iacute;n Oficial</a>
           y guardamos las normas que hablan de discapacidad: <strong>aranceles</strong> de las prestaciones, <strong>pensiones</strong>,
@@ -5703,6 +5715,34 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
       cud: ['CUD', '#e3f4ea', '#1f6b3f'], asignaciones: ['Asignaciones', '#fbf3d6', '#7a6200'], otras: ['Otras', '#eef1f5', '#4a5562'],
     };
     let boTimer = null;
+
+    /* ---------- buscador de trámites y derechos ---------- */
+    async function asBuscar() {
+      const q = document.getElementById('as-q').value.trim();
+      const estado = document.getElementById('as-estado');
+      const caja = document.getElementById('as-resultados');
+      caja.innerHTML = '';
+      if (q.length < 3) { estado.textContent = 'Escribí al menos 3 letras.'; return; }
+      estado.textContent = 'Buscando...';
+      try {
+        const r = await fetch('/api/asistente', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pregunta: q }) });
+        if (!r.ok) throw new Error('fallo la busqueda');
+        const data = await r.json();
+        const item = x => '<div class="list-item" translate="no" lang="es"><strong>' + escapeHtml(x.titulo) + '</strong>' +
+          '<p style="margin:.3rem 0">' + escapeHtml(x.texto) + '</p>' +
+          '<span class="muted" style="font-size:.82rem">' + escapeHtml(x.origen) + '</span>' +
+          (x.url ? ' · <a href="' + escapeHtml(x.url) + '" target="_blank" rel="noopener">Fuente ↗</a>' : '') + '</div>';
+        const grupo = (titulo, lista) => lista.length ? '<h4>' + titulo + '</h4><div class="list-items">' + lista.map(item).join('') + '</div>' : '';
+        caja.innerHTML = grupo('Resúmenes del Observatorio', data.respuestas) + grupo('Normas del Boletín Oficial', data.normas);
+        estado.textContent = data.respuestas.length + data.normas.length
+          ? 'Los resultados están en español.'
+          : 'No encontramos nada sobre eso. Probá con otras palabras o llamá al 0800-555-3472.';
+      } catch (e) {
+        estado.textContent = 'No se pudo buscar. Probá de nuevo en unos minutos.';
+      }
+    }
+    /* fin buscador */
     async function boBuscar() {
       const params = new URLSearchParams({ limite: '200' });
       [['q', 'bo-q'], ['categoria', 'bo-cat'], ['desde', 'bo-desde'], ['hasta', 'bo-hasta']].forEach(([k, id]) => {

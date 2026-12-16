@@ -12,54 +12,28 @@ Deployado en [Railway](https://railway.app). Frontend incluido como Single Page 
 
 ```
 discapacidad/
-│
-├── main.py                         # App FastAPI principal — integra los 4 módulos
-├── requirements.txt
-├── Dockerfile
-├── railway.toml
-├── .env.example                    # Variables de entorno necesarias
-│
-├── templates/
-│   └── index.html                  # SPA — todas las pestañas del Observatorio
-│
+├── main.py                  # App FastAPI: une los routers y sirve la página
+├── requirements.txt · Dockerfile · railway.toml · .env.example
+├── templates/index.html     # SPA con todas las pestañas
 ├── scripts/
-│   ├── __init__.py
-│   ├── datos_cud.py                # Base de datos estática: formularios, requisitos,
-│   │                               #   beneficios, juntas por provincia (24), FAQ,
-│   │                               #   SUBE_INFO (4 canales de registro CUD→SUBE)
-│   ├── api_cud.py                  # Router /api/cud — 13 endpoints
-│   ├── api_estadistica.py          # Router /api — estadísticas ANDIS/INDEC
-│   ├── api_medica.py               # Router /api (artículos, ensayos, condiciones) — PubMed / ClinicalTrials
-│   ├── tratamientos_vanguardia.py  # Router /api/vanguardia — tratamientos de vanguardia
-│   ├── etl_estadistico.py          # ETL: descarga y procesa datos ANDIS + Georef
-│   ├── etl_medico.py               # ETL: artículos PubMed + ensayos ClinicalTrials
-│   └── scheduler.py                # APScheduler — ETL cada 15 días
-│
+│   ├── api_*.py             # Un router por tema (ver Módulos)
+│   ├── datos_cud.py         # Datos curados: CUD, beneficios, juntas, SUBE, TEA
+│   ├── tratamientos_vanguardia.py
+│   ├── etl_*.py             # ETL estadístico, médico y de presupuesto
+│   ├── scraper_*.py         # Informe ANDIS, juntas y Boletín Oficial
+│   ├── control_frescura.py  # Compara la fuente oficial con lo publicado
+│   ├── i18n_catalogo.py · i18n_extractor/   # Traducciones ES / EN / FR
+│   ├── gen_panel_*.py       # Generan bloques de index.html (no editarlos a mano)
+│   └── asistente/           # Buscador de trámites y derechos (sin IA)
 ├── data/
-│   ├── raw/
-│   │   ├── georef_provincias.geojson
-│   │   └── georef_comunas_caba.geojson
-│   └── processed/
-│       ├── prevalencia_provincias.csv
-│       ├── evolucion_cud.csv
-│       ├── cud_por_tipo.csv
-│       └── caba_por_comuna.csv
-│
-├── tests/
-│   ├── __init__.py
-│   ├── conftest.py
-│   ├── test_cud.py
-│   ├── test_datos.py
-│   └── test_estadisitico.py
-│
-└── .github/
-    └── workflows/
-        ├── ci.yml                  # Tests en cada push a main
-        ├── etl_estadistico.yml     # ETL estadístico — lunes 06:00 UTC
-        ├── etl_medico.yml          # ETL médico — miércoles 06:00 UTC
-        ├── boletin_diario.yml      # Boletín Oficial — días hábiles 11:30 UTC
-        ├── frescura_datos.yml      # Control de frescura — día 1 de cada mes
-        └── health_check.yml        # Health check diario — 10:00 UTC
+│   ├── fuentes.json         # De dónde sale cada dato
+│   ├── i18n/                # Catálogo de textos en tres idiomas
+│   ├── processed/           # Datos que escriben los ETL y scrapers
+│   └── raw/                 # Mapas (Georef)
+├── manual_usuario*.md       # Manual en español, inglés y francés
+├── docs/I18N_COORDINACION.md
+├── tests/                   # pytest
+└── .github/workflows/       # CI, ETL y controles
 ```
 
 ---
@@ -204,6 +178,26 @@ Tratamientos de vanguardia con fichas clínicas, estado de aprobación y disclai
 
 ---
 
+### 5. Normativa, fuentes y presupuesto
+
+| Endpoint | Descripción |
+|---|---|
+| `GET /api/boletin` | Normas sobre discapacidad del Boletín Oficial (`q`, `categoria`, `desde`, `hasta`) |
+| `GET /api/boletin/novedades` | Normas recientes de aranceles, pensiones y CUD |
+| `GET /api/fuentes` | Fuente y antigüedad de cada dato del sitio |
+| `GET /api/presupuesto` | Crédito vigente y ejecutado en los programas de discapacidad (Presupuesto Abierto) |
+| `POST /api/asistente` | Buscador de trámites y derechos: fragmentos publicados, con su fuente |
+
+### 6. Formularios e idiomas
+
+| Endpoint | Descripción |
+|---|---|
+| `POST /api/contacto` | Envía el mensaje por correo (5 por visitante y hora, 100 por día) |
+| `POST /api/encuesta-comuna07` | Envía la encuesta de la Comuna 7 (30 y 200) |
+| `GET /i18n/{es,en,fr}.json` | Textos de la interfaz; ver `docs/I18N_COORDINACION.md` |
+
+---
+
 ## 🚀 Correr en local
 
 ### 1. Clonar y crear entorno
@@ -249,6 +243,10 @@ pytest tests/ -v
 | `PORT` | No (default `8001`) | Puerto del servidor |
 | `PUBMED_API_KEY` | No | API key de NCBI — aumenta el rate limit de 3 a 10 req/s. Gratis en [ncbi.nlm.nih.gov/account](https://www.ncbi.nlm.nih.gov/account/) |
 | `ENVIRONMENT` | No (default `production`) | `production` o `development` |
+| `GMAIL_USER` / `GMAIL_APP_PASSWORD` | Para los formularios | Cuenta de Gmail que envía y su contraseña de aplicación |
+| `CONTACT_EMAIL_TO` | Para el contacto | Dirección que recibe las consultas |
+| `GOOGLE_FILENAME` / `GOOGLE_CONTENT` | No | Verificación de Google Search Console |
+| `ENABLE_API_DOCS` | No | `1` muestra `/docs` (solo en local) |
 | `RAILWAY_URL` | Solo en producción | URL pública para el health check automático (secret en GitHub Actions) |
 
 ---
@@ -257,11 +255,12 @@ pytest tests/ -v
 
 | Workflow | Archivo | Frecuencia | Qué hace |
 |---|---|---|---|
-| **CI** | `ci.yml` | Cada push a `main` | Instala dependencias, corre pytest, verifica imports críticos |
-| **ETL Estadístico** | `etl_estadistico.yml` | Lunes 06:00 UTC | Descarga datos ANDIS + Georef, genera CSVs, hace commit automático a `data/` |
+| **CI** | `ci.yml` | Cada push y PR a `main` | Instala dependencias, corre pytest, verifica imports críticos |
+| **ETL Estadístico** | `etl_estadistico.yml` | Lunes 06:00 UTC | Lee ANDIS, juntas y presupuesto, genera los CSV y hace commit automático a `data/` |
 | **ETL Médico** | `etl_medico.yml` | Miércoles 06:00 UTC | Descarga artículos PubMed y ensayos ClinicalTrials, hace commit automático |
 | **Boletín Oficial** | `boletin_diario.yml` | Días hábiles 11:30 UTC | Lee el PDF oficial de la sección primera y guarda las normas sobre discapacidad |
 | **Frescura de datos** | `frescura_datos.yml` | Día 1 de cada mes | Compara el informe de ANDIS y producción con el repositorio; abre un issue si no coinciden |
+| **Traducciones** | `control_traducciones.yml` | Miércoles 13:00 UTC | Recorre el sitio en EN y FR y abre un issue si queda texto sin traducir |
 | **Health Check** | `health_check.yml` | Diario 10:00 UTC | Verifica `/health`, el commit desplegado y 5 endpoints críticos en producción |
 
 Los workflows de ETL también se pueden disparar manualmente desde la pestaña **Actions** de GitHub (`workflow_dispatch`).
