@@ -1,6 +1,28 @@
 {
  "normas": [
   {
+   "id": "20261216-RESOL-2026-480-APN-MCH",
+   "organismo": "MINISTERIO DE CAPITAL HUMANO",
+   "norma": "Resolución 480/2026",
+   "codigo": "RESOL-2026-480-APN-MCH",
+   "fecha": "2026-12-16",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261216",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/4ade64bbf5d3ce69b9b6d03414e65defdffda0abc978052ef07e664509e53777/0/",
+   "resumen": "Sustitúyese el artículo 1º de la Resolución Nº 1105/25 (RESOL-2025-1105-APN-MCH) del MINISTERIO DE CAPITAL HUMANO y su modificatoria, por el siguiente: “ARTÍCULO 1º.- Créase el Programa “CENTRO DE FORMACIÓN CAPITAL HUMANO”, cuyo funcionamiento se regirá por los lineamientos aprobados como ANEXO I (IF-2026-120380953-APN-UGA#MCH), que forma parte integrante de la presente medida.”",
+   "categoria": "otras"
+  },
+  {
+   "id": "20261216-Disposición_11/2026",
+   "organismo": "AGENCIA NACIONAL DE PUERTOS Y NAVEGACIÓN.",
+   "norma": "Disposición 11/2026",
+   "codigo": "",
+   "fecha": "2026-12-16",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261216",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/4ade64bbf5d3ce69b9b6d03414e65defdffda0abc978052ef07e664509e53777/0/",
+   "resumen": ". DI-2026-11-APN-GCT#ANPYN. ............................................................... 36 Avisos Oficiales ..................................................................................................................................................................................................................................... 41 Convenciones Colectivas de Trabajo…",
+   "categoria": "aranceles"
+  },
+  {
    "id": "20261214-DI-2026-1406-APN-PSA#MSG",
    "organismo": "POLICÍA DE SEGURIDAD AEROPORTUARIA",
    "norma": "Disposición 1406/2026",
@@ -1245,6 +1267,7 @@
   }
  ],
  "dias_revisados": [
+  "2026-12-16",
   "2026-12-15",
   "2026-12-14",
   "2026-12-11",
@@ -1478,5 +1501,5 @@
  ],
  "fuente": "Boletín Oficial de la República Argentina — sección primera (PDF oficial)",
  "fuente_url": "https://otslist.boletinoficial.gob.ar/ots/",
- "actualizado": "2026-12-15"
+ "actualizado": "2026-12-16"
 }
