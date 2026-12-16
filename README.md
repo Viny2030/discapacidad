@@ -2,7 +2,7 @@
 
 **Versión 1.0 · 2026**
 
-API integral sobre discapacidad en Argentina: trámite del CUD (incluida la vinculación obligatoria con la tarjeta SUBE para transporte gratuito), evidencia médica actualizada desde PubMed y ClinicalTrials, estadísticas oficiales de la Secretaría Nacional de Discapacidad/INDEC, la Pensión No Contributiva por Discapacidad para Protección Social (Ley 27.793 / Decreto 84/2026), el Plan Nacional del Trastorno del Espectro Autista — TEA (Resolución 1115/2026) y tratamientos de vanguardia con disclaimers clínicos.
+API integral sobre discapacidad en Argentina: trámite del CUD (incluida la vinculación optativa con la tarjeta SUBE para transporte gratuito), evidencia médica actualizada desde PubMed y ClinicalTrials, estadísticas oficiales de la Secretaría Nacional de Discapacidad/INDEC, la Pensión No Contributiva por Discapacidad para Protección Social (Ley 27.793 / Decreto 84/2026), el Plan Nacional del Trastorno del Espectro Autista — TEA (Resolución 1115/2026) y tratamientos de vanguardia con disclaimers clínicos.
 
 Deployado en [Railway](https://railway.app). Frontend incluido como Single Page Application en `templates/index.html`.
 
@@ -93,28 +93,17 @@ Fuente estática curada desde ANDIS, Ley 22.431, Ley 24.901 y Resolución ANDIS 
 
 ---
 
-### 🚌 CUD → SUBE: trámite obligatorio de transporte
+### 🚌 CUD → SUBE: transporte gratuito
 
-> El registro del CUD en la tarjeta SUBE es **obligatorio e independiente** del CUD. Sin este paso el descuento del 100% en transporte público **no se activa** aunque ya tengas el CUD.
+> Vincular el CUD a la SUBE es **optativo**: se puede seguir viajando sin costo mostrando el CUD.
 
-**Normativa:** Ley 22.431 art. 22 / Resolución CNRT 1018/2018
+Con la SUBE vinculada hay 100% de descuento en trenes y colectivos de **jurisdicción nacional**, sin mostrar el certificado. Si el CUD incluye acompañante, su pasaje va en la misma tarjeta.
 
-**Beneficio:** 100% de descuento en colectivos, trenes y subte de todo el país. El acompañante también viaja sin cargo cuando la discapacidad lo requiere.
+Pasos: registrar la tarjeta a nombre del titular, cargar los 10 dígitos del CUD en «Beneficios» de la cuenta SUBE y activarlo en una terminal automática, la app SUBE o la validadora del colectivo.
 
-**4 canales de registro:**
+Fuente: [Beneficio para personas con CUD](https://www.argentina.gob.ar/sube/terminos-y-condiciones-sitio-oficial-sube/beneficio-para-personas-con-cud). Línea SUBE: 0800-777-7823.
 
-| Canal | Cómo | Activación |
-|---|---|---|
-| Online | [sube.gob.ar](https://www.sube.gob.ar) | 24-48 hs |
-| Trámite oficial | [argentina.gob.ar/salud/senadis/asociar-el-certificado-unico-de-discapacidad-cud-la-tarjeta-sube](https://www.argentina.gob.ar/salud/senadis/asociar-el-certificado-unico-de-discapacidad-cud-la-tarjeta-sube) | 24-48 hs |
-| Terminal SUBE | Kioscos, supermercados, Correo Argentino | Inmediata |
-| Centro ANDIS | Con turno previo | Inmediata |
-
-**Requisito previo:** la SUBE debe estar registrada a nombre del titular (una SUBE anónima no puede recibir el beneficio).
-
-**Consultas:** 0800-777-7823 (gratuito, lun-vie 8-20 hs)
-
-El endpoint `GET /api/cud/sube` devuelve la guía completa con pasos por canal, requisitos, tiempos de activación, qué hacer ante pérdida/robo de la SUBE y FAQ específica.
+El endpoint `GET /api/cud/sube` devuelve la guía completa.
 
 ---
 

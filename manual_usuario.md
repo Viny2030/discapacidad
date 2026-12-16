@@ -93,20 +93,18 @@ Dos bloques: legislación (Ley 22.431, Ley 24.901, CUD y Mi Argentina, Nomenclad
 
 ## CUD y SUBE: transporte gratuito
 
-> Tener el CUD **no activa solo** el descuento: hay que registrarlo en la tarjeta SUBE.
+> Vincular el CUD con la SUBE es **optativo**. Podés seguir viajando sin costo mostrando el CUD (físico o digital).
 
-Descuento del 100% en colectivo, tren, subte y premetro de la red SUBE (Ley 22.431 art. 22 / Resolución CNRT 1018/2018). Un acompañante viaja con el mismo descuento cuando la persona lo necesita. La tarjeta tiene que estar registrada a tu nombre.
+Con la SUBE vinculada tenés 100% de descuento en trenes y colectivos de jurisdicción nacional, sin mostrar el certificado. En los demás servicios, mostrá el CUD.
 
-| Vía | Pasos | Activación |
-|---|---|---|
-| [sube.gob.ar](https://www.sube.gob.ar) | Iniciá sesión, elegí «Registrar beneficio por discapacidad» e ingresá el número de CUD y los 16 dígitos de la SUBE | 24 a 48 horas |
-| [Trámite en argentina.gob.ar](https://www.argentina.gob.ar/salud/senadis/asociar-el-certificado-unico-de-discapacidad-cud-la-tarjeta-sube) | Completá el formulario con los datos del CUD y la SUBE | 24 a 48 horas |
-| Terminal SUBE | Apoyá la tarjeta, elegí «Beneficios por discapacidad» e ingresá el número de CUD | Inmediata |
-| Centro de atención de la Secretaría Nacional de Discapacidad | Pedí turno en [argentina.gob.ar/turnos](https://www.argentina.gob.ar/turnos) y andá con DNI y SUBE | Inmediata |
+1. Registrá la tarjeta SUBE a tu nombre en [sube.gob.ar](https://www.sube.gob.ar).
+2. En tu cuenta SUBE, cargá los 10 dígitos del CUD en la sección «Beneficios».
+3. Activalo en una terminal automática SUBE, en la app SUBE (celular con NFC) o en la validadora del colectivo.
 
-- **Si no se activa** después de 72 horas: línea SUBE 0800-777-7823 (lunes a viernes de 8 a 20).
-- **Si perdés la tarjeta:** bloqueala, registrá una nueva a tu nombre y repetí el registro del beneficio.
+- **Acompañante:** si tu CUD lo incluye, su pasaje va en la misma tarjeta; apoyala una segunda vez.
+- **Si perdés la tarjeta:** dala de baja, registrá una nueva y volvé a vincular el CUD.
 - **Vigencia:** el beneficio depende de la vigencia del CUD. No se puede usar la tarjeta de otra persona.
+- **Fuente:** [Beneficio para personas con CUD](https://www.argentina.gob.ar/sube/terminos-y-condiciones-sitio-oficial-sube/beneficio-para-personas-con-cud). Línea SUBE: 0800-777-7823.
 
 ## Preguntas frecuentes
 

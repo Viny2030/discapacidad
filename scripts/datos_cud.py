@@ -284,8 +284,7 @@ BENEFICIOS = [{'categoria': 'Salud',
  {'categoria': 'Transporte',
   'icono': '🚌',
   'beneficios': [{'nombre': 'Transporte público gratuito',
-                  'detalle': '100% de descuento en colectivos, trenes y subtes de todo el país. '
-                             'Registrar CUD en SUBE.',
+                  'detalle': 'Viajás gratis mostrando el CUD. Vincularlo a la SUBE es optativo: da el 100% de descuento sin mostrarlo en trenes y colectivos de jurisdicción nacional.',
                   'normativa': 'Ley 22.431 / CNRT',
                   'url': 'https://www.argentina.gob.ar/salud/senadis/asociar-el-certificado-unico-de-discapacidad-cud-la-tarjeta-sube'}]},
  {'categoria': 'Educación',
@@ -777,8 +776,7 @@ FAQ = [{'pregunta': '¿El trámite del CUD es gratuito?',
                'prestaciones de rehabilitación. Si se niegan, denunciá ante la Superintendencia de '
                'Salud: 0800-222-72583.'},
  {'pregunta': '¿Cómo registro el CUD en la SUBE?',
-  'respuesta': 'Online en sube.gob.ar o en una terminal SUBE. Necesitás el número de CUD y el '
-               'número de tarjeta SUBE. El descuento del 100% se activa automáticamente.'},
+  'respuesta': 'Es optativo: podés seguir viajando mostrando el CUD. Para vincularlo, registrá tu SUBE a tu nombre, cargá los 10 dígitos del CUD en «Beneficios» de tu cuenta SUBE y activalo en una terminal o en la app.'},
  {'pregunta': '¿El CUD digital tiene la misma validez que el físico?',
   'respuesta': 'Sí. El CUD digital en la app Mi Argentina tiene exactamente la misma validez legal '
                'e incluye código QR para verificación.'},
@@ -791,129 +789,88 @@ FAQ = [{'pregunta': '¿El trámite del CUD es gratuito?',
 # Fuente: Ministerio de Transporte / SUBE — sube.gob.ar
 # Normativa: Ley 22.431 art. 22 / Resolución CNRT 1018/2018
 SUBE_INFO = {
-    'titulo': 'Registro del CUD en la tarjeta SUBE',
+    'titulo': 'CUD vinculado a la tarjeta SUBE',
     'descripcion': (
-        'El registro del CUD en la tarjeta SUBE es un trámite OBLIGATORIO e independiente '
-        'del CUD. Sin este paso el descuento en transporte público NO se activa aunque '
-        'ya tengas el CUD en mano.'
+        'Vincular el CUD a la SUBE es OPTATIVO. Podés seguir viajando sin costo mostrando el CUD '
+        '(físico o digital). La SUBE vinculada permite viajar sin mostrar el certificado.'
     ),
     'beneficio': {
         'descuento': '100%',
-        'medios': ['colectivo', 'tren', 'subte', 'premetro'],
-        'alcance': 'Todo el país (red SUBE nacional)',
+        'medios': ['colectivo de jurisdicción nacional', 'tren'],
+        'alcance': 'Trenes y colectivos de jurisdicción nacional. En el resto, mostrá el CUD.',
         'acompanante': (
-            'El titular puede viajar con un acompañante con el mismo descuento '
-            'cuando lo necesite por razón de su discapacidad (acreditar con CUD).'
+            'Si el CUD incluye acompañante, los dos pasajes van en la misma tarjeta: '
+            'hay que apoyarla una segunda vez.'
         ),
-        'normativa': 'Ley 22.431 art. 22 / Resolución CNRT 1018/2018',
+        'normativa': 'Ley 22.431 art. 22',
+        'fuente': 'https://www.argentina.gob.ar/sube/terminos-y-condiciones-sitio-oficial-sube/beneficio-para-personas-con-cud',
     },
     'requisitos': [
-        'Tener el CUD otorgado (número de CUD o DNI vinculado)',
-        'Tarjeta SUBE registrada a nombre del titular (no puede ser una SUBE anónima)',
-        'Número de tarjeta SUBE (impreso en el reverso, 16 dígitos)',
-        'Cuenta en argentina.gob.ar para el trámite online (opcional — también se puede hacer presencialmente)',
+        'Tarjeta SUBE registrada a tu nombre (la de un menor, a nombre del menor)',
+        'Número del CUD (10 dígitos)',
+        'La tarjeta admite hasta 2 beneficios asociados',
     ],
     'canales': [
         {
             'canal': 'Online — sube.gob.ar',
             'url': 'https://www.sube.gob.ar',
             'pasos': [
-                'Ingresá a sube.gob.ar',
-                'Iniciá sesión con tu cuenta de argentina.gob.ar (podés crearla gratis)',
-                'Seleccioná "Registrar beneficio por discapacidad"',
-                'Ingresá el número de CUD y el número de SUBE (16 dígitos del reverso)',
-                'Confirmá los datos y enviá el formulario',
-                'El descuento se activa en la próxima carga o uso de la tarjeta (24-48 hs)',
-            ],
-        },
-        {
-            'canal': 'Trámite oficial Argentina.gob.ar',
-            'url': 'https://www.argentina.gob.ar/salud/senadis/asociar-el-certificado-unico-de-discapacidad-cud-la-tarjeta-sube',
-            'pasos': [
-                'Ingresá al trámite oficial en argentina.gob.ar',
-                'Completá el formulario con datos del CUD y la SUBE',
-                'El sistema vincula el beneficio automáticamente',
+                'Registrá la tarjeta SUBE a tu nombre',
+                'En tu cuenta SUBE, cargá los 10 dígitos del CUD en «Beneficios»',
+                'Activá el beneficio en una terminal automática, la app SUBE o el colectivo',
             ],
         },
         {
             'canal': 'Terminal SUBE (presencial)',
             'url': None,
-            'pasos': [
-                'Acercate a cualquier terminal SUBE habilitada (kioscos, supermercados, Correo Argentino)',
-                'Apoyá la tarjeta SUBE en el lector',
-                'Seleccioná la opción "Beneficios por discapacidad"',
-                'Seguí las instrucciones en pantalla ingresando tu número de CUD',
-                'El descuento queda registrado en la tarjeta al instante',
-            ],
+            'pasos': ['Después de vincular el CUD, apoyá la tarjeta en una terminal automática SUBE'],
         },
         {
-            'canal': 'Centro de atención ANDIS',
-            'url': 'https://www.argentina.gob.ar/turnos',
-            'pasos': [
-                'Sacá turno en ANDIS',
-                'Presentá DNI y tarjeta SUBE',
-                'El agente realiza el registro durante la atención',
-            ],
+            'canal': 'App SUBE',
+            'url': None,
+            'pasos': ['Con un celular con NFC, elegí «Acreditá o consultá saldo» y apoyá la tarjeta'],
+        },
+        {
+            'canal': 'Validadora del colectivo',
+            'url': None,
+            'pasos': ['Pedile al conductor activar el beneficio en la validadora'],
         },
     ],
     'activacion': {
-        'online': '24 a 48 horas después del registro',
-        'terminal': 'Inmediata',
-        'centro_andis': 'Inmediata durante la atención',
-        'nota': (
-            'Si el descuento no se activa luego de 72 hs del registro online, '
-            'llamar a la línea SUBE: 0800-777-7823 (gratuito, lun-vie 8-20 hs).'
-        ),
+        'nota': 'Vinculado el CUD, el descuento se activa con uno de los canales. No hay plazo para hacerlo.',
     },
-    'renovacion': (
-        'El beneficio SUBE está atado a la vigencia del CUD: cuando renovás el CUD '
-        '(salvo las excepciones sin vencimiento), verificá que el beneficio siga activo. '
-        'También deberás actualizarlo si cambiás de tarjeta SUBE.'
-    ),
+    'renovacion': 'El beneficio depende de la vigencia del CUD.',
     'sube_perdida_o_robo': {
         'pasos': [
-            'Bloqueá la SUBE en sube.gob.ar o llamando al 0800-777-7823',
-            'Solicitá una nueva tarjeta SUBE registrada',
-            'Repetí el registro del beneficio por discapacidad con la nueva tarjeta',
+            'Dala de baja en sube.gob.ar o llamando al 0800-777-7823',
+            'Registrá una tarjeta nueva a tu nombre y volvé a vincular el CUD',
         ],
-        'nota': 'El saldo y el beneficio de discapacidad se transfieren a la nueva tarjeta.',
+        'nota': 'Mientras tanto podés viajar mostrando el CUD.',
     },
     'contacto': {
         'telefono': '0800-777-7823',
-        'horario': 'Lunes a viernes de 8 a 20 hs',
         'gratuito': True,
         'web': 'https://www.sube.gob.ar',
     },
     'preguntas_frecuentes': [
         {
-            'pregunta': '¿Puedo usar la SUBE de otra persona para el descuento?',
+            'pregunta': '¿Es obligatorio vincular el CUD a la SUBE?',
+            'respuesta': 'No. Podés seguir viajando mostrando el CUD.',
+        },
+        {
+            'pregunta': '¿El descuento con SUBE aplica a cualquier colectivo del país?',
             'respuesta': (
-                'No. El beneficio se vincula a UNA tarjeta SUBE registrada a nombre del titular. '
-                'El uso de la tarjeta de otra persona implica la pérdida del beneficio.'
+                'No. Hoy funciona en trenes y colectivos de jurisdicción nacional. '
+                'En los demás servicios, mostrá el CUD.'
             ),
         },
         {
-            'pregunta': '¿El descuento aplica a cualquier colectivo del país?',
-            'respuesta': (
-                'Sí, en todos los servicios de transporte público que operen con SUBE: '
-                'colectivos urbanos e interurbanos, trenes del AMBA y subte de CABA. '
-                'Para servicios de larga distancia consultá con la empresa de transporte.'
-            ),
+            'pregunta': '¿Puedo usar la SUBE de otra persona?',
+            'respuesta': 'No. El CUD se vincula a una tarjeta registrada a nombre del titular.',
         },
         {
-            'pregunta': '¿Qué pasa si ya tengo SUBE pero no está registrada?',
-            'respuesta': (
-                'Primero tenés que registrar la tarjeta a tu nombre en sube.gob.ar. '
-                'Una SUBE anónima no puede recibir el beneficio de discapacidad.'
-            ),
-        },
-        {
-            'pregunta': '¿El acompañante también viaja gratis?',
-            'respuesta': (
-                'Sí, cuando la persona con discapacidad necesita asistencia para viajar, '
-                'un acompañante también viaja sin cargo. El titular debe presentar el CUD '
-                'al chofer o guarda si se lo solicitan.'
-            ),
+            'pregunta': '¿El acompañante también viaja sin cargo?',
+            'respuesta': 'Sí, si el CUD lo incluye. Apoyá la misma tarjeta una segunda vez para su pasaje.',
         },
     ],
 }

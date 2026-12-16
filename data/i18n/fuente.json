@@ -2251,13 +2251,6 @@
   "lang": "en",
   "zonas": []
  },
- "1fc1e7a84879": {
-  "texto": "Online en sube.gob.ar o en una terminal SUBE. Necesitás el número de CUD y el número de tarjeta SUBE. El descuento del {0}% se activa automáticamente.",
-  "lang": "es",
-  "zonas": [
-   "cud"
-  ]
- },
  "1fed96d6ec6f": {
   "texto": "Misiones",
   "lang": "es",
@@ -2654,13 +2647,6 @@
   "zonas": [
    "calculadora",
    "comuna_07"
-  ]
- },
- "2600bc9d330e": {
-  "texto": "<0>Transporte público gratuito</0><1/><2>{0}% de descuento en colectivos, trenes y subtes de todo el país. Registrar CUD en SUBE.</2>",
-  "lang": "es",
-  "zonas": [
-   "calculadora"
   ]
  },
  "260130e929e5": {
@@ -3525,6 +3511,13 @@
    "mayores"
   ]
  },
+ "328e57d88ff6": {
+  "texto": "Es optativo: podés seguir viajando mostrando el CUD. Para vincularlo, registrá tu SUBE a tu nombre, cargá los {0} dígitos del CUD en «Beneficios» de tu cuenta SUBE y activalo en una terminal o en la app.",
+  "lang": "es",
+  "zonas": [
+   "cud"
+  ]
+ },
  "3295d19c283d": {
   "texto": "Reemplaza la válvula aórtica estrecha a través de un catéter, sin abrir el tórax. Es una opción para personas mayores con estenosis aórtica severa y alto riesgo quirúrgico.",
   "lang": "es",
@@ -3840,13 +3833,6 @@
   "lang": "es",
   "zonas": [
    "mayores"
-  ]
- },
- "37c317ff8210": {
-  "texto": "<0>Transporte público gratuito</0><1/><2>{0}% de descuento en colectivos, trenes y subtes de todo el país. Registrar CUD en SUBE.</2> <3>Ley {1} / CNRT ↗</3>",
-  "lang": "es",
-  "zonas": [
-   "cud"
   ]
  },
  "37ca94574a65": {
@@ -9875,6 +9861,13 @@
   "lang": "es",
   "zonas": []
  },
+ "8dfc07819c5c": {
+  "texto": "<0>Transporte público gratuito</0><1/><2>Viajás gratis mostrando el CUD. Vincularlo a la SUBE es optativo: da el {0}% de descuento sin mostrarlo en trenes y colectivos de jurisdicción nacional.</2>",
+  "lang": "es",
+  "zonas": [
+   "calculadora"
+  ]
+ },
  "8e27ddff6ea9": {
   "texto": "Pedí turno en la junta evaluadora de San Juan (organismo provincial o municipal de discapacidad).",
   "lang": "es",
@@ -11714,6 +11707,13 @@
   "lang": "es",
   "zonas": [
    "vanguardia"
+  ]
+ },
+ "a7e215744bde": {
+  "texto": "<0>Transporte público gratuito</0><1/><2>Viajás gratis mostrando el CUD. Vincularlo a la SUBE es optativo: da el {0}% de descuento sin mostrarlo en trenes y colectivos de jurisdicción nacional.</2> <3>Ley {1} / CNRT ↗</3>",
+  "lang": "es",
+  "zonas": [
+   "cud"
   ]
  },
  "a7f50afe7c09": {

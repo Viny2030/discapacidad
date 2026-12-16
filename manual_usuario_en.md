@@ -93,20 +93,18 @@ Two blocks: legislation (Law 22.431, Law 24.901, CUD and Mi Argentina, the fee s
 
 ## CUD and SUBE: free public transport
 
-> Having the CUD does **not** switch on the discount by itself: you must register it on your SUBE transit card.
+> Linking the CUD to SUBE is **optional**. You can keep travelling free of charge by showing your CUD (paper or digital).
 
-100% discount on buses, trains, underground and premetro in the SUBE network (Law 22.431 art. 22 / CNRT Resolution 1018/2018). A companion travels with the same discount when the person needs it. The card must be registered in your name.
+With a linked SUBE card you get a 100% discount on trains and national-jurisdiction buses without showing the certificate. On other services, show your CUD.
 
-| Channel | Steps | Activation |
-|---|---|---|
-| [sube.gob.ar](https://www.sube.gob.ar) | Log in, choose «Registrar beneficio por discapacidad» and enter the CUD number and the 16 digits of the SUBE card | 24 to 48 hours |
-| [Procedure on argentina.gob.ar](https://www.argentina.gob.ar/salud/senadis/asociar-el-certificado-unico-de-discapacidad-cud-la-tarjeta-sube) | Fill in the form with the CUD and SUBE details | 24 to 48 hours |
-| SUBE terminal | Tap the card, choose «Beneficios por discapacidad» and enter the CUD number | Immediate |
-| Service centre of the National Disability Secretariat | Book at [argentina.gob.ar/turnos](https://www.argentina.gob.ar/turnos) and take your ID and SUBE card | Immediate |
+1. Register the SUBE card in your name at [sube.gob.ar](https://www.sube.gob.ar).
+2. In your SUBE account, enter the 10 digits of the CUD under «Beneficios».
+3. Activate it at a SUBE self-service terminal, in the SUBE app (phone with NFC) or on the bus card reader.
 
-- **If it is not activated** after 72 hours: SUBE line 0800-777-7823 (Monday to Friday, 8 am to 8 pm).
-- **If you lose the card:** block it, register a new one in your name and repeat the benefit registration.
-- **Validity:** the benefit depends on the validity of the CUD. You cannot use someone else's card.
+- **Companion:** if your CUD includes one, their fare goes on the same card; tap it a second time.
+- **If you lose the card:** cancel it, register a new one and link the CUD again.
+- **Validity:** the benefit depends on the CUD being valid. You cannot use another person's card.
+- **Source:** [SUBE benefit for CUD holders](https://www.argentina.gob.ar/sube/terminos-y-condiciones-sitio-oficial-sube/beneficio-para-personas-con-cud). SUBE line: 0800-777-7823.
 
 ## Frequently asked questions
 
