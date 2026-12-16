@@ -8354,6 +8354,13 @@
   "lang": "es",
   "zonas": []
  },
+ "777792ff6ace": {
+  "texto": "Se alcanzó el límite de envíos. Probá de nuevo más tarde.",
+  "lang": "es",
+  "zonas": [
+   "inicio"
+  ]
+ },
  "779d30e5b1b3": {
   "texto": "Requisitos",
   "lang": "es",

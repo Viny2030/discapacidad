@@ -20,8 +20,10 @@ from email.mime.text import MIMEText
 from email.utils import formataddr
 from typing import Annotated, Dict, Optional
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field, StringConstraints
+
+from scripts.limite_envios import limitar
 
 log = logging.getLogger(__name__)
 
@@ -39,13 +41,15 @@ class RespuestaEncuesta(BaseModel):
 
 
 @router.post("")
-def enviar_encuesta(datos: RespuestaEncuesta):
+def enviar_encuesta(datos: RespuestaEncuesta, request: Request):
     gmail_user = os.getenv("GMAIL_USER")
     gmail_password = os.getenv("GMAIL_APP_PASSWORD")
 
     if not gmail_user or not gmail_password:
         log.error("Faltan variables de entorno GMAIL_USER / GMAIL_APP_PASSWORD")
         raise HTTPException(status_code=500, detail="El servicio de encuestas no esta configurado.")
+
+    limitar(request, "encuesta")
 
     fecha = datetime.now().strftime("%d/%m/%Y %H:%M")
 
