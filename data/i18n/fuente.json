@@ -118,6 +118,11 @@
    "tratamientos"
   ]
  },
+ "01f2b150c70c": {
+  "texto": "La elección, las dosis y los controles los define únicamente el médico tratante.",
+  "lang": "es",
+  "zonas": []
+ },
  "0250ea087652": {
   "texto": "Adquirida",
   "lang": "es",
@@ -494,6 +499,11 @@
   "zonas": [
    "comuna_07"
   ]
+ },
+ "079c0b30c25a": {
+  "texto": "Órtesis para posicionar, sostener o mejorar el apoyo, por ejemplo de tobillo y pie, de mano o de tronco.",
+  "lang": "es",
+  "zonas": []
  },
  "07b076c3e65a": {
   "texto": "Ver tratamientos",
@@ -1410,6 +1420,11 @@
    "tea"
   ]
  },
+ "13b190641603": {
+  "texto": "<0>Atención y asistencia domiciliaria</0> (art. {0} y art. {1}, inciso d): según la evaluación del equipo interdisciplinario.",
+  "lang": "es",
+  "zonas": []
+ },
  "13be98c8a727": {
   "texto": "Canales de reclamo y denuncia",
   "lang": "es",
@@ -1620,6 +1635,11 @@
   "zonas": [
    "estadistico"
   ]
+ },
+ "169e8e93c6d9": {
+  "texto": "Certificado Único de Discapacidad (CUD) y Mi Argentina",
+  "lang": "es",
+  "zonas": []
  },
  "16a2e5364482": {
   "texto": "<0>Impuesto a las Ganancias: NO hay exención por discapacidad</0><1/><2>La Ley {0} (texto actualizado) no establece una exención total ni directa sobre sueldos o jubilaciones por el solo hecho de tener una discapacidad o CUD: si se supera el mínimo no imponible, se paga Ganancias igual que cualquier contribuyente. Hubo varios proyectos en el Congreso para crear esa exención, pero ninguno prosperó.</2>",
@@ -1932,6 +1952,11 @@
   "zonas": [
    "laboral"
   ]
+ },
+ "1a44e30ae11f": {
+  "texto": "La Resolución {0} aprobó el Nomenclador: define módulos, modalidades de atención y aranceles.",
+  "lang": "es",
+  "zonas": []
  },
  "1a7569b4951f": {
   "texto": "Tasa prevalencia",
@@ -2645,6 +2670,11 @@
    "mayores"
   ]
  },
+ "265ece4749d1": {
+  "texto": "Ayudas para moverse: bastones, andadores, bipedestadores y sillas de ruedas.",
+  "lang": "es",
+  "zonas": []
+ },
  "266769962013": {
   "texto": "Objetivo general",
   "lang": "es",
@@ -2717,6 +2747,21 @@
   "zonas": [
    "mayores"
   ]
+ },
+ "276e8987cccc": {
+  "texto": "<0>Rehabilitación motora</0> (art. {0}): incluye el tratamiento rehabilitatorio de afecciones neurológicas y osteoarticulomusculares, entre otras.",
+  "lang": "es",
+  "zonas": []
+ },
+ "277b31444712": {
+  "texto": "<0>Transporte especial</0> (art. {0}): para quien no puede usar el transporte público gratuito para ir a rehabilitación o a la escuela.",
+  "lang": "es",
+  "zonas": []
+ },
+ "277d45f6e49a": {
+  "texto": "{0}. Tratamientos habituales en neuroortopedia",
+  "lang": "es",
+  "zonas": []
  },
  "278db5a018c6": {
   "texto": "Para hijos/as con discapacidad <0>no hay límite de edad</0> ni topes de ingresos.",
@@ -2907,6 +2952,11 @@
    "comuna_07"
   ]
  },
+ "29bfa75352cb": {
+  "texto": "{0}. Legislación y normas argentinas clave",
+  "lang": "es",
+  "zonas": []
+ },
  "29d97286b6e0": {
   "texto": "<0>Cómo funciona:</0> Incorporación de ventana de intérprete en Lengua de Señas Argentina (LSA) y subtitulado descriptivo sincronizado en contenido audiovisual y videollamadas.",
   "lang": "es",
@@ -3069,6 +3119,11 @@
   "zonas": [
    "mayores"
   ]
+ },
+ "2ce864498122": {
+  "texto": "<0>Mi Argentina ↗</0>",
+  "lang": "es",
+  "zonas": []
  },
  "2d34d8d338d7": {
   "texto": "NOA (Salta, Jujuy, Tucumán)",
@@ -3238,6 +3293,11 @@
   "zonas": [
    "dt-reclamos"
   ]
+ },
+ "2fa8578d31df": {
+  "texto": "Según cada caso: fonoaudiología, psicología, hidroterapia y apoyo a la familia.",
+  "lang": "es",
+  "zonas": []
  },
  "2fb0c74243ca": {
   "texto": "Es una ley nacional que invita a las provincias y a la Ciudad de Buenos Aires a <0>adherir</0>: lo que se exige puede variar según el destino.",
@@ -4061,6 +4121,11 @@
   "zonas": [
    "epof-info"
   ]
+ },
+ "3b328b742947": {
+  "texto": "Neuroortopedia en Argentina*",
+  "lang": "es",
+  "zonas": []
  },
  "3b559ceb87f8": {
   "texto": "Enviar mensaje o sugerencia",
@@ -5211,6 +5276,11 @@
    "cud"
   ]
  },
+ "4c0380b19032": {
+  "texto": "Nomenclador de Prestaciones Básicas",
+  "lang": "es",
+  "zonas": []
+ },
  "4c1b79f1e3a7": {
   "texto": "Enfermedades No Tradicionales (EPOF)",
   "lang": "es",
@@ -5368,6 +5438,11 @@
   "zonas": [
    "vanguardia"
   ]
+ },
+ "4f6aa9a4c31c": {
+  "texto": "Ver requisitos y juntas evaluadoras",
+  "lang": "es",
+  "zonas": []
  },
  "4f7d696582e5": {
   "texto": "Enfermedad de Stargardt",
@@ -6343,6 +6418,11 @@
    "mayores"
   ]
  },
+ "5dad12f3ff33": {
+  "texto": "Evaluación y planificación funcional",
+  "lang": "es",
+  "zonas": []
+ },
  "5db2e2a8ff8a": {
   "texto": "📍 Tucumán",
   "lang": "es",
@@ -6693,6 +6773,11 @@
    "mayores"
   ]
  },
+ "62e10ab1583f": {
+  "texto": "<0>Órtesis, prótesis y ayudas técnicas</0> (art. {0}, inciso b): se proveen según las características de cada persona y la prescripción del médico especialista en medicina física y rehabilitación o del equipo tratante.",
+  "lang": "es",
+  "zonas": []
+ },
  "6307e6dab0cb": {
   "texto": "De esos diagnósticos son condiciones adquiridas a lo largo de la vida",
   "lang": "es",
@@ -6768,6 +6853,11 @@
   "zonas": [
    "laboral"
   ]
+ },
+ "64516cbffabf": {
+  "texto": "Historia clínica y objetivos que importan en la vida diaria de la persona y su familia.",
+  "lang": "es",
+  "zonas": []
  },
  "64652bb22ea5": {
   "texto": "Música para manejo del dolor crónico y reducción de estrés",
@@ -7210,6 +7300,11 @@
    "tdl"
   ]
  },
+ "69d85b4a2d30": {
+  "texto": "Crea el Sistema de protección integral de las personas con discapacidad.",
+  "lang": "es",
+  "zonas": []
+ },
  "69e6cb4475b8": {
   "texto": "Educación especial",
   "lang": "es",
@@ -7528,6 +7623,16 @@
    "dinamico"
   ]
  },
+ "6d10ed81018d": {
+  "texto": "Cirugía ortopédica: sobre músculos y tendones, huesos y articulaciones (por ejemplo, cadera, pies y columna).",
+  "lang": "es",
+  "zonas": []
+ },
+ "6d1fb9f58c87": {
+  "texto": "Rehabilitación física y terapias asociadas",
+  "lang": "es",
+  "zonas": []
+ },
  "6d2e99202b2d": {
   "texto": "Podés apelar la resolución dentro de los {0} días hábiles ante la misma Junta o el organismo provincial. Es recomendable presentar documentación adicional.",
   "lang": "es",
@@ -7802,6 +7907,11 @@
    "dt-vehiculo"
   ]
  },
+ "7114f10857ef": {
+  "texto": "Puede incluir medicación por boca, aplicaciones de toxina botulínica en músculos puntuales o baclofeno intratecal.",
+  "lang": "es",
+  "zonas": []
+ },
  "7126779d5f5e": {
   "texto": "En la edición {0} hubo <0>{1} disciplinas adaptadas</0>: atletismo adaptado, básquet {2}x{3} adaptado, boccia, goalball, natación adaptada, tenis de mesa adaptado y vóleibol sentado.",
   "lang": "es",
@@ -7843,6 +7953,11 @@
   "zonas": [
    "global"
   ]
+ },
+ "71b60148aba3": {
+  "texto": "Los valores se actualizan con resoluciones posteriores que se publican en el Boletín Oficial: revisá siempre la última.",
+  "lang": "es",
+  "zonas": []
  },
  "71cc9290bc45": {
   "texto": "Diagnóstico diferencial: vejez vs. discapacidad",
@@ -8175,6 +8290,11 @@
    "tratamientos"
   ]
  },
+ "76bbb7da007f": {
+  "texto": "Kinesiología y fisioterapia: movilidad, fuerza, equilibrio y entrenamiento de la marcha.",
+  "lang": "es",
+  "zonas": []
+ },
  "76ddc5208c7c": {
   "texto": "Matriz ANSES – PAMI: cobertura, ingresos y dependencia",
   "lang": "es",
@@ -8235,6 +8355,11 @@
   "zonas": [
    "comuna_07"
   ]
+ },
+ "776df58874e2": {
+  "texto": "Estudios por imágenes cuando el equipo los indica, por ejemplo para controlar la cadera y la columna.",
+  "lang": "es",
+  "zonas": []
  },
  "779d30e5b1b3": {
   "texto": "Requisitos",
@@ -8431,6 +8556,11 @@
   "zonas": [
    "fq"
   ]
+ },
+ "7a5195835689": {
+  "texto": "Se decide en equipo, con objetivos claros y un plan de rehabilitación antes y después de operar.",
+  "lang": "es",
+  "zonas": []
  },
  "7a53f38abc17": {
   "texto": "{0} juntas evaluadoras oficiales en Misiones",
@@ -8795,6 +8925,11 @@
    "laboral"
   ]
  },
+ "8062324bfc1f": {
+  "texto": "El CUD es el documento que permite pedir estas prestaciones. Se tramita ante una junta evaluadora y, una vez emitido, se puede consultar en formato digital en Mi Argentina.",
+  "lang": "es",
+  "zonas": []
+ },
  "806d94cdebac": {
   "texto": "<0>Historia clínica o informe médico actualizado</0><1/><2>Emitido por médico matriculado. Diagnóstico, evolución y limitaciones funcionales. Antigüedad máxima recomendada: {0} meses.</2>",
   "lang": "es",
@@ -9094,6 +9229,16 @@
   "zonas": [
    "inicio"
   ]
+ },
+ "8487fe09b6e2": {
+  "texto": "Ley {0}: accesibilidad y movilidad reducida",
+  "lang": "es",
+  "zonas": []
+ },
+ "84896ad08ae0": {
+  "texto": "<0>Cómo obtener el CUD ↗</0>",
+  "lang": "es",
+  "zonas": []
  },
  "849b1a8a03d9": {
   "texto": "Single Dockerfile, deployed and publicly reachable today.",
@@ -9467,6 +9612,11 @@
    "tratamientos"
   ]
  },
+ "8a12f7a4d5b9": {
+  "texto": "Ley {0}: prestaciones básicas de habilitación y rehabilitación",
+  "lang": "es",
+  "zonas": []
+ },
  "8a3bc1a44e07": {
   "texto": "<0>Objetivo:</0> Habilitar un canal de percepción alternativo cuando el auditivo o el visual están comprometidos, y regular el procesamiento sensorial en el Trastorno del Espectro Autista (TEA).",
   "lang": "es",
@@ -9767,6 +9917,11 @@
   "zonas": [
    "comuna_07"
   ]
+ },
+ "8ea32e509075": {
+  "texto": "<0>Resolución {0}, texto actualizado ↗</0>",
+  "lang": "es",
+  "zonas": []
  },
  "8ebbb7867392": {
   "texto": "Cálculo propio: CUD vigentes del informe oficial dividido la población estimada {0} (INDEC).",
@@ -10757,6 +10912,11 @@
    "dt-vehiculo"
   ]
  },
+ "9c90e823c6c1": {
+  "texto": "Neurocirugía: entre otras, la rizotomía dorsal selectiva y la colocación de una bomba de baclofeno, en casos seleccionados.",
+  "lang": "es",
+  "zonas": []
+ },
  "9c9d96fadafc": {
   "texto": "No es un atraso de este sitio: revisamos la fuente oficial todas las semanas y la reemplazamos apenas se publique un informe nuevo. Dato más reciente conocido:",
   "lang": "es",
@@ -10798,6 +10958,11 @@
   "zonas": [
    "laboral"
   ]
+ },
+ "9d53ed9f2082": {
+  "texto": "Norma complementaria: el Decreto {0}, que la reglamenta.",
+  "lang": "es",
+  "zonas": []
  },
  "9d62343bfbb2": {
   "texto": "<0>Ver info oficial ↗</0><1>Sacar turno ↗</1>",
@@ -10910,6 +11075,11 @@
   "zonas": [
    "tratamientos"
   ]
+ },
+ "9e9c01b2c432": {
+  "texto": "Las obras sociales tienen a su cargo la cobertura total de las prestaciones básicas que necesiten sus afiliados con discapacidad (art. {0}). Las prepagas quedan alcanzadas por la Ley {1}.",
+  "lang": "es",
+  "zonas": []
  },
  "9ea437fe0b74": {
   "texto": "Tema",
@@ -11435,6 +11605,11 @@
    "dea"
   ]
  },
+ "a65d1aca5db5": {
+  "texto": "<0>* Contenido pendiente de revisión profesional.</0> El contenido es orientativo: no reemplaza la indicación médica ni el asesoramiento legal ni previsional. <1/><2>Consultá siempre con tu médico/a personal.</2> Esta información es solo de servicio y orientación: cualquier decisión sobre diagnóstico o tratamiento tiene que supervisarla tu médico/a o el equipo que te atiende.",
+  "lang": "es",
+  "zonas": []
+ },
  "a675ecf3e4de": {
   "texto": "Esquema: del universo {0}+, alrededor del {1}% tiene cobertura previsional ({2}% jubilación, {3}% pensiones) y {4}% no tiene cobertura previsional directa.",
   "lang": "es",
@@ -11604,6 +11779,11 @@
    "tratamientos"
   ]
  },
+ "a8b20607d265": {
+  "texto": "Órtesis y ayudas técnicas",
+  "lang": "es",
+  "zonas": []
+ },
  "a8c6963c7edf": {
   "texto": "<0>Prestaciones de apoyo</0><1/><2>Asistente personal, acompañante terapéutico, transporte sanitario.</2>",
   "lang": "es",
@@ -11638,6 +11818,11 @@
   "zonas": [
    "calculadora"
   ]
+ },
+ "a971a86a6aa5": {
+  "texto": "Es la base de la certificación de la discapacidad, que hoy se acredita con el CUD.",
+  "lang": "es",
+  "zonas": []
  },
  "a9ad7e1616eb": {
   "texto": "<0>CUD:</0> la discapacidad auditiva es uno de los tipos que evalúan las juntas.",
@@ -11819,6 +12004,11 @@
    "comuna_07"
   ]
  },
+ "aca4a883f315": {
+  "texto": "Examen del tono muscular, la fuerza, el rango de movimiento, las deformidades y el dolor.",
+  "lang": "es",
+  "zonas": []
+ },
  "aca9851b6517": {
   "texto": "Pedí turno en la junta evaluadora de Chaco (organismo provincial o municipal de discapacidad).",
   "lang": "es",
@@ -11833,6 +12023,11 @@
    "comparador",
    "cud"
   ]
+ },
+ "ace2eb76865a": {
+  "texto": "<0>Traslados:</0> el módulo de transporte cubre el viaje entre el domicilio y el lugar de atención cuando la persona no puede usar el transporte público.",
+  "lang": "es",
+  "zonas": []
  },
  "aceb8a5bc35a": {
   "texto": "Además del CUD nacional, algunos municipios y provincias emiten sus propias credenciales o carnets para personas con TEA, orientados a garantizar atención prioritaria en dependencias locales. Es un listado curado y no exhaustivo, con fuente oficial en cada caso.",
@@ -12047,6 +12242,11 @@
    "mayores"
   ]
  },
+ "af0657d10114": {
+  "texto": "<0>Ley {0}, texto actualizado ↗</0>",
+  "lang": "es",
+  "zonas": []
+ },
  "af1ba0cacdec": {
   "texto": "Ver más",
   "lang": "es",
@@ -12111,6 +12311,11 @@
    "comparador",
    "cud"
   ]
+ },
+ "afb47f7275db": {
+  "texto": "Ley {0}: protección integral",
+  "lang": "es",
+  "zonas": []
  },
  "afe841653ec2": {
   "texto": "{0}. Nivel nacional — sector privado (estímulos)",
@@ -12184,6 +12389,11 @@
    "dea"
   ]
  },
+ "b08efb40481f": {
+  "texto": "Observación de la marcha, la postura y las transferencias; si está disponible, análisis instrumentado de la marcha.",
+  "lang": "es",
+  "zonas": []
+ },
  "b096f5ccb796": {
   "texto": "Tabla por región / jurisdicción",
   "lang": "es",
@@ -12232,6 +12442,11 @@
   "zonas": [
    "celiaquia"
   ]
+ },
+ "b1736ee7bda9": {
+  "texto": "Ver normas del Boletín Oficial",
+  "lang": "es",
+  "zonas": []
  },
  "b179c2252fff": {
   "texto": "Derechos, trámites y datos sobre discapacidad, en un solo lugar",
@@ -12302,6 +12517,11 @@
   "zonas": [
    "tratamientos"
   ]
+ },
+ "b20ead891a7b": {
+  "texto": "El plan se arma en equipo y depende del diagnóstico neurológico de base, de la edad y del compromiso musculoesquelético y de la marcha. Por lo general se empieza por las medidas menos invasivas y se revisa el plan a medida que la persona crece o cambia su situación.",
+  "lang": "es",
+  "zonas": []
  },
  "b2174ce7e233": {
   "texto": "<0>Anticoncepción quirúrgica</0> (ligadura o vasectomía, Ley {0}): toda persona con discapacidad da su <1>propio consentimiento</1>. <2>Nunca hace falta autorización judicial</2>, y nadie puede decidir por vos.",
@@ -13299,6 +13519,11 @@
    "estadistico"
   ]
  },
+ "c080948ff74f": {
+  "texto": "Neuroortopedia",
+  "lang": "es",
+  "zonas": []
+ },
  "c0918dcf2bac": {
   "texto": "ANDIS — Registro Nacional de Personas con Discapacidad",
   "lang": "es",
@@ -13405,6 +13630,11 @@
    "vanguardia"
   ]
  },
+ "c27e9c823c64": {
+  "texto": "<0>Sesiones:</0> las prestaciones por sesión no pueden superar las {0} semanales, sumadas todas las especialidades; por encima de ese límite corresponde un módulo.",
+  "lang": "es",
+  "zonas": []
+ },
  "c2828937e5ca": {
   "texto": "Ejercicios de tocar tambor/percusión guiados por video, usados en rehabilitación de manos, brazos y motricidad fina.",
   "lang": "es",
@@ -13502,6 +13732,11 @@
   "zonas": [
    "gcba"
   ]
+ },
+ "c34e0653aed2": {
+  "texto": "Modifica la Ley {0} y fija la prioridad de suprimir las barreras físicas en los ámbitos urbanos, en los edificios y en el transporte.",
+  "lang": "es",
+  "zonas": []
  },
  "c3756d41596b": {
   "texto": "Sostiene su vida social y comunitaria.",
@@ -14014,6 +14249,11 @@
   "zonas": [
    "comuna_07"
   ]
+ },
+ "caf1c9b3a066": {
+  "texto": "Cirugía neuroortopédica y neuroquirúrgica",
+  "lang": "es",
+  "zonas": []
  },
  "caf75473d710": {
   "texto": "<0>INSTITUTO EDUCATIVO CREAR</0><1/><2>Privada · Juramento {0}, Villa Urquiza (Comuna {1})</2>",
@@ -14680,6 +14920,11 @@
    "epof-info"
   ]
  },
+ "d566e9adbf91": {
+  "texto": "<0>Ley {0}, texto ↗</0>",
+  "lang": "es",
+  "zonas": []
+ },
  "d57d308d963e": {
   "texto": "Explorar",
   "lang": "es",
@@ -14990,6 +15235,11 @@
   "zonas": [
    "laboral"
   ]
+ },
+ "d9f8f9944bd2": {
+  "texto": "Terapia ocupacional: autonomía en las actividades diarias y adaptación del entorno.",
+  "lang": "es",
+  "zonas": []
  },
  "da0221144d90": {
   "texto": "<0>✉ vhmonte@retina.ar</0> <1>✉ viny{0}@gmail.com</1>",
@@ -15389,6 +15639,11 @@
   "zonas": [
    "comparador"
   ]
+ },
+ "e120bdf8d153": {
+  "texto": "La neuroortopedia se ocupa de los problemas de músculos, huesos, articulaciones y marcha que aparecen a partir de una condición neurológica, como la parálisis cerebral, las lesiones de la médula espinal, la espina bífida, las secuelas de un accidente cerebrovascular o las enfermedades neuromusculares.",
+  "lang": "es",
+  "zonas": []
  },
  "e140b586a41a": {
   "texto": "<0>Revisar</0><1/>{0} meses",
@@ -16179,6 +16434,11 @@
    "tdl"
   ]
  },
+ "ece3001dc312": {
+  "texto": "Abordaje farmacológico",
+  "lang": "es",
+  "zonas": []
+ },
  "ed1860d20726": {
   "texto": "Requisitos y documentación clínica",
   "lang": "es",
@@ -16212,6 +16472,13 @@
   "texto": "Disability statistics from ANDIS and INDEC are published, but never joined together.",
   "lang": "en",
   "zonas": []
+ },
+ "ed7e20dd24f3": {
+  "texto": "<0>Leyes {0}, {1} y {2} y Resolución {3}</0><1/><2>Revisión manual; el texto clínico espera revisión profesional.</2>",
+  "lang": "es",
+  "zonas": [
+   "inicio"
+  ]
  },
  "ed8cbb375653": {
   "texto": "Dislexia y DEA*",
@@ -16564,6 +16831,11 @@
    "normativa"
   ]
  },
+ "f33ac8acacff": {
+  "texto": "Enfoque interdisciplinario y escalonado",
+  "lang": "es",
+  "zonas": []
+ },
  "f33fa7923d9d": {
   "texto": "⚠️ Los recursos externos (YouTube, bancos de audio libres de derechos) son de terceros y se listan a título orientativo: no reemplazan la indicación de un/a musicoterapeuta matriculado/a. Verificar siempre la vigencia de los enlaces, ya que el contenido de plataformas de terceros puede modificarse o discontinuarse.",
   "lang": "es",
@@ -16832,6 +17104,11 @@
   "zonas": [
    "inicio"
   ]
+ },
+ "f7a6232b8ed1": {
+  "texto": "<0>Órtesis, prótesis y atención domiciliaria:</0> su cobertura surge de la Ley {0}.",
+  "lang": "es",
+  "zonas": []
  },
  "f7cb9cea7e7e": {
   "texto": "Desde",
@@ -17205,6 +17482,11 @@
    "mayores"
   ]
  },
+ "fcbcbe371f9c": {
+  "texto": "Necesitan prueba, ajuste y controles: el crecimiento y el uso cambian cómo calzan.",
+  "lang": "es",
+  "zonas": []
+ },
  "fcfb1e0c548b": {
   "texto": "CORREO",
   "lang": "es",
@@ -17463,6 +17745,11 @@
   "zonas": [
    "mayores"
   ]
+ },
+ "ffe58f02ccbe": {
+  "texto": "Se usa para la espasticidad, la distonía o el dolor cuando interfieren con la función o el cuidado.",
+  "lang": "es",
+  "zonas": []
  },
  "fff452ee1f50": {
   "texto": "<0>Cupo en planes de vivienda del Estado</0><1/><2>Cupo del {0}% de las viviendas de los planes financiados con fondos FONAVI para personas con discapacidad o grupos familiares con una persona con discapacidad a cargo.</2> <3>Ley {1} ↗</3>",

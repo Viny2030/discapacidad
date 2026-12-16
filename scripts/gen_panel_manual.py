@@ -71,7 +71,7 @@ FLOW_VIEWBOX = (1060, 470)
 # (clave, pestaña a abrir); el texto de cada fila está en GRAPH_TEXT[lang]["uso"]
 USO_FILAS = [
     ("cud", "cud"), ("sube", "cud"), ("beneficios", "calculadora"), ("pension", "pensiones"),
-    ("condicion", "condiciones"), ("tratamiento", "tratamientos"), ("hogar", "hogares"),
+    ("condicion", "condiciones"), ("tratamiento", "tratamientos"), ("neuro", "neuroortopedia"), ("hogar", "hogares"),
     ("trabajo", "laboral"), ("normas", "normativa"), ("mayores", "mayores"), ("senas", "senas"), ("datos", "estadistico"),
     ("caba", "gcba"),
 ]
@@ -109,6 +109,7 @@ GRAPH_TEXT = {
             "pension": ("Cobrar una pensión", "Pensiones", "PNC por discapacidad: requisitos"),
             "condicion": ("Entender una condición", "Condiciones", "TEA, epilepsia, visual y 11 más"),
             "tratamiento": ("Tratamientos e investigación", "Tratamientos · Médico", "PubMed, ensayos, vanguardia"),
+            "neuro": ("Problema motor neurológico", "Neuroortopedia", "leyes, cobertura y tratamientos"),
             "hogar": ("Buscar un hogar", "Hogares", "mapa y direcciones por provincia"),
             "trabajo": ("Conseguir trabajo", "Inclusión Laboral", "cupo laboral y leyes provinciales"),
             "normas": ("Saber qué normas salieron", "Normativa", "Boletín Oficial del día, con buscador"),
@@ -151,6 +152,7 @@ GRAPH_TEXT = {
             "pension": ("Receive a pension", "Pensions", "disability pension: requirements"),
             "condicion": ("Understand a condition", "Conditions", "autism, epilepsy, vision and 11 more"),
             "tratamiento": ("Treatments and research", "Treatments · Medical", "PubMed, trials, cutting edge"),
+            "neuro": ("Neurological motor problem", "Neuro-orthopaedics", "laws, coverage and treatments"),
             "hogar": ("Find a residential home", "Residential homes", "map and addresses by province"),
             "trabajo": ("Find a job", "Employment", "job quotas and provincial laws"),
             "normas": ("See which rules were issued", "Regulations", "daily Official Gazette, searchable"),
@@ -193,6 +195,7 @@ GRAPH_TEXT = {
             "pension": ("Percevoir une pension", "Pensions", "pension d'invalidité : conditions"),
             "condicion": ("Comprendre une condition de santé", "Conditions de santé", "autisme, épilepsie, vision et 11 autres"),
             "tratamiento": ("Traitements et recherche", "Traitements · Médical", "PubMed, essais, innovations"),
+            "neuro": ("Trouble moteur neurologique", "Neuro-orthopédie", "lois, couverture et traitements"),
             "hogar": ("Trouver un foyer", "Foyers", "carte et adresses par province"),
             "trabajo": ("Trouver un emploi", "Emploi", "quotas d'emploi et lois provinciales"),
             "normas": ("Voir les textes publiés", "Réglementation", "Bulletin officiel du jour, avec recherche"),
@@ -307,6 +310,7 @@ MANUAL_TABS = {
         ("Hogares", "Hogares para personas con discapacidad (Pequeños Cottolengos y otros) con mapa, direcciones y el organismo de cada provincia para pedir vacante."),
         ("Manual", "Esta guía, en español, inglés y francés, con los dos grafos."),
         ("Derechos y Trámites", "Ocho subpestañas: transporte gratuito, vehículo y estacionamiento, educación inclusiva, reclamos a obra social o prepaga, asignaciones de ANSES, turismo accesible, deporte adaptado y sexualidad, ESI y violencia. Las marcadas con * esperan revisión profesional."),
+        ("Neuroortopedia", "Legislación y cobertura (Leyes 22.431, 24.901 y 24.314, CUD y Nomenclador) y tratamientos habituales en equipo. El contenido es orientativo y espera revisión profesional."),
         ("Comuna 7", "Relevamiento vecinal de la Comuna 7 de CABA y su encuesta."),
     ],
     "en": [
@@ -331,6 +335,7 @@ MANUAL_TABS = {
         ("Residential homes", "Residential homes for people with disabilities (Pequeños Cottolengos and others) with a map, addresses and each province's agency for requesting a place."),
         ("User guide", "This guide, in Spanish, English and French, with both graphs."),
         ("Rights and procedures", "Eight sub-tabs: free public transport, vehicles and parking, inclusive education, complaints to health insurers, ANSES allowances, accessible tourism, adapted sport, and sexuality, sex education and violence. Those marked * await professional review."),
+        ("Neuro-orthopaedics", "Laws and coverage (Laws 22.431, 24.901 and 24.314, CUD and the fee schedule) and usual team-based treatments. The content is for guidance and awaits professional review."),
         ("Comuna 7", "Neighbourhood survey of Comuna 7 in Buenos Aires City."),
     ],
     "fr": [
@@ -355,6 +360,7 @@ MANUAL_TABS = {
         ("Foyers", "Foyers pour personnes handicapées (Pequeños Cottolengos et autres) avec carte, adresses et l'organisme de chaque province auprès duquel demander une place."),
         ("Guide", "Ce guide, en espagnol, anglais et français, avec les deux schémas."),
         ("Droits et démarches", "Huit sous-onglets : transport gratuit, véhicule et stationnement, éducation inclusive, réclamations auprès de l'obra social ou de l'assurance privée, allocations de l'ANSES, tourisme accessible, sport adapté, et sexualité, éducation sexuelle et violences. Ceux marqués d'un * attendent une relecture professionnelle."),
+        ("Neuro-orthopédie", "Lois et couverture (lois 22.431, 24.901 et 24.314, CUD et nomenclature) et traitements habituels en équipe. Le contenu est indicatif et attend une relecture professionnelle."),
         ("Comuna 7", "Enquête de voisinage de la Comuna 7 de la ville de Buenos Aires."),
     ],
 }
@@ -367,7 +373,7 @@ TEXTOS = {
                  "reúne información oficial y científica, pero no reemplaza a un profesional ni al trámite oficial.",
         "nav_t": "Cómo navegar",
         "nav": [
-            "El <strong>menú de arriba</strong> tiene una pestaña por tema; en el celular ocupa dos filas, ninguna queda oculta.",
+            "El <strong>menú de arriba</strong> tiene una pestaña por tema; en el celular se acomoda en varias filas, ninguna queda oculta.",
             "Los botones <strong>ES · EN · FR</strong> del encabezado cambian el idioma de todo el sitio; el sitio recuerda tu elección.",
             "El botón <strong>«Escuchar esta página»</strong> (abajo a la izquierda) lee en voz alta la sección abierta, con una voz del idioma elegido.",
             "El botón de <strong>sobre</strong> (abajo a la derecha) abre el formulario de contacto.",
@@ -397,7 +403,7 @@ TEXTOS = {
                  "it gathers official and scientific information, but it does not replace a professional or the official procedure.",
         "nav_t": "How to navigate",
         "nav": [
-            "The <strong>top menu</strong> has one tab per topic; on a phone it wraps onto two rows, so no tab is hidden.",
+            "The <strong>top menu</strong> has one tab per topic; on a phone it wraps onto several rows, so no tab is hidden.",
             "The <strong>ES · EN · FR</strong> buttons in the header switch the language of the whole site; your choice is remembered.",
             "The <strong>«Listen to this page»</strong> button (bottom left) reads the open section aloud, with a voice in the chosen language.",
             "The <strong>envelope</strong> button (bottom right) opens the contact form.",
@@ -427,7 +433,7 @@ TEXTOS = {
                  "il rassemble des informations officielles et scientifiques, mais il ne remplace ni un professionnel ni la démarche officielle.",
         "nav_t": "Comment naviguer",
         "nav": [
-            "Le <strong>menu du haut</strong> comporte un onglet par thème ; sur téléphone, il s'affiche sur deux lignes et aucun onglet n'est masqué.",
+            "Le <strong>menu du haut</strong> comporte un onglet par thème ; sur téléphone, il s'affiche sur plusieurs lignes et aucun onglet n'est masqué.",
             "Les boutons <strong>ES · EN · FR</strong> de l'en-tête changent la langue de tout le site ; votre choix est mémorisé.",
             "Le bouton <strong>« Écouter cette page »</strong> (en bas à gauche) lit à voix haute la section ouverte, avec une voix dans la langue choisie.",
             "Le bouton <strong>enveloppe</strong> (en bas à droite) ouvre le formulaire de contact.",

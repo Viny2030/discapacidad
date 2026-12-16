@@ -256,8 +256,8 @@ TRATAMIENTOS = [
         "año_inicio": 1985,
         "organismos_aprobacion": ["FDA", "CE Mark", "ANMAT"],
         "tags": ["implante coclear", "sordera", "hipoacusia", "Cochlear Nucleus", "MED-EL"],
-        "url_resolucion_ar": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-428-2019-325001",
-        "resolucion_label": "Res. MS 428/2019 — Cobertura obligatoria Ley 24.901 + Disposición ANMAT 3544/2004",
+        "url_resolucion_ar": "https://www.argentina.gob.ar/normativa/nacional/ley-24901-47677/actualizacion",
+        "resolucion_label": "Ley 24.901 — Cobertura obligatoria + Disposición ANMAT 3544/2004",
     },
 
     # ── INTELECTUAL ───────────────────────────────────────────────────────────
@@ -312,7 +312,7 @@ TRATAMIENTOS = [
         "año_inicio": 1987,
         "organismos_aprobacion": ["ANMAT", "OPS/OMS", "Academia Americana de Pediatría"],
         "tags": ["TEA", "autismo", "ABA", "EIBI", "intervención temprana"],
-        "url_resolucion_ar": "https://www.argentina.gob.ar/normativa/nacional/ley-27043-239095",
+        "url_resolucion_ar": "https://www.argentina.gob.ar/normativa/nacional/ley-27043-240452",
         "resolucion_label": "Ley 27.043/2014 — Cobertura obligatoria para TEA + Res. MS 1/2019",
     },
 
@@ -423,7 +423,7 @@ TRATAMIENTOS = [
         "año_inicio": 2017,
         "organismos_aprobacion": ["FDA", "CE Mark", "ANMAT"],
         "tags": ["páncreas artificial", "diabetes tipo 1", "bomba de insulina", "CGM", "circuito cerrado"],
-        "url_resolucion_ar": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-310-2004-97081",
+        "url_resolucion_ar": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-310-2004-94218/texto",
         "resolucion_label": "Res. MS 310/2004 + Disposición ANMAT 4730/2022 — Cobertura obligatoria sistemas CGM y bombas de insulina",
     },
 
