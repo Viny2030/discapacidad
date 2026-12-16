@@ -20,7 +20,9 @@ BOLETIN = Path(__file__).resolve().parents[2] / "data" / "processed" / "boletin_
 VACIAS = set("a al algo como con cual cuando de del donde el en es esta este hacer hago la las lo los me mi "
              "necesito no o para por puedo que quiero se si sin son su sus tengo tiene un una y ya".split())
 SINONIMOS = {"colectivo": "transporte", "micro": "transporte", "tren": "transporte", "pasaje": "transporte",
-             "certificado": "cud", "remedio": "medicamento", "renuevo": "vence", "renovar": "vence"}
+             "certificado": "cud", "remedio": "medicamento", "renuevo": "vence", "renovar": "vence", "invalidez": "discapacidad"}
+# "gratis" y "gratuito/a" son la misma palabra para buscar
+IGUALES = {p: "gratis" for p in ("gratuito", "gratuita", "gratuitos", "gratuitas")}
 _cache: tuple | None = None
 
 
@@ -35,7 +37,7 @@ def _raiz(palabra: str) -> str:
 
 def _palabras(texto: str) -> list[str]:
     plano = unicodedata.normalize("NFKD", texto or "").encode("ascii", "ignore").decode().lower()
-    return [_raiz(p) for p in re.findall(r"[a-z0-9]+", plano) if p not in VACIAS and len(p) > 1]
+    return [_raiz(IGUALES.get(p, p)) for p in re.findall(r"[a-z0-9]+", plano) if p not in VACIAS and len(p) > 1]
 
 
 def _doc(grupo, titulo, texto, origen, url=None):
@@ -94,11 +96,14 @@ def buscar(pregunta: str, por_grupo: int = 5) -> dict:
     for t, s in terminos:
         df = sum(1 for _, _, todo in indice if t in todo or s in todo)
         peso[t] = math.log(1 + len(indice) / df) if df else 0
-    minimo = math.ceil(len(terminos) / 2)       # tiene que coincidir al menos la mitad
+    n = len(terminos)
+    # resúmenes (pocos y curados): la mitad de las palabras. Normas (muchas y largas): las dos
+    # si son dos, y dos de cada tres si son más.
+    minimo = {"respuestas": math.ceil(n / 2), "normas": max(min(n, 2), math.ceil(2 * n / 3))}
     hallados = []
     for doc, titulo, todo in indice:
         coinciden = [(t, s) for t, s in terminos if t in todo or s in todo]
-        if len(coinciden) >= minimo:
+        if len(coinciden) >= minimo[doc["grupo"]]:
             puntos = sum(peso[t] * (3 if t in titulo or s in titulo else 1) for t, s in coinciden)
             hallados.append((len(coinciden), puntos, doc))
     for _, _, doc in sorted(hallados, key=lambda h: (-h[0], -h[1])):
