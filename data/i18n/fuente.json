@@ -4748,6 +4748,13 @@
    "mayores"
   ]
  },
+ "441be831ad2f": {
+  "texto": "<0>Neuroortopedia</0>",
+  "lang": "es",
+  "zonas": [
+   "inicio"
+  ]
+ },
  "442bb422a4b3": {
   "texto": "Medicina Física y Rehabilitación (Fisiatría)",
   "lang": "es",
@@ -9616,6 +9623,13 @@
   "texto": "Ley {0}: prestaciones básicas de habilitación y rehabilitación",
   "lang": "es",
   "zonas": []
+ },
+ "8a275ec8e437": {
+  "texto": "📋 <0>Normativa argentina:</0> <1>Ley {0} — Cobertura obligatoria + Disposición ANMAT {1}</1>",
+  "lang": "es",
+  "zonas": [
+   "vanguardia"
+  ]
  },
  "8a3bc1a44e07": {
   "texto": "<0>Objetivo:</0> Habilitar un canal de percepción alternativo cuando el auditivo o el visual están comprometidos, y regular el procesamiento sensorial en el Trastorno del Espectro Autista (TEA).",
