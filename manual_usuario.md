@@ -8,13 +8,14 @@ Guía completa para usar el Observatorio de Discapacidad: qué hace cada secció
 
 ## Navegación general
 
-El sitio tiene una barra de pestañas fija en la parte superior con 9 secciones. Hacé clic en cualquier pestaña para ir directo; la página no se recarga.
+El sitio tiene una barra de pestañas fija en la parte superior. Hacé clic en cualquier pestaña para ir directo; la página no se recarga. Los botones ES · EN · FR cambian el idioma.
 
 ```
-Inicio | CUD | Médico | Estadístico | Vanguardia | Calculadora | Pensiones | Comparador | Donaciones
+Inicio | CUD | Médico | Estadístico | Vanguardia | Calculadora | Pensiones | Condiciones | Tratamientos | Comparador | Enfermedades No Tradicionales (EPOF)
+Acerca de | GCBA | Adultos Mayores | Lengua de Señas | Inclusión Laboral | Normativa | Hogares | Manual | Derechos y Trámites | Neuroortopedia | Comuna 7
 ```
 
-En dispositivos móviles la barra hace scroll horizontal — deslizá para ver todas las opciones.
+En el celular el menú se acomoda en varias filas; ninguna pestaña queda oculta.
 
 ---
 
@@ -203,6 +204,17 @@ Desde el Decreto 84/2026 (reglamentario de la Ley 27.793), la sección de pensio
 **Moratoria impositiva (prestadores Ley 24.901):** el mismo decreto creó un régimen de condonación de intereses y multas por deudas tributarias, aduaneras y de seguridad social vencidas al 31/12/2025, administrado por ARCA.
 
 Links a formularios, turno y calendario de cobro incluidos en la sección.
+
+---
+
+## Neuroortopedia
+
+Reúne en dos bloques lo necesario sobre problemas motores de origen neurológico.
+
+1. **Legislación y normas:** Ley 22.431, Ley 24.901, CUD y su consulta en Mi Argentina, Nomenclador (Resolución 428/1999) y Ley 24.314, con enlace a cada texto oficial.
+2. **Tratamientos habituales:** enfoque interdisciplinario, evaluación funcional, rehabilitación, órtesis y ayudas técnicas, fármacos y cirugía.
+
+> El contenido es orientativo y espera revisión profesional: no reemplaza la indicación médica ni el asesoramiento legal o previsional.
 
 ---
 
