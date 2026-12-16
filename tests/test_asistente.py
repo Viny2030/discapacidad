@@ -53,6 +53,17 @@ def test_las_normas_salen_del_boletin_con_enlace(client, monkeypatch, tmp_path):
     monkeypatch.setattr(buscador, "_cache", None)
 
 
+def test_las_normas_piden_las_dos_palabras(client, monkeypatch, tmp_path):
+    ruta = tmp_path / "bo.json"
+    normas = [("Resolución 1/2026", "Convenio Colectivo de Trabajo del personal."),
+              ("Resolución 2/2026", "Transporte gratuita para personas con discapacidad.")]
+    ruta.write_text(json.dumps({"normas": [{"norma": n, "resumen": r} for n, r in normas]}), encoding="utf-8")
+    monkeypatch.setattr(buscador, "BOLETIN", ruta)
+    monkeypatch.setattr(buscador, "_cache", None)
+    assert [x["titulo"] for x in _preguntar(client, "colectivo gratis")["normas"]] == ["Resolución 2/2026"]
+    monkeypatch.setattr(buscador, "_cache", None)
+
+
 def test_limita_el_largo_de_la_pregunta(client):
     for pregunta in ("ab", "x" * 201):
         assert client.post("/api/asistente", json={"pregunta": pregunta}).status_code == 422
