@@ -202,17 +202,15 @@ async def sube(canal: Optional[str] = Query(None, description="online|terminal|a
     """
     Guía completa para vincular el CUD a la tarjeta SUBE.
 
-    El registro del CUD en la SUBE es un trámite OBLIGATORIO e independiente:
-    sin este paso el descuento del 100% en transporte público no se activa
-    aunque ya tengas el CUD.
+    Vincular el CUD a la SUBE es optativo: el CUD sigue valiendo para viajar.
 
-    Parámetro opcional `canal`: online | terminal | andis
+    Parámetro opcional `canal`: online | terminal | app | colectivo
     """
     if canal:
-        mapa = {"online": "Online — sube.gob.ar", "terminal": "Terminal SUBE (presencial)", "andis": "Centro de atención ANDIS"}
+        mapa = {"online": "Online — sube.gob.ar", "terminal": "Terminal SUBE (presencial)", "app": "App SUBE", "colectivo": "Validadora del colectivo"}
         nombre_canal = mapa.get(canal.lower())
         if not nombre_canal:
-            raise HTTPException(400, "canal debe ser: online | terminal | andis")
+            raise HTTPException(400, "canal debe ser: online | terminal | app | colectivo")
         canales = [c for c in SUBE_INFO["canales"] if c["canal"] == nombre_canal]
         return {**SUBE_INFO, "canales": canales}
 

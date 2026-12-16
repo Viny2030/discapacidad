@@ -93,20 +93,18 @@ Deux blocs : la législation (loi 22.431, loi 24.901, CUD et Mi Argentina, nomen
 
 ## CUD et SUBE : transports gratuits
 
-> Le CUD **n'active pas à lui seul** la réduction : il faut l'enregistrer sur la carte de transport SUBE.
+> Associer le CUD à la SUBE est **facultatif**. Vous pouvez continuer à voyager gratuitement en présentant votre CUD (papier ou numérique).
 
-Réduction de 100 % dans les bus, trains, métro et premetro du réseau SUBE (loi 22.431 art. 22 / résolution CNRT 1018/2018). Un accompagnateur voyage avec la même réduction lorsque la personne en a besoin. La carte doit être enregistrée à votre nom.
+Avec une carte SUBE associée, vous avez 100 % de réduction dans les trains et les bus de juridiction nationale sans présenter le certificat. Sur les autres services, présentez le CUD.
 
-| Voie | Étapes | Activation |
-|---|---|---|
-| [sube.gob.ar](https://www.sube.gob.ar) | Connectez-vous, choisissez « Registrar beneficio por discapacidad » et saisissez le numéro du CUD et les 16 chiffres de la carte SUBE | 24 à 48 heures |
-| [Démarche sur argentina.gob.ar](https://www.argentina.gob.ar/salud/senadis/asociar-el-certificado-unico-de-discapacidad-cud-la-tarjeta-sube) | Remplissez le formulaire avec les données du CUD et de la SUBE | 24 à 48 heures |
-| Borne SUBE | Posez la carte, choisissez « Beneficios por discapacidad » et saisissez le numéro du CUD | Immédiate |
-| Centre d'accueil du Secrétariat national du handicap | Prenez rendez-vous sur [argentina.gob.ar/turnos](https://www.argentina.gob.ar/turnos) et venez avec votre pièce d'identité et la carte SUBE | Immédiate |
+1. Enregistrez la carte SUBE à votre nom sur [sube.gob.ar](https://www.sube.gob.ar).
+2. Dans votre compte SUBE, saisissez les 10 chiffres du CUD dans la rubrique « Beneficios ».
+3. Activez-le sur une borne SUBE, dans l'application SUBE (téléphone avec NFC) ou sur le valideur du bus.
 
-- **Si elle ne s'active pas** après 72 heures : ligne SUBE 0800-777-7823 (du lundi au vendredi, de 8 h à 20 h).
-- **Si vous perdez la carte :** bloquez-la, enregistrez-en une nouvelle à votre nom et refaites l'enregistrement de l'avantage.
-- **Validité :** l'avantage dépend de la validité du CUD. Vous ne pouvez pas utiliser la carte d'une autre personne.
+- **Accompagnateur :** si votre CUD le prévoit, son trajet est sur la même carte ; présentez-la une deuxième fois.
+- **Si vous perdez la carte :** faites opposition, enregistrez-en une nouvelle et associez à nouveau le CUD.
+- **Validité :** l'avantage dépend de la validité du CUD. Il est impossible d'utiliser la carte d'une autre personne.
+- **Source :** [Avantage SUBE pour les titulaires du CUD](https://www.argentina.gob.ar/sube/terminos-y-condiciones-sitio-oficial-sube/beneficio-para-personas-con-cud). Ligne SUBE : 0800-777-7823.
 
 ## Questions fréquentes
 
