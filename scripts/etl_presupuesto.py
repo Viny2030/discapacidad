@@ -1,108 +1,105 @@
 """
-etl_presupuesto.py
-Ingesta de ejecución presupuestaria de la función Seguridad Social / Discapacidad
-desde la API de Presupuesto Abierto (Subsecretaría de Presupuesto, Ministerio de
-Economía — dataset publicado en datos.gob.ar/dataset/sspre-api-presupuesto-abierto).
+Ejecución del presupuesto nacional en discapacidad, desde los archivos abiertos de Presupuesto
+Abierto (Ministerio de Economía; sin registro, se actualizan a diario).
 
-IMPORTANTE (regla de veracidad del proyecto): la URL exacta del endpoint REST y
-sus parámetros (jurisdicción, finalidad-función, agrupación) NO están verificados
-en esta propuesta. PRESUPUESTO_ABIERTO_URL debe confirmarse contra la documentación
-oficial (botón "VER DOCUMENTACION" del recurso en datos.gob.ar) antes de activar el
-scheduler. Hasta entonces, el ETL falla de forma controlada y el endpoint lo informa.
+Lee el crédito anual del ejercicio, suma los programas de discapacidad del Ministerio de Salud
+y guarda data/processed/presupuesto_discapacidad.json. Si algo no cuadra no escribe nada:
+queda el último dato leído. Lo corre el workflow semanal etl_estadistico.yml.
 
-ESTADO: preparado para Fase 2 (auditoría — Plan de Acción, Fase 2 punto 2).
-Este módulo NO está incluido todavía en main.py / scheduler.py: no corre en
-producción hasta que se confirme la URL oficial y se agregue el import en
-main.py (ver scripts/api_presupuesto.py). Es autónomo y no afecta ningún
-endpoint ni test existente.
+Uso: python -m scripts.etl_presupuesto
 """
-import logging
-import os
+import csv
+import io
+import json
+import sys
+import zipfile
+from datetime import date
 from pathlib import Path
-from datetime import datetime
 
 import requests
 
-logging.basicConfig(level=logging.INFO, format="[ETL-PRESUPUESTO] %(message)s")
-log = logging.getLogger(__name__)
+URL = "https://dgsiaf-repo.mecon.gob.ar/repository/pa/datasets/{anio}/credito-anual-{anio}.zip"
+PAGINA = "https://www.presupuestoabierto.gob.ar/sici/datos-abiertos"
+ARCHIVO = Path(__file__).resolve().parent.parent / "data" / "processed" / "presupuesto_discapacidad.json"
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-PROC_DIR = BASE_DIR / "data" / "processed"
-PROC_DIR.mkdir(parents=True, exist_ok=True)
-
-# TODO-VERIFICAR: confirmar contra la documentación oficial del recurso antes de usar en producción.
-PRESUPUESTO_ABIERTO_URL = os.getenv(
-    "PRESUPUESTO_ABIERTO_URL",
-    "https://www.presupuestoabierto.gob.ar/sici/api",  # placeholder a confirmar
-)
-
-# Jurisdicción/finalidad donde vive la política de discapacidad en el clasificador
-# presupuestario (Finalidad 3 - Seguridad Social, dentro de ANDIS / Secretaría
-# Nacional de Discapacidad). Confirmar el código exacto contra el clasificador
-# publicado por la Oficina Nacional de Presupuesto antes de filtrar en producción.
-FINALIDAD_SEGURIDAD_SOCIAL = "3"
-
-PRESUPUESTO_JSON = PROC_DIR / "presupuesto_andis.json"
+# Programas del Ministerio de Salud (como vienen en el archivo, sin tildes ni espacios dobles).
+# No incluye los hospitales de la ANARHPD ni acciones de otros ministerios.
+PROGRAMAS = {
+    "pensiones no contributivas por invalidez laborativa": "Pensiones no contributivas por invalidez",
+    "atencion medica a los beneficiarios de pensiones no contributivas":
+        "Atención médica a titulares de pensiones no contributivas",
+    "actividades comunes a las politicas de discapacidad": "Actividades comunes de las políticas de discapacidad",
+    "acciones de integracion de personas con discapacidad": "Integración de personas con discapacidad",
+    "promocion del modelo social de la discapacidad en municipios": "Modelo social de la discapacidad en municipios",
+    "prevencion y control de discapacidades": "Prevención y control de discapacidades",
+}
+PRINCIPAL = "pensiones no contributivas por invalidez laborativa"
 
 
-def descargar_ejecucion_presupuestaria(anio: int) -> dict | None:
-    """
-    Descarga crédito vigente y devengado de la función Seguridad Social /
-    Discapacidad para el año pedido. Devuelve None si la fuente no responde o
-    el esquema no coincide con lo esperado — NUNCA devuelve datos simulados.
-    """
-    try:
-        r = requests.get(
-            PRESUPUESTO_ABIERTO_URL,
-            params={"anio": anio, "finalidad": FINALIDAD_SEGURIDAD_SOCIAL},
-            timeout=20,
-        )
-        r.raise_for_status()
-        return r.json()
-    except Exception as e:  # noqa: BLE001 — cualquier error de red o de formato se informa, nunca se oculta
-        log.warning(f"No se pudo leer Presupuesto Abierto ({anio}): {e}")
-        return None
+def _numero(s: str) -> float:
+    return float((s or "0").replace(",", "."))
 
 
-def calcular_subejecucion(credito_vigente: float, devengado: float, ipc_acumulado: float | None = None) -> dict:
-    """
-    Índice de subejecución = 1 - (devengado / crédito vigente).
-    Si se provee IPC acumulado del período (INDEC), se informa también el
-    devengado a precios constantes — nunca se inventa el IPC si no se pasó.
-    """
-    if credito_vigente <= 0:
-        raise ValueError("crédito vigente debe ser mayor a cero")
-    subejecucion_pct = round((1 - devengado / credito_vigente) * 100, 2)
-    salida = {
-        "credito_vigente": credito_vigente,
-        "devengado": devengado,
-        "subejecucion_pct": subejecucion_pct,
-    }
-    if ipc_acumulado:
-        salida["devengado_precios_constantes"] = round(devengado / (1 + ipc_acumulado / 100), 2)
-        salida["ipc_acumulado_aplicado"] = ipc_acumulado
-    return salida
+def _pct(devengado: float, vigente: float) -> float | None:
+    return round(devengado / vigente * 100, 1) if vigente > 0 else None
 
 
-def run_etl_presupuesto(anio: int | None = None) -> dict:
-    """Corre el ETL de ejecución presupuestaria. Persiste el resultado en JSON con fuente y fecha de lectura."""
-    anio = anio or datetime.now().year
-    datos = descargar_ejecucion_presupuestaria(anio)
-    resultado = {
+def resumir(csv_texto: str, anio: int) -> dict:
+    """Suma crédito vigente y devengado (millones de pesos) de los programas de discapacidad."""
+    sumas: dict = {}
+    actualizado = ""
+    for f in csv.DictReader(io.StringIO(csv_texto)):
+        if f["entidad_desc"] != "Ministerio de Salud" or f["ejercicio_presupuestario"] != str(anio):
+            continue
+        clave = " ".join(f["programa_desc"].split()).lower()
+        if clave in PROGRAMAS:
+            s = sumas.setdefault(clave, [0.0, 0.0])
+            s[0] += _numero(f["credito_vigente"])
+            s[1] += _numero(f["credito_devengado"])
+            actualizado = f["ultima_actualizacion_fecha"]
+    if PRINCIPAL not in sumas:
+        raise ValueError("no se encontró el programa de pensiones: ¿cambió el archivo oficial?")
+    vigente = sum(s[0] for s in sumas.values())
+    devengado = sum(s[1] for s in sumas.values())
+    return {
         "anio": anio,
-        "disponible": datos is not None,
-        "fuente": "Subsecretaría de Presupuesto, Ministerio de Economía — API Presupuesto Abierto",
-        "fuente_dataset": "https://datos.gob.ar/dataset/sspre-api-presupuesto-abierto",
-        "fecha_lectura": datetime.now().isoformat(),
-        "datos": datos,
+        "unidad": "millones de pesos",
+        "credito_vigente": round(vigente, 1),
+        "devengado": round(devengado, 1),
+        "ejecutado_pct": _pct(devengado, vigente),
+        "programas": [
+            {"nombre": PROGRAMAS[c], "credito_vigente": round(v, 1), "devengado": round(d, 1),
+             "ejecutado_pct": _pct(d, v)}
+            for c, (v, d) in sorted(sumas.items(), key=lambda x: -x[1][0])
+        ],
+        "alcance": "Programas de discapacidad del Ministerio de Salud; no incluye los hospitales de la "
+                   "ANARHPD ni acciones de otros ministerios.",
+        "fuente": "Presupuesto Abierto, Ministerio de Economía",
+        "fuente_url": URL.format(anio=anio),
+        "fuente_pagina": PAGINA,
+        "actualizado_fuente": actualizado,
     }
-    PRESUPUESTO_JSON.write_text(
-        __import__("json").dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    log.info(f"ETL Presupuesto {'OK' if datos else 'SIN DATOS (conector a confirmar)'} — año {anio}")
-    return resultado
+
+
+def leer_oficial(anio: int) -> dict:
+    r = requests.get(URL.format(anio=anio), timeout=120)
+    r.raise_for_status()
+    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+        texto = z.read(f"credito-anual-{anio}.csv").decode("utf-8-sig")
+    return resumir(texto, anio)
+
+
+def main() -> int:
+    try:
+        datos = leer_oficial(date.today().year)
+    except Exception as e:
+        print(f"ERROR: no se actualizó presupuesto_discapacidad.json — {e}", file=sys.stderr)
+        return 1
+    datos["fecha_lectura"] = date.today().isoformat()
+    ARCHIVO.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Presupuesto {datos['anio']}: {datos['ejecutado_pct']}% ejecutado. {datos['actualizado_fuente']}")
+    return 0
 
 
 if __name__ == "__main__":
-    import json
-    print(json.dumps(run_etl_presupuesto(), indent=2, ensure_ascii=False))
+    sys.exit(main())

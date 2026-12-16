@@ -54,6 +54,13 @@ jobs:
           set -o pipefail
           python -m scripts.scraper_juntas | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Leer la ejecución del presupuesto de discapacidad
+        id: presupuesto
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python -m scripts.etl_presupuesto | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Correr ETL estadístico
         run: python scripts/run_etl_estadistico.py
 
@@ -94,6 +101,17 @@ jobs:
           cuerpo="El scraper falló el $(date -u '+%Y-%m-%d'). El sitio sigue mostrando el último informe leído.
           Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           Revisar si cambió el formato del PDF en https://www.argentina.gob.ar/andis/estadisticas/datos-estadisticos"
+          n=$(gh issue list --state open --search "$titulo in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$cuerpo"; else gh issue create --title "$titulo" --body "$cuerpo"; fi
+
+      - name: Abrir issue si no se pudo leer el presupuesto
+        if: steps.presupuesto.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          titulo="No se pudo leer el presupuesto de discapacidad"
+          cuerpo="La lectura de Presupuesto Abierto falló el $(date -u '+%Y-%m-%d'). Queda el último dato leído.
+          Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           n=$(gh issue list --state open --search "$titulo in:title" --json number -q '.[0].number')
           if [ -n "$n" ]; then gh issue comment "$n" --body "$cuerpo"; else gh issue create --title "$titulo" --body "$cuerpo"; fi
 
