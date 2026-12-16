@@ -21,6 +21,7 @@ from datetime import datetime, timedelta
 from dataclasses import dataclass, field
 from typing import Optional
 import html
+from scripts.texto_xml import texto_xml
 
 logging.basicConfig(level=logging.INFO, format="[ETL-MED] %(message)s")
 log = logging.getLogger(__name__)
@@ -360,7 +361,7 @@ def pubmed_fetch(pmids: list[str], tipo: str) -> list[Articulo]:
 
             # Título
             titulo_el = art.find(".//ArticleTitle")
-            a.titulo = html.unescape(titulo_el.text or "") if titulo_el is not None else ""
+            a.titulo = html.unescape(texto_xml(titulo_el))
 
             # Autores
             autores = []
@@ -376,7 +377,7 @@ def pubmed_fetch(pmids: list[str], tipo: str) -> list[Articulo]:
             abstract_texts = []
             for ab in art.findall(".//AbstractText"):
                 label = ab.get("Label", "")
-                text  = ab.text or ""
+                text  = texto_xml(ab)
                 abstract_texts.append(f"{label}: {text}" if label else text)
             a.resumen = " ".join(abstract_texts)[:2000]  # máximo 2000 chars
 

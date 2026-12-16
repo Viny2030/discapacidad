@@ -23,9 +23,9 @@ router = APIRouter(prefix="/api/contacto", tags=["contacto"])
 
 
 class MensajeContacto(BaseModel):
-    nombre: str = Field(..., min_length=1, max_length=200)
+    nombre: str = Field(..., min_length=1, max_length=200, pattern=r"^[^\r\n]*$")
     email: EmailStr
-    tipo: str = Field(..., min_length=1, max_length=50)
+    tipo: str = Field(..., min_length=1, max_length=50, pattern=r"^[^\r\n]*$")
     mensaje: str = Field(..., min_length=1, max_length=5000)
 
 
@@ -54,7 +54,7 @@ def enviar_contacto(datos: MensajeContacto):
     msg["Reply-To"] = datos.email
 
     try:
-        with smtplib.SMTP("smtp.gmail.com", 587) as server:
+        with smtplib.SMTP("smtp.gmail.com", 587, timeout=20) as server:
             server.starttls()
             server.login(gmail_user, gmail_password)
             server.sendmail(gmail_user, [destino], msg.as_string())

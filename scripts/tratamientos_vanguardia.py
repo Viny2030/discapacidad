@@ -12,6 +12,7 @@ from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel
 from typing import Optional
 import requests
+from scripts.texto_xml import texto_xml
 
 router = APIRouter(prefix="/api/vanguardia", tags=["vanguardia"])
 
@@ -853,7 +854,7 @@ def ficha_tratamiento(id: str):
             if r.ok:
                 import xml.etree.ElementTree as ET
                 root = ET.fromstring(r.content)
-                abs_texts = [ab.text or "" for ab in root.findall(".//AbstractText")]
+                abs_texts = [texto_xml(ab) for ab in root.findall(".//AbstractText")]
                 abstract_pubmed = " ".join(abs_texts)[:1000] if abs_texts else None
         except Exception:
             pass

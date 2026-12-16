@@ -36,8 +36,11 @@ except ImportError:
         return ""
 # Resúmenes en francés (data/processed/traducciones_fr.json + traducción a pedido)
 from scripts import traduccion_resumenes as _trad_otros
+from scripts.texto_xml import texto_xml
+import logging
 
 router = APIRouter(prefix="/api", tags=["médico"])
+log = logging.getLogger(__name__)
 
 # FIX: los endpoints que consultan PubMed/ClinicalTrials se declaran con `def`
 # (no `async def`). Usan `requests` (bloqueante): dentro de `async def`
@@ -220,7 +223,7 @@ def _pubmed_search_live(query: str, max_results: int = 10) -> list[dict]:
             pmid_el   = art.find(".//PMID")
             titulo_el = art.find(".//ArticleTitle")
             pmid      = pmid_el.text if pmid_el is not None else ""
-            titulo    = html.unescape(titulo_el.text or "") if titulo_el is not None else ""
+            titulo    = html.unescape(texto_xml(titulo_el))
             autores   = []
             for au in art.findall(".//Author"):
                 last = au.find("LastName")
@@ -228,7 +231,7 @@ def _pubmed_search_live(query: str, max_results: int = 10) -> list[dict]:
                 if last is not None:
                     autores.append(f"{fore.text} {last.text}" if fore is not None else last.text)
             abstract_texts = [
-                (f"{ab.get('Label', '')}: " if ab.get("Label") else "") + (ab.text or "")
+                (f"{ab.get('Label', '')}: " if ab.get("Label") else "") + texto_xml(ab)
                 for ab in art.findall(".//AbstractText")
             ]
             revista   = art.findtext(".//Journal/Title") or ""
@@ -263,7 +266,8 @@ def _pubmed_search_live(query: str, max_results: int = 10) -> list[dict]:
             })
         return results
     except Exception as e:
-        raise HTTPException(status_code=502, detail=f"PubMed error: {e}")
+        log.warning("PubMed falló: %s", type(e).__name__)   # sin la URL: lleva la API key
+        raise HTTPException(502, "PubMed no respondió. Probá de nuevo más tarde.")
 
 
 QUERIES_DEFAULT = {
@@ -606,9 +610,9 @@ def detalle_articulo(pmid: str):
         art  = root.find(".//PubmedArticle")
         if art is None:
             raise HTTPException(404, f"PMID {pmid} no encontrado")
-        titulo = html.unescape(art.findtext(".//ArticleTitle") or "")
+        titulo = html.unescape(texto_xml(art.find(".//ArticleTitle")))
         abstract_texts = [
-            (f"{ab.get('Label', '')}: " if ab.get("Label") else "") + (ab.text or "")
+            (f"{ab.get('Label', '')}: " if ab.get("Label") else "") + texto_xml(ab)
             for ab in art.findall(".//AbstractText")
         ]
         autores = []
@@ -636,7 +640,8 @@ def detalle_articulo(pmid: str):
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(502, f"Error PubMed: {e}")
+        log.warning("PubMed falló: %s", type(e).__name__)   # sin la URL: lleva la API key
+        raise HTTPException(502, "PubMed no respondió. Probá de nuevo más tarde.")
 
 
 @router.get("/ensayos")
@@ -688,7 +693,8 @@ def listar_ensayos(
             })
         return {"total": len(result), "tipo": tipo, "estado": estado, "ensayos": result}
     except Exception as e:
-        raise HTTPException(502, f"ClinicalTrials error: {e}")
+        log.warning("ClinicalTrials.gov falló: %s", type(e).__name__)   # sin la URL: lleva la API key
+        raise HTTPException(502, "ClinicalTrials.gov no respondió. Probá de nuevo más tarde.")
 
 
 @router.get("/tratamientos/{tipo}")

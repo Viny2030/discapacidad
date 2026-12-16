@@ -18,10 +18,10 @@ import logging
 from datetime import datetime
 from email.mime.text import MIMEText
 from email.utils import formataddr
-from typing import Dict, Optional
+from typing import Annotated, Dict, Optional
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
 
 log = logging.getLogger(__name__)
 
@@ -31,9 +31,11 @@ DESTINO_ENCUESTA = "viny01958@gmail.com"
 
 
 class RespuestaEncuesta(BaseModel):
-    nombre_apellido: str = Field(..., min_length=1, max_length=200)
-    correo: Optional[str] = Field("", max_length=200)
-    respuestas: Dict[str, str] = Field(default_factory=dict)
+    nombre_apellido: str = Field(..., min_length=1, max_length=200, pattern=r"^[^\r\n]*$")
+    correo: Optional[str] = Field("", max_length=200, pattern=r"^[^\r\n]*$")
+    respuestas: Dict[Annotated[str, StringConstraints(max_length=500)],
+                     Annotated[str, StringConstraints(max_length=5000)]] = Field(
+        default_factory=dict, max_length=100)
 
 
 @router.post("")
@@ -73,7 +75,7 @@ def enviar_encuesta(datos: RespuestaEncuesta):
         msg["Reply-To"] = datos.correo
 
     try:
-        with smtplib.SMTP("smtp.gmail.com", 587) as server:
+        with smtplib.SMTP("smtp.gmail.com", 587, timeout=20) as server:
             server.starttls()
             server.login(gmail_user, gmail_password)
             server.sendmail(gmail_user, [DESTINO_ENCUESTA], msg.as_string())
