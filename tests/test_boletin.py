@@ -160,6 +160,13 @@ def test_resumen_largo_respeta_el_tope_y_conserva_la_aclaracion():
     assert "no modifica el derecho" in r and "…" in r
 
 
+def test_resumen_corta_en_fin_de_oracion_y_no_en_abreviatura():
+    cuerpo = "ARTÍCULO 1°.- " + "Apruébase el anexo según el art. 5 del decreto. " * 40 + "ARTÍCULO 2°.- Fin."
+    r = sb.resumir(cuerpo)
+    assert len(r) <= sb.LARGO_RESUMEN and r.endswith("decreto.…")
+    assert not r.endswith("art.…")
+
+
 def test_resumen_oculta_dni_en_la_aclaracion():
     cuerpo = ("ARTÍCULO 1°.- " + "Déjase sin efecto la resolución anterior. " * 6 +
               "ARTÍCULO 2°.- La baja de Juan Pérez, DNI N° 12.345.678, no afecta el derecho a la pensión.")
