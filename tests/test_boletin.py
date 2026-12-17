@@ -167,6 +167,14 @@ def test_resumen_corta_en_fin_de_oracion_y_no_en_abreviatura():
     assert not r.endswith("art.…")
 
 
+def test_resumen_sin_fin_de_oracion_corta_en_clausula_y_tolera_punto_suelto():
+    largo = "ARTÍCULO 1°.- " + "Autorízase el pago de los adicionales correspondientes, " * 30 + "ARTÍCULO 2°.- Fin."
+    r = sb.resumir(largo)
+    assert len(r) <= sb.LARGO_RESUMEN and r.endswith("correspondientes…")
+    suelto = "ARTÍCULO 1°.- " + "Créase el programa según la Ley N° 26.045.  . Colaborar con la autoridad de aplicación. " * 14
+    assert sb.resumir(suelto).endswith("aplicación.…") or sb.resumir(suelto).endswith("26.045.…")
+
+
 def test_resumen_oculta_dni_en_la_aclaracion():
     cuerpo = ("ARTÍCULO 1°.- " + "Déjase sin efecto la resolución anterior. " * 6 +
               "ARTÍCULO 2°.- La baja de Juan Pérez, DNI N° 12.345.678, no afecta el derecho a la pensión.")
