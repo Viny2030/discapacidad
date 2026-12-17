@@ -140,8 +140,19 @@ LARGO_RESUMEN = 1200
 ACLARA_DERECHOS = re.compile(r"\bno (afecta|altera|modifica)\b[^.]{0,80}\bderecho", re.I)
 
 
+ABREVIATURAS = {"art", "arts", "dto", "res", "inc", "nro", "sr", "sra", "dr", "dra", "lic", "ing"}
+FIN_ORACION = re.compile(r"(\S{2,})\.\s+(?=[A-ZÁÉÍÓÚÑ“\"(])")
+
+
 def _cortar(texto: str, largo: int) -> str:
-    return texto if len(texto) <= largo else texto[:largo - 3].rsplit(" ", 1)[0] + "…"
+    """Hasta `largo` caracteres: corta en el último fin de oración del último tercio; si no hay, en una palabra."""
+    if len(texto) <= largo:
+        return texto
+    ventana = texto[:largo - 1]
+    for m in reversed(list(FIN_ORACION.finditer(ventana))):
+        if m.group(1).lower().rstrip(".") not in ABREVIATURAS and m.end(1) + 1 >= largo * 2 // 3:
+            return ventana[:m.end(1) + 1] + "…"
+    return texto[:largo - 3].rsplit(" ", 1)[0] + "…"
 
 
 def resumir(cuerpo: str) -> str:
