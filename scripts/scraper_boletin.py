@@ -141,17 +141,21 @@ ACLARA_DERECHOS = re.compile(r"\bno (afecta|altera|modifica)\b[^.]{0,80}\bderech
 
 
 ABREVIATURAS = {"art", "arts", "dto", "res", "inc", "nro", "sr", "sra", "dr", "dra", "lic", "ing"}
-FIN_ORACION = re.compile(r"(\S{2,})\.\s+(?=[A-ZÁÉÍÓÚÑ“\"(])")
+FIN_ORACION = re.compile(r"(\S{2,})\.(?:\s*\.)*\s+(?=[A-ZÁÉÍÓÚÑ“\"(])")
+FIN_CLAUSULA = re.compile(r"[;,](?=\s)")
 
 
 def _cortar(texto: str, largo: int) -> str:
-    """Hasta `largo` caracteres: corta en el último fin de oración del último tercio; si no hay, en una palabra."""
+    """Hasta `largo` caracteres: corta en el último fin de oración del último tercio; si no, en el último ; o , del último tercio; si no, en una palabra."""
     if len(texto) <= largo:
         return texto
     ventana = texto[:largo - 1]
     for m in reversed(list(FIN_ORACION.finditer(ventana))):
         if m.group(1).lower().rstrip(".") not in ABREVIATURAS and m.end(1) + 1 >= largo * 2 // 3:
             return ventana[:m.end(1) + 1] + "…"
+    for m in reversed(list(FIN_CLAUSULA.finditer(ventana))):
+        if m.start() >= largo * 2 // 3:
+            return ventana[:m.start()] + "…"
     return texto[:largo - 3].rsplit(" ", 1)[0] + "…"
 
 
