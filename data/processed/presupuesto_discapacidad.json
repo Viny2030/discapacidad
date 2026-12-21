@@ -1,39 +1,39 @@
 {
   "anio": 2026,
   "unidad": "millones de pesos",
-  "credito_vigente": 6396706.9,
-  "devengado": 5329325.3,
-  "ejecutado_pct": 83.3,
+  "credito_vigente": 6395691.0,
+  "devengado": 5359871.2,
+  "ejecutado_pct": 83.8,
   "programas": [
     {
       "nombre": "Pensiones no contributivas por invalidez",
       "credito_vigente": 5152341.6,
-      "devengado": 4504129.4,
+      "devengado": 4504630.2,
       "ejecutado_pct": 87.4
     },
     {
       "nombre": "Atención médica a titulares de pensiones no contributivas",
       "credito_vigente": 1208345.5,
-      "devengado": 797290.3,
-      "ejecutado_pct": 66.0
+      "devengado": 825710.3,
+      "ejecutado_pct": 68.3
     },
     {
       "nombre": "Actividades comunes de las políticas de discapacidad",
-      "credito_vigente": 28382.1,
-      "devengado": 21970.7,
-      "ejecutado_pct": 77.4
+      "credito_vigente": 27366.1,
+      "devengado": 23168.8,
+      "ejecutado_pct": 84.7
     },
     {
       "nombre": "Prevención y control de discapacidades",
       "credito_vigente": 5047.4,
-      "devengado": 4524.2,
-      "ejecutado_pct": 89.6
+      "devengado": 4924.1,
+      "ejecutado_pct": 97.6
     },
     {
       "nombre": "Integración de personas con discapacidad",
       "credito_vigente": 2590.3,
-      "devengado": 1410.7,
-      "ejecutado_pct": 54.5
+      "devengado": 1437.8,
+      "ejecutado_pct": 55.5
     },
     {
       "nombre": "Modelo social de la discapacidad en municipios",
@@ -46,6 +46,6 @@
   "fuente": "Presupuesto Abierto, Ministerio de Economía",
   "fuente_url": "https://dgsiaf-repo.mecon.gob.ar/repository/pa/datasets/2026/credito-anual-2026.zip",
   "fuente_pagina": "https://www.presupuestoabierto.gob.ar/sici/datos-abiertos",
-  "actualizado_fuente": "Última actualización del ejercicio 2026: 14 Diciembre 2026.",
-  "fecha_lectura": "2026-12-16"
+  "actualizado_fuente": "Última actualización del ejercicio 2026: 18 Diciembre 2026.",
+  "fecha_lectura": "2026-12-21"
 }
