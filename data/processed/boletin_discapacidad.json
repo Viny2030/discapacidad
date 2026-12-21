@@ -1,6 +1,17 @@
 {
  "normas": [
   {
+   "id": "20261221-RESOL-2026-3893-APN-SND#MS",
+   "organismo": "MINISTERIO DE SALUD SECRETARÍA NACIONAL DE DISCAPACIDAD",
+   "norma": "Resolución 3893/2026",
+   "codigo": "RESOL-2026-3893-APN-SND#MS",
+   "fecha": "2026-12-21",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261221",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/5e51cd5b14934a3ebc02ef940151b402427e52dca04a61358d26d37d9fb46702/0/",
+   "resumen": "– Establécese una actualización al valor de los aranceles vigentes del Sistema de Prestaciones Básicas de Atención Integral a favor de las Personas con Discapacidad para el mes de diciembre del año en curso, consistente en un incremento del UNO CON CINCUENTA POR CIENTO (1,50 %), sin diferencia por tipo de prestación, que obra en el ANEXO (IF-2026-120384780-APN-SSRCYP#MS), que forma parte integrante de la presente medida, y calculado sobre la base de la variación del Índice de Precios al Consumidor correspondiente al mes de noviembre de 2026, respecto de los valores oportunamente aprobados mediante la Resolución N° 3715/26 de la Secretaría Nacional de Discapacidad.",
+   "categoria": "aranceles"
+  },
+  {
    "id": "20261216-RESOL-2026-480-APN-MCH",
    "organismo": "MINISTERIO DE CAPITAL HUMANO",
    "norma": "Resolución 480/2026",
@@ -1267,6 +1278,7 @@
   }
  ],
  "dias_revisados": [
+  "2026-12-21",
   "2026-12-18",
   "2026-12-17",
   "2026-12-16",
@@ -1503,5 +1515,5 @@
  ],
  "fuente": "Boletín Oficial de la República Argentina — sección primera (PDF oficial)",
  "fuente_url": "https://otslist.boletinoficial.gob.ar/ots/",
- "actualizado": "2026-12-18"
+ "actualizado": "2026-12-21"
 }
