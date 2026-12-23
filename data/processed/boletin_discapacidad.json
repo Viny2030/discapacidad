@@ -1,6 +1,50 @@
 {
  "normas": [
   {
+   "id": "20261223-RESOL-2026-3955-APN-SND#MS",
+   "organismo": "MINISTERIO DE SALUD SECRETARÍA NACIONAL DE DISCAPACIDAD",
+   "norma": "Resolución 3955/2026",
+   "codigo": "RESOL-2026-3955-APN-SND#MS",
+   "fecha": "2026-12-23",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261223",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/e5ceb925cfc2884141e19f22d4aae4726a7cf643ae90cb6bd93f086aea2cdba9/0/",
+   "resumen": "Intímase a las personas titulares de Pensiones No Contributivas por Invalidez Laboral individualizadas en el Anexo I (IF-2026-122829742-APN-SSPAYA#MS), que forma parte integrante de la presente resolución, a que, dentro de los TREINTA (30) días hábiles contados desde el día hábil siguiente al de su notificación, actualicen sus datos personales y presenten la documentación médica indicada en el artículo 2°, bajo apercibimiento de suspensión del pago de la prestación en caso de incumplimiento, de conformidad con los artículos 8°, inciso a), 9°, inciso a), y 12 del Anexo I del Decreto N° 432 del 15 de mayo de 1997 y sus modificatorios y complementarios.",
+   "categoria": "pensiones"
+  },
+  {
+   "id": "20261223-RESOL-2026-3954-APN-SND#MS",
+   "organismo": "MINISTERIO DE SALUD SECRETARÍA NACIONAL DE DISCAPACIDAD",
+   "norma": "Resolución 3954/2026",
+   "codigo": "RESOL-2026-3954-APN-SND#MS",
+   "fecha": "2026-12-23",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261223",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/e5ceb925cfc2884141e19f22d4aae4726a7cf643ae90cb6bd93f086aea2cdba9/0/",
+   "resumen": "Suspéndese el pago del beneficio de la Pensión No Contributiva por Invalidez Laboral a los titulares individualizados en el Anexo I (IF-2026-122801984-APN-SSPAYA#MS), que forma parte integrante de la presente Resolución, por haberse verificado incompatibilidad patrimonial y el consecuente incumplimiento de la obligación prevista en el artículo 8°, inciso b), del Anexo I del Decreto N° 432 del 15 de mayo de 1997 y sus modificatorios y complementarios, dando lugar a la causal de suspensión prevista en el Capítulo VI, artículo 9°, inciso a), del citado Decreto.",
+   "categoria": "pensiones"
+  },
+  {
+   "id": "20261223-RESOL-2026-1927-APN-MS",
+   "organismo": "MINISTERIO DE SALUD",
+   "norma": "Resolución 1927/2026",
+   "codigo": "RESOL-2026-1927-APN-MS",
+   "fecha": "2026-12-23",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261223",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/e5ceb925cfc2884141e19f22d4aae4726a7cf643ae90cb6bd93f086aea2cdba9/0/",
+   "resumen": "Desígnase con carácter transitorio, a partir del 1° de diciembre de 2026 y por el término de CIENTO OCHENTA (180) días hábiles, al C.P. Diego Gabriel CHIACCHIO (D.N.I. N° [omitido]), en el cargo de Director Nacional de Gestión y Asignación de Apoyos dependiente de la SUBSECRETARÍA DE POLÍTICAS DE ACCESO Y APOYOS de la SECRETARÍA NACIONAL DE DISCAPACIDAD de este MINISTERIO DE SALUD, Nivel A, Grado 0, del Convenio Colectivo de Trabajo Sectorial del Personal del SISTEMA NACIONAL DE EMPLEO PÚBLICO (SINEP), homologado por el Decreto N° 2098/2008 sus modificatorios y complementarios. Se autoriza el correspondiente pago del Suplemento por Función Ejecutiva Nivel I del citado Convenio Colectivo de Trabajo Sectorial y se efectúa la presente designación transitoria con carácter de excepción respecto a las disposiciones del artículo 14 de dicho Convenio.",
+   "categoria": "otras"
+  },
+  {
+   "id": "20261223-DECTO-2026-1524-APN-PTE",
+   "organismo": "SEGURIDAD SOCIAL",
+   "norma": "Decreto 1524/2026",
+   "codigo": "DECTO-2026-1524-APN-PTE",
+   "fecha": "2026-12-23",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261223",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/e5ceb925cfc2884141e19f22d4aae4726a7cf643ae90cb6bd93f086aea2cdba9/0/",
+   "resumen": "Otórgase un BONO EXTRAORDINARIO PREVISIONAL por un monto máximo de PESOS SETENTA MIL ($70.000) a los beneficiarios enunciados en el artículo 2° del presente decreto y cuyos haberes previsionales se encuentren comprendidos dentro de los parámetros establecidos en los artículos 3° y 4° de la presente medida, que se abonará en el mes de enero de 2027.",
+   "categoria": "pensiones"
+  },
+  {
    "id": "20261222-RESOL-2026-3942-APN-SND#MS",
    "organismo": "MINISTERIO DE SALUD SECRETARÍA NACIONAL DE DISCAPACIDAD",
    "norma": "Resolución 3942/2026",
@@ -1322,6 +1366,7 @@
   }
  ],
  "dias_revisados": [
+  "2026-12-23",
   "2026-12-22",
   "2026-12-21",
   "2026-12-18",
@@ -1560,5 +1605,5 @@
  ],
  "fuente": "Boletín Oficial de la República Argentina — sección primera (PDF oficial)",
  "fuente_url": "https://otslist.boletinoficial.gob.ar/ots/",
- "actualizado": "2026-12-22"
+ "actualizado": "2026-12-23"
 }
