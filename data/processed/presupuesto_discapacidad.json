@@ -2,32 +2,32 @@
   "anio": 2026,
   "unidad": "millones de pesos",
   "credito_vigente": 6395691.0,
-  "devengado": 5359871.2,
-  "ejecutado_pct": 83.8,
+  "devengado": 5397005.6,
+  "ejecutado_pct": 84.4,
   "programas": [
     {
       "nombre": "Pensiones no contributivas por invalidez",
       "credito_vigente": 5152341.6,
-      "devengado": 4504630.2,
+      "devengado": 4504639.7,
       "ejecutado_pct": 87.4
     },
     {
       "nombre": "Atención médica a titulares de pensiones no contributivas",
       "credito_vigente": 1208345.5,
-      "devengado": 825710.3,
-      "ejecutado_pct": 68.3
+      "devengado": 862708.1,
+      "ejecutado_pct": 71.4
     },
     {
       "nombre": "Actividades comunes de las políticas de discapacidad",
       "credito_vigente": 27366.1,
-      "devengado": 23168.8,
-      "ejecutado_pct": 84.7
+      "devengado": 23281.2,
+      "ejecutado_pct": 85.1
     },
     {
       "nombre": "Prevención y control de discapacidades",
       "credito_vigente": 5047.4,
-      "devengado": 4924.1,
-      "ejecutado_pct": 97.6
+      "devengado": 4938.8,
+      "ejecutado_pct": 97.8
     },
     {
       "nombre": "Integración de personas con discapacidad",
@@ -46,6 +46,6 @@
   "fuente": "Presupuesto Abierto, Ministerio de Economía",
   "fuente_url": "https://dgsiaf-repo.mecon.gob.ar/repository/pa/datasets/2026/credito-anual-2026.zip",
   "fuente_pagina": "https://www.presupuestoabierto.gob.ar/sici/datos-abiertos",
-  "actualizado_fuente": "Última actualización del ejercicio 2026: 18 Diciembre 2026.",
-  "fecha_lectura": "2026-12-21"
+  "actualizado_fuente": "Última actualización del ejercicio 2026: 22 Diciembre 2026.",
+  "fecha_lectura": "2026-12-28"
 }
