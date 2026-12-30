@@ -2403,6 +2403,13 @@
    "trasplante"
   ]
  },
+ "2216d352a64d": {
+  "texto": "<0>Hogar La Granja — Asociación No Más Hambre</0><1/>San José de Metán · Salta<2/><3>Para personas con discapacidad sin cuidados parentales; {0} plazas según el Gobierno de Salta en {1}.</3><4/><5>Cómo llegar</5> · <6>Fuente</6>",
+  "lang": "es",
+  "zonas": [
+   "hogares"
+  ]
+ },
  "2235e3e5f6a6": {
   "texto": "<0>Incentivo a empleador</0><1/><2>Tu empleador tiene reducción en contribuciones patronales por tenerte contratado con CUD (Ley {0}).</2>",
   "lang": "es",
@@ -2682,6 +2689,13 @@
    "tea"
   ]
  },
+ "266d30966300": {
+  "texto": "<0>La Casita de Viedma</0><1/>Viedma · Río Negro<2/><3>Hogar para jóvenes que depende de la Subsecretaría de Políticas Públicas para Personas con Discapacidad.</3><4/><5>Cómo llegar</5> · <6>Fuente</6>",
+  "lang": "es",
+  "zonas": [
+   "hogares"
+  ]
+ },
  "2682fe707ec7": {
   "texto": "<0>CUD:</0> el cáncer infantil puede certificarse como <1>discapacidad</1> (visceral, o del tipo que corresponda según las secuelas), según la <2>Ley {0}</2> (art. {1}); con el CUD se accede a las prestaciones de la <3>Ley {2}</3>. El CUD se tramita ante la junta evaluadora y es <4>independiente del CUOP</4>: son dos certificados distintos, previstos por leyes distintas.",
   "lang": "es",
@@ -2746,6 +2760,13 @@
   "lang": "es",
   "zonas": [
    "mayores"
+  ]
+ },
+ "272d9975a03b": {
+  "texto": "Iniciar la solicitud online en <0>Mi ANSES</0> con tu Clave de la Seguridad Social (menú \"Solicitud de prestaciones\") o presencialmente con turno previo.",
+  "lang": "es",
+  "zonas": [
+   "pensiones"
   ]
  },
  "276e8987cccc": {
@@ -8626,6 +8647,11 @@
    "cud"
   ]
  },
+ "7a54c7c99403": {
+  "texto": "<0>FILE No. AR—DISC—{0} <1>/ public registry demo</1></0> <2>discapacidad.viny{1}.com.ar</2>",
+  "lang": "en",
+  "zonas": []
+ },
  "7ac3c53a9894": {
   "texto": "🧫 Ensayo clínico fase I",
   "lang": "es",
@@ -9849,6 +9875,13 @@
   "lang": "es",
   "zonas": [
    "laboral"
+  ]
+ },
+ "8c1c6f13cbdc": {
+  "texto": "<0>La Casita de Viedma</0><1/>Viedma<2/><3>✔ Gobierno de Río Negro ({0}); ⚠ sin dirección ni teléfono publicados</3>",
+  "lang": "es",
+  "zonas": [
+   "hogares"
   ]
  },
  "8c74324fb3b7": {
@@ -11500,13 +11533,6 @@
    "mayores"
   ]
  },
- "272d9975a03b": {
-  "texto": "Iniciar la solicitud online en <0>Mi ANSES</0> con tu Clave de la Seguridad Social (menú \"Solicitud de prestaciones\") o presencialmente con turno previo.",
-  "lang": "es",
-  "zonas": [
-   "pensiones"
-  ]
- },
  "a43c8f3a429b": {
   "texto": "Negar los <0>ajustes razonables</0> (adaptaciones necesarias que no son una carga desproporcionada) es una forma de <1>discriminación</1> según la Convención (art. {0}).",
   "lang": "es",
@@ -11966,6 +11992,13 @@
  },
  "ab322e3d27d3": {
   "texto": "La Defensoría del Pueblo de tu provincia o municipio puede intervenir sin costo.",
+  "lang": "es",
+  "zonas": [
+   "hogares"
+  ]
+ },
+ "ab39708e79b8": {
+  "texto": "<0>Confluir — Centro de Día con Hogar</0><1/>Sarandí {0}, San Cristóbal (CABA) · CABA<2/>Tel.: ({1}) {2}-{3} · administracion@confluirhogar.com.ar<3/><4>Para jóvenes y adultos con discapacidad intelectual, desde los {4} años.</4><5/><6>Cómo llegar</6> · <7>Fuente</7>",
   "lang": "es",
   "zonas": [
    "hogares"
@@ -12709,6 +12742,13 @@
    "dt-vehiculo"
   ]
  },
+ "b33d5130b861": {
+  "texto": "<0>Confluir — Centro de Día con Hogar</0><1/>Sarandí {0}, San Cristóbal (CABA) · ({1}) {2}-{3}<2/><3>✔ sitio oficial de la institución</3>",
+  "lang": "es",
+  "zonas": [
+   "hogares"
+  ]
+ },
  "b3502f3e99fc": {
   "texto": "Alrededor de los {0} años: dice muy pocas palabras y todavía no combina dos palabras.",
   "lang": "es",
@@ -12861,11 +12901,6 @@
   "zonas": [
    "vanguardia"
   ]
- },
- "7a54c7c99403": {
-  "texto": "<0>FILE No. AR—DISC—{0} <1>/ public registry demo</1></0> <2>discapacidad.viny{1}.com.ar</2>",
-  "lang": "en",
-  "zonas": []
  },
  "b548f2c71b65": {
   "texto": "Si la demora pone en riesgo la salud: amparo de salud (art. {0} de la Constitución) con patrocinio letrado.",
@@ -15129,6 +15164,13 @@
   "lang": "es",
   "zonas": [
    "tratamientos"
+  ]
+ },
+ "d7702af09b3b": {
+  "texto": "<0>Hogar La Granja — Asociación No Más Hambre</0><1/>San José de Metán<2/><3>✔ Gobierno de Salta (nota de {0}); ⚠ sin dirección ni teléfono publicados</3>",
+  "lang": "es",
+  "zonas": [
+   "hogares"
   ]
  },
  "d7cb7272f15d": {

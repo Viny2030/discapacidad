@@ -103,6 +103,22 @@ HOGARES = [
          nota="Asociación que acompaña a personas con discapacidad intelectual y sus familias desde 1988.",
          ll=[-24.18191, -65.30520], aprox=True, fuente="https://todosjuntosjujuy.org/contacto/",
          verif="✔ sitio oficial de la asociación"),
+    dict(prov="CABA", nombre="Confluir — Centro de Día con Hogar", tipo="otro",
+         dir="Sarandí 1365, San Cristóbal (CABA)", tel="(011) 4304-7161", email="administracion@confluirhogar.com.ar",
+         nota="Para jóvenes y adultos con discapacidad intelectual, desde los 18 años.",
+         ll=[-34.62498, -58.39362], fuente="https://confluirhogar.com.ar/", verif="✔ sitio oficial de la institución"),
+    dict(prov="Salta", nombre="Hogar La Granja — Asociación No Más Hambre", tipo="otro",
+         dir="San José de Metán", tel="", email="",
+         nota="Para personas con discapacidad sin cuidados parentales; 32 plazas según el Gobierno de Salta en 2023.",
+         ll=[-25.49697, -64.97101], aprox=True,
+         fuente="https://www.salta.gob.ar/prensa/noticias/metan-cuenta-con-un-hogar-para-la-contencion-de-personas-con-discapacidad-90323",
+         verif="✔ Gobierno de Salta (nota de 2023); ⚠ sin dirección ni teléfono publicados"),
+    dict(prov="Río Negro", nombre="La Casita de Viedma", tipo="publico",
+         dir="Viedma", tel="", email="",
+         nota="Hogar para jóvenes que depende de la Subsecretaría de Políticas Públicas para Personas con Discapacidad.",
+         ll=[-40.80843, -62.99472], aprox=True,
+         fuente="https://rionegro.gov.ar/articulo/61135/huerta-aprendizaje-y-recreacion-la-casita-sumo-un-microinvernadero",
+         verif="✔ Gobierno de Río Negro (2026); ⚠ sin dirección ni teléfono publicados"),
 ]
 
 PROVINCIAS = sorted(JURISDICCIONES, key=lambda p: (p != "Buenos Aires", p != "CABA", p))
@@ -197,7 +213,7 @@ def panel():
           <li>Ante urgencia, un amparo de salud suele resolverse en d&iacute;as; consult&aacute; a la defensor&iacute;a oficial.</li>
         </ul>
         <p class="muted" style="font-size:.78rem">Fuentes: <a href="{GUIA_ORIONE}" target="_blank" rel="noopener">Gu&iacute;a de la Familia Orionita (Argentina, Uruguay y Paraguay)</a>,
-          <a href="https://donorione.org.ar/cottolengo-de-claypole/" target="_blank" rel="noopener">Cottolengo de Claypole</a> y las fuentes de cada fila. Revisado el 10/11/2026.</p>
+          <a href="https://donorione.org.ar/cottolengo-de-claypole/" target="_blank" rel="noopener">Cottolengo de Claypole</a> y las fuentes de cada fila. Revisado el 30/12/2026.</p>
       </div>
 
     </div>
