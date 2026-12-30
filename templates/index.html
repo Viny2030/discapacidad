@@ -1174,7 +1174,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
             </div>
           </li>
           <li style="margin-bottom:.5rem">Verificar que tus datos personales y familiares estén actualizados en <strong>Mi ANSES</strong>.</li>
-          <li style="margin-bottom:.5rem">Iniciar la solicitud online en <a href="https://mi.anses.gob.ar" target="_blank" rel="noopener">mi.anses.gob.ar</a> con tu Clave de la Seguridad Social (menú "Solicitud de prestaciones") o presencialmente con turno previo.</li>
+          <li style="margin-bottom:.5rem">Iniciar la solicitud online en <a href="https://www.anses.gob.ar/mi-anses" target="_blank" rel="noopener">Mi ANSES</a> con tu Clave de la Seguridad Social (menú "Solicitud de prestaciones") o presencialmente con turno previo.</li>
           <li style="margin-bottom:.5rem">Hacer seguimiento del expediente por Mi ANSES o por WhatsApp con el chatbot <strong>TINA</strong>: <a href="https://api.whatsapp.com/send?phone=5491139101010" target="_blank" rel="noopener">(54 11) 3910-1010</a>.</li>
         </ol>
         <p class="muted">⚠️ El trámite es gratuito y personal. No aceptes gestores, abogados ni intermediarios: la documentación solo puede pedirla personal identificado de la Secretaría Nacional de Discapacidad, y el organismo <strong>no contacta a beneficiarios por WhatsApp</strong> fuera del chatbot oficial TINA.</p>
@@ -2297,7 +2297,7 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
     <div class="a-bar">
       <div class="a-wrap">
         <span>FILE No. AR—DISC—2026 <span class="dim">/ public registry demo</span></span>
-        <span class="dim">api.discapacidad-production.up.railway.app</span>
+        <span class="dim">discapacidad.viny2030.com.ar</span>
       </div>
     </div>
 
@@ -6039,7 +6039,8 @@ Por lo expuesto, pido que se haga lugar a la rehabilitación y se reanude el pag
         html += '<h3 style="margin-top:1rem">🏛️ Organizaciones y colegios profesionales</h3>';
         data.organizaciones_profesionales.forEach(o => {
           html += '<div class="article-card">';
-          html += '<a href="' + escapeHtml(o.url) + '" target="_blank" rel="noopener"><strong>' + escapeHtml(o.nombre) + '</strong> ↗</a>';
+          html += o.url ? '<a href="' + escapeHtml(o.url) + '" target="_blank" rel="noopener"><strong>' + escapeHtml(o.nombre) + '</strong> ↗</a>'
+                        : '<strong>' + escapeHtml(o.nombre) + '</strong>';
           if (o.descripcion) html += '<br><span class="muted">' + escapeHtml(o.descripcion) + '</span>';
           html += '</div>';
         });

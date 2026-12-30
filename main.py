@@ -13,7 +13,7 @@ import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, FileResponse
+from fastapi.responses import HTMLResponse, FileResponse, Response
 
 from scripts.api_cud import router as router_cud
 from scripts.api_medica import router as router_medica
@@ -91,6 +91,14 @@ async def google_verification(filename: str):
 @app.get("/", response_class=HTMLResponse)
 async def landing():
     return FileResponse("templates/index.html")
+
+
+@app.get("/sitemap.xml")
+async def sitemap():
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+           '<url><loc>https://discapacidad.viny2030.com.ar/</loc></url></urlset>')
+    return Response(xml, media_type="application/xml")
 
 
 @app.get("/health")

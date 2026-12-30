@@ -11500,8 +11500,8 @@
    "mayores"
   ]
  },
- "a43438354c82": {
-  "texto": "Iniciar la solicitud online en <0>mi.anses.gob.ar</0> con tu Clave de la Seguridad Social (menú \"Solicitud de prestaciones\") o presencialmente con turno previo.",
+ "272d9975a03b": {
+  "texto": "Iniciar la solicitud online en <0>Mi ANSES</0> con tu Clave de la Seguridad Social (menú \"Solicitud de prestaciones\") o presencialmente con turno previo.",
   "lang": "es",
   "zonas": [
    "pensiones"
@@ -12862,8 +12862,8 @@
    "vanguardia"
   ]
  },
- "b527f0779a4f": {
-  "texto": "<0>FILE No. AR—DISC—{0} <1>/ public registry demo</1></0> <2>api.discapacidad-production.up.railway.app</2>",
+ "7a54c7c99403": {
+  "texto": "<0>FILE No. AR—DISC—{0} <1>/ public registry demo</1></0> <2>discapacidad.viny{1}.com.ar</2>",
   "lang": "en",
   "zonas": []
  },
