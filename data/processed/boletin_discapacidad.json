@@ -1,6 +1,28 @@
 {
  "normas": [
   {
+   "id": "20261230-RESOL-2026-349-ANSES-ANSES",
+   "organismo": "ADMINISTRACIÓN NACIONAL DE LA SEGURIDAD SOCIAL",
+   "norma": "Resolución 349/2026",
+   "codigo": "RESOL-2026-349-ANSES-ANSES",
+   "fecha": "2026-12-30",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261230",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/059a03df39bae5cebf664eb68750efd0be59be47ba3a4337633c5af41c33c3f7/0/",
+   "resumen": "El incremento de los límites y rangos de ingresos del grupo familiar y de los montos de las asignaciones familiares previstas en la Ley N° 24.714, sus normas complementarias y modificatorias, con excepción de las establecidas en los incisos d) y e) del artículo 6° de la misma, será equivalente a UNO CON CINCUENTA Y DOS CENTÉCIMOS POR CIENTO (1,52%), que se aplicará sobre los límites, rangos y montos establecidos en los Anexos mencionados en el artículo 2° de la Resolución N° RESOL-2026-328-ANSES-ANSES.",
+   "categoria": "asignaciones"
+  },
+  {
+   "id": "20261230-RESOL-2026-348-ANSES-ANSES",
+   "organismo": "ADMINISTRACIÓN NACIONAL DE LA SEGURIDAD SOCIAL",
+   "norma": "Resolución 348/2026",
+   "codigo": "RESOL-2026-348-ANSES-ANSES",
+   "fecha": "2026-12-30",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261230",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/059a03df39bae5cebf664eb68750efd0be59be47ba3a4337633c5af41c33c3f7/0/",
+   "resumen": "Prorrógase hasta el 31 de marzo de 2027, inclusive, el plazo de presentación de la LIBRETA NACIONAL DE SEGURIDAD SOCIAL, SALUD Y EDUCACIÓN, correspondiente al ciclo lectivo 2026, para el pago del VEINTE POR CIENTO (20%) retenido durante el año 2025, cuyo vencimiento opera el 30 de diciembre de 2026.",
+   "categoria": "asignaciones"
+  },
+  {
    "id": "20261223-RESOL-2026-3955-APN-SND#MS",
    "organismo": "MINISTERIO DE SALUD SECRETARÍA NACIONAL DE DISCAPACIDAD",
    "norma": "Resolución 3955/2026",
@@ -1366,6 +1388,7 @@
   }
  ],
  "dias_revisados": [
+  "2026-12-30",
   "2026-12-29",
   "2026-12-28",
   "2026-12-24",
@@ -1608,5 +1631,5 @@
  ],
  "fuente": "Boletín Oficial de la República Argentina — sección primera (PDF oficial)",
  "fuente_url": "https://otslist.boletinoficial.gob.ar/ots/",
- "actualizado": "2026-12-29"
+ "actualizado": "2026-12-30"
 }
