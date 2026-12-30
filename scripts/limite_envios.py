@@ -1,16 +1,17 @@
 """
-Tope de envíos para los formularios que mandan correo. Se guarda en memoria (un solo proceso):
+Tope de envíos para los formularios que mandan correo y para la búsqueda en PubMed. Se guarda en memoria (un solo proceso):
 se reinicia con cada despliegue. El tope diario total cubre a quien falsee su dirección.
 """
 import threading
 import time
 from collections import deque
+from urllib.parse import urlsplit
 
 from fastapi import HTTPException, Request
 
 # formulario: (envíos por visitante y por hora, envíos totales por día)
 # la encuesta admite más por visitante: puede completarse en tanda desde un mismo lugar
-LIMITES = {"contacto": (5, 100), "encuesta": (30, 200)}
+LIMITES = {"contacto": (5, 100), "encuesta": (30, 200), "buscar": (30, 1000)}
 AVISO = "Se alcanzó el límite de envíos. Probá de nuevo más tarde."
 _HORA, _DIA = 3600, 86400
 
@@ -31,6 +32,10 @@ def _direccion(request: Request) -> str:
 
 def limitar(request: Request, formulario: str) -> None:
     """Anota un envío o responde 429 si se alcanzó el tope."""
+    # los formularios solo se aceptan desde el propio sitio (el navegador informa Origin)
+    origen = request.headers.get("origin")
+    if request.method == "POST" and origen and urlsplit(origen).netloc != request.headers.get("host"):
+        raise HTTPException(403, "Envío no permitido desde otro sitio.")
     por_visitante, por_dia = LIMITES[formulario]
     with _candado:
         ahora = reloj()

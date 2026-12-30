@@ -11,7 +11,7 @@ Incluye:
   - /api/buscar           → búsqueda en tiempo real vía PubMed
 """
 
-from fastapi import APIRouter, Query, HTTPException
+from fastapi import APIRouter, Query, HTTPException, Request
 from pydantic import BaseModel
 from typing import Optional
 import requests
@@ -19,6 +19,9 @@ import xml.etree.ElementTree as ET
 import html
 import os
 import json
+import time
+
+from scripts.limite_envios import limitar
 from pathlib import Path
 from datetime import datetime
 
@@ -743,13 +746,28 @@ def traduccion_resumen(pmid: str, lang: str = Query("fr", pattern="^(fr)$")):
     return {"pmid": pmid, "lang": lang, "texto": _trad_otros.traducir_pmid(pmid, lang)}
 
 
+# Búsquedas recientes: repetir la misma no vuelve a consultar PubMed ni el traductor.
+_CACHE_BUSCAR: dict = {}
+_CACHE_SEGUNDOS, _CACHE_MAXIMO = 3600, 200
+
+
 @router.get("/buscar")
 def buscar(
+    request: Request,
     q:     str = Query(..., min_length=3, description="Término de búsqueda médica"),
     limit: int = Query(10, ge=1, le=30),
 ):
-    """Búsqueda libre en PubMed en tiempo real."""
-    arts = _pubmed_search_live(q, max_results=limit)
+    """Búsqueda libre en PubMed; los resultados se reutilizan durante una hora."""
+    clave = (" ".join(q.lower().split()), limit)
+    guardado = _CACHE_BUSCAR.get(clave)
+    if guardado and time.monotonic() - guardado[0] < _CACHE_SEGUNDOS:
+        arts = guardado[1]
+    else:
+        limitar(request, "buscar")   # solo cuentan las búsquedas que salen a PubMed
+        arts = _pubmed_search_live(q, max_results=limit)
+        while len(_CACHE_BUSCAR) >= _CACHE_MAXIMO:
+            _CACHE_BUSCAR.pop(next(iter(_CACHE_BUSCAR), None), None)
+        _CACHE_BUSCAR[clave] = (time.monotonic(), arts)
     return {"query": q, "total": len(arts), "articulos": arts}
 
 

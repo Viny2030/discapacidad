@@ -58,7 +58,7 @@ app = FastAPI(
     openapi_url="/openapi.json" if _API_DOCS else None,
 )
 
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"], allow_headers=["*"])
 
 app.include_router(router_cud)
 app.include_router(router_medica)
