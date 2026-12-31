@@ -1,6 +1,17 @@
 {
  "normas": [
   {
+   "id": "20261231-RESOL-2026-351-ANSES-ANSES",
+   "organismo": "ADMINISTRACIÓN NACIONAL DE LA SEGURIDAD SOCIAL",
+   "norma": "Resolución 351/2026",
+   "codigo": "RESOL-2026-351-ANSES-ANSES",
+   "fecha": "2026-12-31",
+   "url": "https://www.boletinoficial.gob.ar/seccion/primera/20261231",
+   "pdf": "https://otslist.boletinoficial.gob.ar/ots/download/2de1e51af13a6fe8a7013ce8f9321187c21095e68c65d9230f981a59d9632f5b/0/",
+   "resumen": "Apruébanse los procedimientos operativos para el cumplimiento de lo dispuesto por la Resolución N° RESOL-2026-508-APN-STEYSS#MCH, en relación con la verificación automática del cumplimiento de las condicionalidades vinculadas al monto del 20% reservado de la Asignación Universal por Hijo para Protección Social (AUH), mediante el intercambio de información con el MINISTERIO DE SALUD, contemplando el envío de información respecto de los niños de entre CERO (0) y DIECISIETE (17) años de edad, inclusive, conforme lo establecido en la 3° Acta Complementaria N° CONVE-2026-123998172-ANSES-ANSES, suscripta en el marco del Convenio N° CONVE-2025-101845246-ANSES-ANSES y en base al Informe Técnico N° IF-2026-118914675-APN- SSPS#CNCPS, así como del instrumento que eventualmente la sustituya o reemplace, y de conformidad con la normativa vigente.",
+   "categoria": "asignaciones"
+  },
+  {
    "id": "20261230-RESOL-2026-349-ANSES-ANSES",
    "organismo": "ADMINISTRACIÓN NACIONAL DE LA SEGURIDAD SOCIAL",
    "norma": "Resolución 349/2026",
@@ -1388,6 +1399,7 @@
   }
  ],
  "dias_revisados": [
+  "2026-12-31",
   "2026-12-30",
   "2026-12-29",
   "2026-12-28",
@@ -1631,5 +1643,5 @@
  ],
  "fuente": "Boletín Oficial de la República Argentina — sección primera (PDF oficial)",
  "fuente_url": "https://otslist.boletinoficial.gob.ar/ots/",
- "actualizado": "2026-12-30"
+ "actualizado": "2026-12-31"
 }
